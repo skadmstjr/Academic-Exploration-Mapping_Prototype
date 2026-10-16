@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>학문탐색지도 · Academic Exploration Map</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#0b1220;--bg2:#0f1a2e;--text:#f1f5f9;--muted:#94a3b8;--dim:#64748b;--cyan:#22d3ee;--blue:#3b82f6;--emerald:#10b981;--amber:#f5b748}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#05080f;overflow:hidden}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;color:var(--text);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;flex:none;background:var(--bg);overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .7s ease}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+svg text{font-family:inherit}
+.eyebrow{font-size:20px;font-weight:700;letter-spacing:.2em;color:var(--cyan);display:flex;align-items:center;gap:16px;white-space:nowrap}
+.title{font-size:80px;font-weight:700;line-height:1.15;letter-spacing:-.025em}
+.sub{font-size:28px;line-height:1.6;color:var(--muted)}
+.badge{font-size:17px;letter-spacing:.02em;font-weight:600;color:#a7f3d0;border:1px solid rgba(16,185,129,.5);background:rgba(16,185,129,.1);padding:6px 14px;border-radius:999px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+
+/* controls */
+#bar{position:absolute;left:48px;right:48px;bottom:22px;height:56px;display:flex;align-items:center;gap:24px;z-index:50;pointer-events:none}
+#bar>*{pointer-events:auto}
+.brand{font-size:17px;font-weight:600;color:var(--dim);letter-spacing:.06em;width:320px;white-space:nowrap}
+#prog{flex:1;display:flex;gap:8px;max-width:640px;margin:0 auto}
+#prog button{flex:1;height:28px;display:flex;align-items:center}
+#prog i{display:block;width:100%;height:4px;border-radius:2px;background:rgba(148,163,184,.22);overflow:hidden;position:relative}
+#prog b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cyan);transition:width .4s ease}
+.ctrls{display:flex;gap:8px;width:320px;justify-content:flex-end;align-items:center}
+.count{font-size:17px;color:var(--dim);margin-right:8px;font-variant-numeric:tabular-nums}
+.ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#cbd5e1;background:rgba(30,42,66,.7);border:1px solid rgba(148,163,184,.15);transition:background .2s}
+.ib:hover{background:rgba(51,65,85,.95)}
+.ib svg{width:20px;height:20px}
+
+/* common svg anim */
+.float{animation:fl 6s ease-in-out infinite alternate}
+@keyframes fl{from{transform:translate(0,-7px)}to{transform:translate(0,7px)}}
+.spin{animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+.breath{animation:breath 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes breath{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.25);opacity:.2}}
+
+/* S1 */
+#s1 .scrim{position:absolute;left:0;top:0;width:1400px;height:700px;background:radial-gradient(ellipse 55% 55% at 22% 32%,rgba(11,18,32,.95),rgba(11,18,32,0));pointer-events:none}
+#s1 .txt{position:absolute;left:128px;top:128px;width:1100px}
+#s1 .title{margin-top:28px}
+#s1 .sub{margin-top:32px}
+#s1 .key{margin-top:28px;font-size:30px;font-weight:600;color:#e2e8f0}
+#s1 .key em{font-style:normal;color:var(--cyan)}
+
+/* OVERVIEW */
+#so .head{position:absolute;left:128px;top:120px;width:1664px}
+#so .hero{font-size:80px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:20px}
+#so .def{font-size:34px;font-weight:600;color:var(--cyan);margin-top:12px}
+#so .cols{position:absolute;left:128px;top:378px;width:1664px;display:flex;align-items:stretch}
+.ocard{flex:1;background:rgba(15,26,46,.75);border:1px solid rgba(148,163,184,.14);border-radius:20px;padding:28px 30px;display:flex;flex-direction:column;gap:12px}
+.ocard.hl{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.05)}
+.ocard .lb{font-size:15px;font-weight:700;letter-spacing:.16em;color:var(--dim)}
+.ocard.hl .lb{color:var(--cyan)}
+.ocard h3{font-size:26px;font-weight:700;line-height:1.4}
+.ocard .q{font-size:28px;font-weight:700;color:#fff}
+.ocard p{font-size:20px;line-height:1.65;color:var(--muted)}
+.oarrow{width:56px;flex:none;display:grid;place-items:center}
+#so .vision{position:absolute;left:128px;top:850px;width:1664px;height:104px;border-radius:20px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.35);display:flex;align-items:center;gap:36px;padding:0 40px}
+#so .vision .lb{font-size:16px;font-weight:800;letter-spacing:.26em;color:var(--emerald);flex:none}
+#so .vision p{font-size:27px;font-weight:600;color:#ecfdf5}
+
+/* PROBLEM -> FUNCTION */
+#sp .head{position:absolute;left:128px;top:120px;width:1664px}
+#sp .title{font-size:64px;margin-top:20px}
+.phead,.prow{display:grid;grid-template-columns:64px 500px 64px 400px 64px 1fr;align-items:center}
+.phead{position:absolute;left:128px;top:300px;width:1664px;font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--dim)}
+.prows{position:absolute;left:128px;top:340px;width:1664px;display:flex;flex-direction:column;gap:10px}
+.prow{min-height:108px;border-top:1px solid rgba(148,163,184,.1)}
+.prow>*{opacity:0;transform:translateX(-12px);transition:opacity .5s ease,transform .5s ease}
+.prow.on>*{opacity:1;transform:none}
+.prow>*:nth-child(2){transition-delay:.08s}.prow>*:nth-child(3){transition-delay:.3s}.prow>*:nth-child(4){transition-delay:.42s}.prow>*:nth-child(5){transition-delay:.64s}.prow>*:nth-child(6){transition-delay:.76s}
+.pn{width:40px;height:40px;border-radius:50%;border:2px solid #334155;display:grid;place-items:center;font-size:17px;font-weight:700;color:#cbd5e1}
+.pd{font-size:25px;font-weight:700;line-height:1.4;padding-right:16px}
+.pnd{font-size:21px;line-height:1.5;color:var(--muted);padding-right:16px}
+.pa{display:grid;place-items:center}
+.pf{display:flex;gap:18px;align-items:center;padding:16px 20px;border-radius:16px;border:1px solid rgba(34,211,238,.32);background:rgba(34,211,238,.06)}
+.pf.ext{border-color:rgba(16,185,129,.4);border-style:dashed;background:rgba(16,185,129,.05)}
+.pf .ic{width:48px;height:48px;border-radius:12px;background:#0b1220;display:grid;place-items:center;flex:none}
+.pf .nm{font-size:23px;font-weight:700;color:#fff;display:flex;align-items:center;gap:10px}
+.pf .ds{font-size:18px;color:var(--muted);margin-top:4px}
+.pf .x{font-size:13px;font-weight:700;color:#6ee7b7;border:1px solid rgba(16,185,129,.5);border-radius:999px;padding:2px 9px}
+
+/* S2 */
+#s2 svg{cursor:pointer}
+#s2 .panel{position:absolute;left:0;top:0;bottom:0;width:780px;padding:120px 0 0 128px;background:linear-gradient(90deg,rgba(11,18,32,.97) 0%,rgba(11,18,32,.94) 68%,rgba(11,18,32,0) 100%);pointer-events:none}
+#s2 .inner{width:540px}
+#s2 .title{font-size:64px;margin-top:24px}
+#s2 .sub{font-size:26px;margin-top:20px}
+#s2 .name{margin-top:14px;font-size:20px;font-weight:600;color:var(--cyan);letter-spacing:.06em}
+.steps{list-style:none;margin-top:44px}
+.steps li{display:flex;gap:20px;align-items:center;padding:9px 0;opacity:.32;transition:opacity .4s}
+.steps li.done{opacity:.6}
+.steps li.on{opacity:1}
+.steps .n{width:40px;height:40px;border-radius:50%;border:2px solid #334155;display:grid;place-items:center;font-size:17px;font-weight:700;flex:none;transition:.4s}
+.steps li.on .n{background:var(--cyan);border-color:var(--cyan);color:#062a33}
+.steps li.done .n{border-color:#475569}
+.steps .t{font-size:25px;font-weight:600}
+.steps .k{font-size:19px;color:var(--muted);margin-top:2px}
+#s2 .msg{margin-top:26px;font-size:24px;line-height:1.6;color:#e2e8f0}
+.pin{cursor:pointer}
+.pin-in.drop{animation:drop .65s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes drop{from{transform:translateY(-46px);opacity:0}to{transform:none;opacity:1}}
+.pin-s{transition:transform .35s cubic-bezier(.34,1.56,.64,1);transform-box:fill-box;transform-origin:50% 100%}
+.pin.sel .pin-s{transform:scale(1.3)}
+.plabel,.mlabel,.klabel{paint-order:stroke;stroke-linejoin:round}
+.plabel{font-size:16px;font-weight:700;fill:#e2e8f0;stroke:#121c30;stroke-width:5px}
+.mlabel{font-size:22px;font-weight:700;fill:#fff;stroke:#0b1220;stroke-width:6px}
+.klabel{font-size:19px;font-weight:600;fill:#e2e8f0;stroke:#0b1220;stroke-width:6px}
+.pcard{position:absolute;width:380px;background:#f8fafc;color:#0f172a;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden;opacity:0;transform:translateY(12px) scale(.96);transform-origin:left center;transition:opacity .35s,transform .35s;pointer-events:none}
+.pcard.on{opacity:1;transform:none;pointer-events:auto}
+.pcard .art{height:150px;display:grid;place-items:center}
+.pcard .body{padding:20px 24px 22px}
+.pcard h4{font-size:28px;font-weight:700}
+.pcard .cat{font-size:18px;color:#475569;margin-top:4px}
+.pcard .row{display:flex;gap:8px;margin-top:14px}
+.chip{font-size:16px;font-weight:600;padding:5px 12px;border-radius:999px;background:#e2e8f0;color:#334155;white-space:nowrap}
+.chip.g{background:#d1fae5;color:#065f46}
+.pcard .go{margin-top:16px;width:100%;height:50px;border-radius:12px;background:#0b1220;color:#fff;font-size:19px;font-weight:600}
+.pcard .fake{font-size:14px;color:#94a3b8;margin-top:10px}
+.rcard{position:absolute;right:72px;top:96px;width:480px;background:#f8fafc;color:#0f172a;border-radius:20px;padding:24px 26px;box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;transform:translateY(-10px);transition:.45s;pointer-events:none}
+.rcard.on{opacity:1;transform:none}
+.rcard .hd{font-size:15px;font-weight:700;color:#64748b;letter-spacing:.1em}
+.rcard .od{font-size:24px;font-weight:700;margin-top:6px}
+.rcard .legs{display:flex;align-items:center;gap:6px;margin-top:16px;flex-wrap:wrap}
+.leg{font-size:16px;font-weight:700;padding:6px 10px;border-radius:8px;background:#e2e8f0;color:#334155;white-space:nowrap}
+.leg.l1{background:#3b82f6;color:#fff}.leg.l2{background:#10b981;color:#fff}.leg.tr{background:#fff;box-shadow:inset 0 0 0 2px #0f172a}
+.rcard .ar{color:#94a3b8;font-size:14px}
+.rcard .tot{margin-top:16px;font-size:19px;color:#475569}.rcard .tot b{color:#0f172a;font-size:28px;margin-right:6px}
+
+/* S3 */
+#s3 .left{position:absolute;left:128px;top:120px;width:560px}
+#s3 .title{font-size:68px;margin-top:24px}
+#s3 .sub{font-size:26px;margin-top:22px}
+.feats{margin-top:44px;display:flex;flex-direction:column;gap:12px}
+.feat{display:block;text-align:left;padding:18px 24px;border-radius:16px;border:1px solid rgba(148,163,184,.14);background:rgba(15,26,46,.5);transition:.35s;width:100%}
+.feat .tag{font-size:15px;font-weight:700;letter-spacing:.18em;color:var(--dim)}
+.feat .nm{font-size:27px;font-weight:700;margin-top:4px}
+.feat .ds{font-size:19px;color:var(--muted);margin-top:4px}
+.feat.on{border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.07)}
+.feat.on .tag{color:var(--cyan)}
+.app{position:absolute;left:740px;top:110px;width:1052px;height:860px;border-radius:24px;background:#0e1729;border:1px solid rgba(148,163,184,.14);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.app .top{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid rgba(148,163,184,.1)}
+.tabs{display:flex;gap:6px;background:#0b1220;padding:6px;border-radius:14px}
+.tab{padding:10px 20px;border-radius:10px;font-size:19px;font-weight:600;color:var(--muted);transition:.25s;white-space:nowrap}
+.tab.on{background:#1e293b;color:#fff}
+.app .meta{font-size:16px;color:var(--dim);white-space:nowrap}
+#kg{position:absolute;left:12px;top:76px;width:672px;height:700px}
+.legend{position:absolute;left:24px;right:24px;bottom:0;height:84px;display:flex;flex-direction:column;justify-content:center;gap:8px;border-top:1px solid rgba(148,163,184,.1);font-size:15px;color:var(--muted)}
+.legend .rw{display:flex;gap:22px;align-items:center}
+.legend .h{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--dim);width:44px}
+.legend .it{display:flex;gap:7px;align-items:center;white-space:nowrap}
+.kn{cursor:pointer}
+.kn.dim{opacity:.16!important}
+.kn text{font-size:20px;font-weight:600;fill:#e2e8f0;paint-order:stroke;stroke:#0e1729;stroke-width:6px;stroke-linejoin:round}
+.kn.core text{font-size:23px;font-weight:800}
+.ke{transition:opacity .35s ease}
+.ke.dim{opacity:.07!important}
+.detail{position:absolute;left:700px;top:92px;width:332px;bottom:100px;background:#0b1220;border:1px solid rgba(148,163,184,.12);border-radius:18px;padding:24px;overflow:hidden}
+.detail .in{transition:opacity .3s,transform .3s}
+.detail .in.fresh{opacity:0;transform:translateY(8px)}
+.detail .ph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;color:var(--dim);font-size:18px;line-height:1.6}
+.ty{font-size:14px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;display:inline-block}
+.detail h4{font-size:28px;font-weight:700;margin-top:12px}
+.detail p{font-size:17px;line-height:1.6;color:#94a3b8;margin-top:8px}
+.detail .sec{margin-top:18px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--dim)}
+.detail dl,.stcard dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:16px}
+.detail dl{margin-top:8px}
+.detail dt{color:#64748b;font-weight:600;white-space:nowrap}
+.detail dd{color:#e2e8f0}
+.detail dd button{font-size:15px;padding:3px 9px;border-radius:7px;background:#1e293b;color:#e2e8f0;margin:0 4px 4px 0;white-space:nowrap}
+.detail dd button:hover{background:#334155}
+.stcard dt{color:#64748b;font-weight:600;white-space:nowrap}
+.stcard dd{color:#0f172a}
+
+/* S4 */
+#s4 .left{position:absolute;left:128px;top:120px;width:540px}
+#s4 .title{font-size:58px;margin-top:20px}
+#s4 .sub{font-size:24px;margin-top:16px}
+.search{margin-top:28px;background:#0f1a2e;border:1px solid rgba(148,163,184,.15);border-radius:20px;padding:18px}
+.srow{display:flex;align-items:center;gap:16px;height:58px;padding:0 18px;border-radius:12px;background:#0b1220}
+.srow+.srow{margin-top:8px}
+.srow .lb{font-size:16px;color:var(--dim);width:40px;font-weight:600}
+.srow .v{font-size:21px;font-weight:600}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.findbtn{margin-top:12px;width:100%;height:52px;border-radius:12px;background:var(--cyan);color:#062a33;font-size:19px;font-weight:700}
+.itin{list-style:none;margin-top:24px}
+.itin li{display:flex;gap:16px;align-items:center;height:46px;opacity:0;transform:translateX(-10px);transition:.45s}
+.itin li.on{opacity:1;transform:none}
+.itin .bar{width:8px;height:34px;border-radius:4px;flex:none}
+.itin .st{font-size:21px;font-weight:600;white-space:nowrap}
+.itin .ln{font-size:16px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.note{margin-top:16px;font-size:17px;color:var(--dim);line-height:1.5}
+.metro{position:absolute;left:700px;top:96px;width:1100px;height:880px}
+#metro{position:absolute;inset:0;width:1100px;height:880px}
+.stn{cursor:pointer}
+.slabel{font-size:20px;font-weight:600;fill:#94a3b8;paint-order:stroke;stroke:#0b1220;stroke-width:6px;stroke-linejoin:round;transition:fill .4s}
+.stn.vis .slabel{fill:#fff}
+.stcard{position:absolute;left:500px;top:740px;width:580px;display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;background:#f8fafc;color:#0f172a;border-radius:18px;padding:18px 22px;box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none}
+.stcard.on{opacity:1;transform:none;pointer-events:auto}
+.stcard h4{font-size:24px;font-weight:700;margin-top:8px;line-height:1.3}
+.stcard dl{font-size:16px}
+.stcard .ex{font-size:13px;color:#94a3b8;margin-top:8px}
+
+/* S5 */
+#s5 .scrim{position:absolute;left:0;top:0;width:1920px;height:420px;background:linear-gradient(180deg,rgba(11,18,32,.95),rgba(11,18,32,0));pointer-events:none}
+#s5 .ov{position:absolute;left:128px;top:120px;width:900px}
+#s5 .title{font-size:72px;margin-top:22px}
+#s5 .sub{font-size:26px;margin-top:18px}
+#s5 .fmsg{position:absolute;right:128px;top:150px;width:640px;text-align:right;font-size:40px;font-weight:700;line-height:1.4}
+#s5 .fmsg em{font-style:normal;color:var(--emerald)}
+
+/* S6 */
+#s6 .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+#s6 .grp{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center}
+#s6 .copy{font-size:76px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+#s6 .final{font-size:32px;line-height:1.6;color:#cbd5e1}
+#s6 .wm1{margin-top:64px;font-size:24px;font-weight:700;letter-spacing:.32em;color:var(--cyan)}
+#s6 .wm2{margin-top:10px;font-size:112px;font-weight:800;letter-spacing:-.03em}
+#s6 .org{margin-top:28px;font-size:20px;color:var(--dim)}
+#s6 .rv.out{opacity:0;transform:translateY(-14px)}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- ========== 1 WHY NOW ========== -->
+<section class="slide" id="s1">
+  <svg class="full" id="s1svg" viewBox="0 0 1920 1080"></svg>
+  <div class="scrim"></div>
+  <div class="txt">
+    <div class="eyebrow rv">01 · WHY NOW</div>
+    <h1 class="title rv">정보의 홍수, 방향의 부재</h1>
+    <p class="sub rv r2">끊임없이 새로운 지식을 배워야 하는 시대입니다.<br>그러나 무엇부터 배워야 할지는 여전히 알기 어렵습니다.</p>
+    <p class="key rv r3">답은 쉽게 얻지만, <em>지식 사이의 구조와 방향</em>은 보이지 않습니다.</p>
+  </div>
+</section>
+
+<!-- ========== OVERVIEW ========== -->
+<section class="slide" id="so">
+  <div class="head">
+    <div class="eyebrow rv">02 · OVERVIEW</div>
+    <h2 class="hero rv">학문탐색지도</h2>
+    <p class="def rv">지식의 전체 지형을 파악하고, 원하는 지식까지 길을 찾는 지도</p>
+  </div>
+  <div class="cols">
+    <div class="ocard rv c1">
+      <svg width="56" height="48" viewBox="0 0 56 48"><circle cx="7" cy="9" r="4" fill="#475569"/><circle cx="48" cy="7" r="4" fill="#475569"/><circle cx="10" cy="40" r="4" fill="#475569"/><circle cx="49" cy="39" r="4" fill="#475569"/><circle cx="28" cy="24" r="15" fill="none" stroke="#94a3b8" stroke-width="3"/><text x="28" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#e2e8f0">?</text></svg>
+      <div class="lb">01 문제의식</div>
+      <h3>새로운 지식 영역에서의<br>학습 방향 설정의 어려움</h3>
+      <p class="q">“무엇을 모르는지조차 모른다.”</p>
+      <p>기술 발전으로 지속적인 재학습이 중요해지고, AI로 개별 정보에 접근하기는 쉬워졌습니다. 그러나 낯선 분야에서는 무엇을 알아야 하는지, 어디서부터 배워야 하는지 파악하기 어렵습니다.</p>
+    </div>
+    <div class="oarrow rv c2"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M6 20h26M22 10l10 10-10 10" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="ocard hl rv c2">
+      <svg width="56" height="48" viewBox="0 0 56 48"><path d="M12 30 L28 18 L44 28" stroke="#22d3ee" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="30" r="5" fill="#0b1220" stroke="#22d3ee" stroke-width="3"/><circle cx="44" cy="28" r="5" fill="#0b1220" stroke="#22d3ee" stroke-width="3"/><path d="M28 26 C24 20 20 16 20 11 A8 8 0 1 1 36 11 C36 16 32 20 28 26Z" fill="#22d3ee"/><circle cx="28" cy="11" r="3" fill="#0b1220"/><path d="M4 44 H52" stroke="#334155" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="lb">02 해결 아이디어</div>
+      <h3>학문의 구조와 개념 간 관계를<br>지도로 시각화</h3>
+      <p>낯선 도시에서 지도를 이용하듯, 학문의 구조와 개념 간 관계를 시각화하여 새로운 분야를 스스로 탐색할 수 있도록 합니다.</p>
+    </div>
+    <div class="oarrow rv c3"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M6 20h26M22 10l10 10-10 10" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="ocard rv c3">
+      <svg width="56" height="48" viewBox="0 0 56 48"><path d="M10 34 L26 14 L44 22 M26 14 L30 38 M10 34 L30 38 L44 22" stroke="#3b82f6" stroke-width="2.5" fill="none"/><circle cx="10" cy="34" r="5" fill="#0b1220" stroke="#3b82f6" stroke-width="3"/><circle cx="26" cy="14" r="6" fill="#3b82f6"/><circle cx="44" cy="22" r="5" fill="#0b1220" stroke="#3b82f6" stroke-width="3"/><circle cx="30" cy="38" r="5" fill="#0b1220" stroke="#3b82f6" stroke-width="3"/><rect x="36" y="2" width="18" height="10" rx="3" fill="#10b981"/></svg>
+      <div class="lb">03 구현 방향</div>
+      <h3>메타데이터 기반<br>지식 네트워크</h3>
+      <p>학문의 개념과 관계를 메타데이터 기반 지식 네트워크로 구조화하고, 목적에 따라 다양한 관점으로 시각화합니다. AI를 활용해 지식 구조의 구축·갱신과 학습경로 생성을 지원합니다.</p>
+    </div>
+  </div>
+  <div class="vision rv c4"><span class="lb">VISION</span><p>누구나 낯선 분야에 진입하여, 기초지식부터 인류 지식의 최전선까지 스스로 탐색할 수 있도록 합니다.</p></div>
+</section>
+
+<!-- ========== PROBLEM → FUNCTION ========== -->
+<section class="slide" id="sp">
+  <div class="head">
+    <div class="eyebrow rv">03 · PROBLEM → SOLUTION</div>
+    <h2 class="title rv">문제 분석과 핵심 기능</h2>
+  </div>
+  <div class="phead rv"><span></span><span>새로운 분야를 탐색할 때의 어려움</span><span></span><span>필요한 것</span><span></span><span>학문탐색지도의 기능</span></div>
+  <div class="prows" id="prows"></div>
+</section>
+
+<!-- ========== 2 THE IDEA ========== -->
+<section class="slide" id="s2">
+  <svg class="full" id="mapsvg" viewBox="0 0 2400 1350"></svg>
+  <div class="panel"><div class="inner">
+    <div class="eyebrow rv">04 · THE IDEA</div>
+    <h2 class="title rv">학문을 위한 지도</h2>
+    <p class="sub rv">낯선 도시에서는 지도를 켭니다.<br>낯선 학문에도 지도가 있다면 어떨까요?</p>
+    <p class="name rv">Academic Exploration Map</p>
+    <ol class="steps rv">
+      <li><span class="n">1</span><div><div class="t">전체 지형 보기</div><div class="k">학문 전체 구조 조망</div></div></li>
+      <li><span class="n">2</span><div><div class="t">주변 장소 발견</div><div class="k">몰랐던 연관 지식 발견</div></div></li>
+      <li><span class="n">3</span><div><div class="t">장소 정보 확인</div><div class="k">개념을 여러 관점으로 이해</div></div></li>
+      <li><span class="n">4</span><div><div class="t">길찾기</div><div class="k">목표까지의 학습경로</div></div></li>
+      <li><span class="n">5</span><div><div class="t">학문지도로 전환</div><div class="k">같은 경험을 지식 위에서</div></div></li>
+    </ol>
+    <p class="msg rv m2">전체를 보고, 주변을 발견하고, 목적지까지 길을 찾는 경험을 학문에서도 제공합니다.</p>
+  </div></div>
+  <div class="pcard" id="pcard"></div>
+  <div class="rcard" id="rcard">
+    <div class="hd">길찾기</div>
+    <div class="od">현재 위치 → 강변 국수집</div>
+    <div class="legs"><span class="leg">도보 4분</span><span class="ar">›</span><span class="leg l1">1호선 1정거장</span><span class="ar">›</span><span class="leg tr">중앙역 환승</span><span class="ar">›</span><span class="leg l2">2호선 2정거장</span><span class="ar">›</span><span class="leg">도보 2분</span></div>
+    <div class="tot"><b>16분</b>환승 1회 · 가상의 지도 예시</div>
+  </div>
+</section>
+
+<!-- ========== 3 THE PRODUCT ========== -->
+<section class="slide" id="s3">
+  <div class="left">
+    <div class="eyebrow rv">05 · THE PRODUCT</div>
+    <h2 class="title rv">검색을 넘어<br>탐색으로</h2>
+    <p class="sub rv">같은 지식을 관점에 따라<br>서로 다른 지도로 보여줍니다.</p>
+    <div class="feats rv">
+      <button class="feat" data-view="concept"><div class="tag">WHERE</div><div class="nm">전체 구조 조망</div><div class="ds">개념의 위치와 관계를 보여줍니다.</div></button>
+      <button class="feat" data-view="history"><div class="tag">HOW</div><div class="nm">다양한 맥락 이해</div><div class="ds">같은 지식을 역사의 흐름으로 봅니다.</div></button>
+      <button class="feat" data-view="app"><div class="tag">WHAT NEXT</div><div class="nm">새로운 연결 발견</div><div class="ds">몰라서 찾지 못한 응용을 보여줍니다.</div></button>
+    </div>
+  </div>
+  <div class="app rv">
+    <div class="top">
+      <div class="tabs">
+        <button class="tab" data-view="concept">개념 구조</button>
+        <button class="tab" data-view="history">역사적 흐름</button>
+        <button class="tab" data-view="app">응용·연구</button>
+      </div>
+      <div class="meta">노드를 클릭해 보세요 · 예시 데이터</div>
+    </div>
+    <svg id="kg" viewBox="0 0 672 700"></svg>
+    <div class="legend" id="legend"></div>
+    <div class="detail" id="detail"></div>
+  </div>
+</section>
+
+<!-- ========== 4 NAVIGATION ========== -->
+<section class="slide" id="s4">
+  <div class="left">
+    <div class="eyebrow rv">06 · NAVIGATION <span class="badge">확장 기능 · 구상 단계</span></div>
+    <h2 class="title rv">목표 기반 학습경로</h2>
+    <p class="sub rv">현재 지식에서 목표까지,<br>배울 개념과 순서를 안내합니다.</p>
+    <div class="search rv">
+      <div class="srow"><span class="dot" style="background:#e2e8f0"></span><span class="lb">현재</span><span class="v">기초 수학 학습 완료</span></div>
+      <div class="srow"><span class="dot" style="background:var(--emerald)"></span><span class="lb">목표</span><span class="v">양자컴퓨팅 이해</span></div>
+      <button class="findbtn" id="findbtn">경로 찾기</button>
+    </div>
+    <ol class="itin" id="itin">
+      <li><span class="bar" style="background:#e2e8f0"></span><span class="st">기초 수학</span><span class="ln">출발</span></li>
+      <li><span class="bar" style="background:#3b82f6"></span><span class="st">선형대수</span><span class="ln">수학선</span></li>
+      <li><span class="bar" style="background:#22d3ee"></span><span class="st">양자역학</span><span class="ln">물리선 환승</span></li>
+      <li><span class="bar" style="background:#10b981"></span><span class="st">큐비트·양자게이트</span><span class="ln">양자정보선 환승</span></li>
+      <li><span class="bar" style="background:#10b981"></span><span class="st">양자 알고리즘</span><span class="ln">도착</span></li>
+    </ol>
+    <p class="note rv">예시 경로입니다. 실제 경로는 학습자의 배경과 목표에 따라 달라집니다.</p>
+  </div>
+  <div class="metro"><svg id="metro" viewBox="0 0 1100 880"></svg><div class="stcard" id="stcard"></div></div>
+</section>
+
+<!-- ========== 5 THE FRONTIER ========== -->
+<section class="slide" id="s5">
+  <svg class="full" id="frsvg" viewBox="0 0 1920 1080"></svg>
+  <div class="scrim"></div>
+  <div class="ov">
+    <div class="eyebrow rv">07 · THE FRONTIER <span class="badge">향후 지향 기능</span></div>
+    <h2 class="title rv">지식의 최전선</h2>
+    <p class="sub rv">기초 개념에서 출발해 최신 논문과 미해결 연구문제까지 연결합니다.</p>
+  </div>
+  <p class="fmsg rv f2">지금 알고 있는 것에서,<br><em>아직 알아내지 못한 것</em>까지.</p>
+</section>
+
+<!-- ========== 6 VISION ========== -->
+<section class="slide" id="s6">
+  <svg class="full" id="vsvg" viewBox="0 0 3840 2160"></svg>
+  <div class="center">
+    <div class="grp g1"><p class="copy rv">모든 것을 알 필요는 없습니다.<br>어디로 가야 할지 알 수 있다면.</p></div>
+    <div class="grp g2">
+      <p class="final rv">누구나 낯선 학문에 진입하고,<br>자신만의 경로를 따라 지식의 최전선까지.</p>
+      <p class="wm1 rv">ACADEMIC EXPLORATION MAP</p>
+      <p class="wm2 rv">학문탐색지도</p>
+      <p class="org rv">학생자율세미나 「학문탐색 지도 만들기」</p>
+    </div>
+  </div>
+</section>
+
+<div id="bar">
+  <div class="brand">학문탐색지도 · Academic Exploration Map</div>
+  <div id="prog"></div>
+  <div class="ctrls">
+    <span class="count" id="count">1 / 6</span>
+    <button class="ib" id="bReplay" title="애니메이션 다시 재생 (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    <button class="ib" id="bPrev" title="이전 (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="ib" id="bNext" title="다음 (→, Space)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button class="ib" id="bFull" title="전체화면 (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</div>
+
+</div></div>
+
+<script>
+/* ================= core ================= */
+const NS='http://www.w3.org/2000/svg';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function S(tag,attrs,parent){const e=document.createElementNS(NS,tag);if(attrs)for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function T(parent,x,y,txt,attrs){const t=S('text',Object.assign({x,y},attrs||{}),parent);t.textContent=txt;return t;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const pl=pts=>'M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+let gen=0;
+function later(fn,ms){const g=gen;setTimeout(()=>{if(g===gen)fn();},ms);}
+const EZ={io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,o:t=>1-Math.pow(1-t,3),lin:t=>t};
+function tween(dur,fn,e){e=e||EZ.io;const g=gen;return new Promise(res=>{const t0=performance.now();const f=now=>{if(g!==gen)return;const t=Math.min(1,(now-t0)/dur);fn(e(t));if(t<1)requestAnimationFrame(f);else res();};requestAnimationFrame(f);});}
+function vbOf(svg){return svg.getAttribute('viewBox').split(/[\s,]+/).map(Number);}
+function vbTo(svg,to,dur){const fr=vbOf(svg);return tween(dur,t=>svg.setAttribute('viewBox',fr.map((v,i)=>(v+(to[i]-v)*t).toFixed(2)).join(' ')));}
+function drawIn(el,dur,delay){const L=el.getTotalLength();el.style.transition='none';el.style.strokeDasharray=L+' '+L;el.style.strokeDashoffset=L;later(()=>{el.style.transition='stroke-dashoffset '+dur+'ms cubic-bezier(.45,0,.2,1)';el.style.strokeDashoffset='0';},(delay||0)+40);}
+function show(el,op,dur,delay){el.style.transition='opacity '+(dur||600)+'ms ease';later(()=>{el.style.opacity=op;},(delay||0)+30);}
+function hidden(el){el.style.opacity=0;return el;}
+
+/* ================= SLIDE 1 ================= */
+const LABELS1=['미적분','양자역학','신경망','유전체','거시경제','위상수학','기후모델','인지심리','열역학','언어학','통계학','유기화학','천체물리','면역학','게임이론','정보이론','암호학','뇌과학',
+ '행동경제학','블록체인','고고학','국제정치','재료공학','미생물학','데이터베이스','현대철학','도시계획','생태학','광학','미술사','교육공학','로보틱스','사회학','지질학','음악이론','컴파일러','양자정보','경영전략','해양학','인류학','전자기학','생화학','문학비평','토목공학','확률론','기계학습','조경학','선형대수'];
+const s1={
+  build(){
+    const svg=this.svg=$('#s1svg');svg.innerHTML='';
+    const defs=S('defs',null,svg);
+    const rg=S('radialGradient',{id:'s1glow'},defs);
+    S('stop',{offset:'0','stop-color':'#22d3ee','stop-opacity':'.22'},rg);S('stop',{offset:'1','stop-color':'#22d3ee','stop-opacity':'0'},rg);
+    const cx=1120,cy=640;
+    const cam=this.cam=S('g',null,svg);cam.style.transformOrigin=cx+'px '+cy+'px';cam.style.transform='scale(1.7)';
+    const R=rng(7);this.nodes=[];
+    const cols=['#22d3ee','#3b82f6','#10b981','#94a3b8'];
+    const placed=[];
+    const bad=(sx,sy)=>(sx<1240&&sy<520)||sx<60||sx>1760||sy<40||sy>940;
+    LABELS1.forEach((lb,i)=>{
+      const outer=i>=18;let x,y,ok=false;
+      for(let k=0;k<400&&!ok;k++){
+        const a=R()*Math.PI*2;const r=outer?600+R()*520:230+R()*330;
+        x=cx+Math.cos(a)*r*1.5;y=cy+Math.sin(a)*r*.78;
+        const fx=cx+(x-cx)*.8,fy=cy+(y-cy)*.8,ix=cx+(x-cx)*1.7,iy=cy+(y-cy)*1.7;
+        if(bad(fx,fy))continue;
+        if(!outer&&ix<1300&&iy<540&&ix>-200&&iy>-200)continue;
+        if(Math.hypot(fx-cx,fy-cy)<190)continue;
+        ok=!placed.some(q=>Math.abs(q[0]-fx)<190&&Math.abs(q[1]-fy)<46);
+      }
+      if(!ok)return;
+      placed.push([cx+(x-cx)*.8,cy+(y-cy)*.8]);
+      const g=hidden(S('g',{transform:`translate(${x.toFixed(1)},${y.toFixed(1)})`},cam));
+      const f=S('g',{class:'float'},g);f.style.animationDelay=(-R()*6).toFixed(2)+'s';f.style.animationDuration=(5+R()*4).toFixed(2)+'s';
+      const c=cols[i%4],rr=5+R()*4;
+      S('circle',{r:rr+10,fill:'none',stroke:c,'stroke-opacity':.25,'stroke-width':1.5},f);
+      S('circle',{r:rr,fill:c},f);
+      T(f,rr+16,8,lb,{'font-size':24,fill:'#8b9ab3','font-weight':500});
+      this.nodes.push({g,outer,x,y});
+    });
+    // learner (vector)
+    const L=this.learner=hidden(S('g',{transform:`translate(${cx},${cy})`},cam));
+    S('circle',{r:190,fill:'url(#s1glow)'},L);
+    const ring=S('g',{class:'spin'},L);S('circle',{r:100,fill:'none',stroke:'#334155','stroke-width':2,'stroke-dasharray':'3 11'},ring);
+    S('ellipse',{cx:0,cy:64,rx:42,ry:9,fill:'#000','fill-opacity':.4},L);
+    S('path',{d:'M-32,62 C-32,22 -19,8 0,8 C19,8 32,22 32,62 Z',fill:'#3b82f6'},L);
+    S('path',{d:'M-11,9 L0,24 L11,9',fill:'none',stroke:'#1e40af','stroke-width':3,'stroke-linejoin':'round'},L);
+    S('circle',{cx:0,cy:-16,r:21,fill:'#e2e8f0'},L);
+    S('path',{d:'M-21,-18 C-21,-44 21,-44 21,-18 C14,-30 -10,-32 -21,-18Z',fill:'#1e293b'},L);
+    const bub=S('g',{transform:'translate(44,-92)'},L);
+    S('rect',{x:0,y:0,width:58,height:50,rx:16,fill:'#f1f5f9'},bub);
+    S('path',{d:'M12,48 L6,62 L24,49Z',fill:'#f1f5f9'},bub);
+    T(bub,29,36,'?',{'font-size':34,'font-weight':800,fill:'#0b1220','text-anchor':'middle'});
+    // rays that never reach
+    this.rays=[];
+    this.nodes.filter(n=>!n.outer).slice(0,8).forEach(n=>{
+      const dx=n.x-cx,dy=n.y-cy,len=Math.hypot(dx,dy),k=.5;
+      const l=hidden(S('line',{x1:cx+dx/len*110,y1:cy+dy/len*110,x2:cx+dx*k,y2:cy+dy*k,stroke:'#475569','stroke-width':2,'stroke-dasharray':'4 8','stroke-linecap':'round'},cam));
+      cam.insertBefore(l,cam.firstChild);this.rays.push(l);
+    });
+    $$('#s1 .rv').forEach(e=>e.classList.remove('on'));
+  },
+  steps:[
+    ()=>{$$('#s1 .rv:not(.r2):not(.r3)').forEach(e=>e.classList.add('on'));
+      show(s1.learner,1,900,200);
+      s1.nodes.filter(n=>!n.outer).forEach((n,i)=>show(n.g,1,700,400+i*70));},
+    ()=>{const c=s1.cam;c.style.transition='transform 6s cubic-bezier(.4,0,.2,1)';later(()=>{c.style.transform='scale(.8)';},40);
+      s1.nodes.filter(n=>n.outer).forEach((n,i)=>show(n.g,.9,900,300+i*90));
+      s1.rays.forEach((l,i)=>{show(l,1,400,200+i*160);show(l,0,900,1300+i*160);});},
+    ()=>{$('#s1 .r2').classList.add('on');later(()=>$('#s1 .r3').classList.add('on'),900);}
+  ],
+  auto:[2200,4200]
+};
+
+/* ================= SLIDE 2 ================= */
+const PINS=[
+  {id:'c1',type:'cafe',name:'카페 온기',x:1620,y:560,cat:'카페',walk:3},
+  {id:'r1',type:'food',name:'강변 국수집',x:1760,y:660,cat:'음식점 · 한식',walk:7},
+  {id:'c2',type:'cafe',name:'모래 커피',x:1980,y:600,cat:'카페',walk:9},
+  {id:'r2',type:'food',name:'솥밥 식당',x:1880,y:770,cat:'음식점 · 한식',walk:8},
+  {id:'c3',type:'cafe',name:'느린 다방',x:1680,y:790,cat:'카페',walk:6},
+  {id:'r3',type:'food',name:'숲 비스트로',x:2050,y:720,cat:'음식점 · 양식',walk:11}
+];
+const KN=[ // map position -> knowledge position
+  {id:'S',label:'기초 수학',from:[960,330],to:[960,640],route:1},
+  {id:'A',label:'선형대수',from:[1050,420],to:[1130,470],route:1},
+  {id:'T',label:'양자역학',from:[1300,500],to:[1360,560],route:1},
+  {id:'B',label:'큐비트',from:[1700,690],to:[1590,690],route:1},
+  {id:'r1',label:'양자 알고리즘',from:[1760,660],to:[1720,520],route:1},
+  {id:'c1',label:'양자정보',from:[1620,560],to:[1540,380]},
+  {id:'c2',label:'암호학',from:[1980,600],to:[1770,330]},
+  {id:'r2',label:'양자오류정정',from:[1880,770],to:[1750,770]},
+  {id:'c3',label:'확률론',from:[1680,790],to:[1150,790]},
+  {id:'r3',label:'고전역학',from:[2050,720],to:[1280,330]}
+];
+const KE=[['S','A',1],['A','T',1],['T','B',1],['B','r1',1],['S','c3'],['c3','T'],['r3','T'],['T','c1'],['c1','B'],['c1','c2'],['r1','c2'],['B','r2'],['c1','r1']];
+const ART={
+ food:'<svg width="170" height="120" viewBox="0 0 170 120"><ellipse cx="85" cy="106" rx="58" ry="8" fill="#0b1220" opacity=".12"/><path d="M38 14 L70 58" stroke="#7c5a3a" stroke-width="5" stroke-linecap="round"/><path d="M52 10 L80 58" stroke="#7c5a3a" stroke-width="5" stroke-linecap="round"/><path d="M25 58 h120 a60 44 0 0 1 -120 0z" fill="#22d3ee"/><path d="M25 58 h120" stroke="#0e7490" stroke-width="4" stroke-linecap="round"/><path d="M42 58 q10 -18 20 0 q10 -18 20 0 q10 -18 20 0 q10 -18 20 0" fill="none" stroke="#f5b748" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="50" r="7" fill="#10b981"/><path d="M50 78 h70" stroke="#a5f3fc" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>',
+ cafe:'<svg width="170" height="120" viewBox="0 0 170 120"><ellipse cx="85" cy="106" rx="60" ry="8" fill="#0b1220" opacity=".12"/><ellipse cx="80" cy="96" rx="58" ry="10" fill="#10b981"/><path d="M42 40 h76 v26 a38 32 0 0 1 -76 0z" fill="#f8fafc" stroke="#0f766e" stroke-width="4"/><path d="M118 48 a14 14 0 0 1 0 26" fill="none" stroke="#0f766e" stroke-width="4"/><path d="M62 30 q-6 -10 0 -18 M80 30 q-6 -10 0 -18 M98 30 q-6 -10 0 -18" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/></svg>'
+};
+const s2={
+  FULL:[0,0,2400,1350],ZOOM:[1144,419,1000,562.5],ROUTE:[400,90,1520,855],
+  riverY(x){return 930-140*Math.sin((x/2400)*Math.PI*1.2+.3);},
+  setStep(i){$$('#s2 .steps li').forEach((li,j)=>{li.classList.toggle('on',j===i);li.classList.toggle('done',j<i);});},
+  build(){
+    const svg=this.svg=$('#mapsvg');svg.innerHTML='';svg.setAttribute('viewBox',this.FULL.join(' '));
+    $('#pcard').classList.remove('on');$('#rcard').classList.remove('on');
+    $$('#s2 .rv').forEach(e=>e.classList.remove('on'));this.setStep(-1);this.zoomed=false;this.kmode=false;
+    const R=rng(11);
+    const defs=S('defs',null,svg);
+    const pat=S('pattern',{id:'kdots',width:36,height:36,patternUnits:'userSpaceOnUse'},defs);S('circle',{cx:18,cy:18,r:1.8,fill:'#22304a'},pat);
+    const base=this.base=S('g',null,svg);
+    S('rect',{x:-300,y:-300,width:3000,height:1950,fill:'#1b2840'},base);
+    const parks=[{x:165,y:134,w:270,h:212},{x:1815,y:1094,w:270,h:212},{x:915,y:614,w:120,h:92},{x:615,y:974,w:270,h:212}];
+    const hit=(bx,by,w,h)=>parks.some(p=>bx<p.x+p.w&&bx+w>p.x&&by<p.y+p.h&&by+h>p.y);
+    const blocks=S('g',null,base);
+    for(let x=0;x<2400;x+=150)for(let y=0;y<1350;y+=120){
+      const bx=x+15,by=y+14,w=120,h=92;
+      if(Math.abs(by+h/2-this.riverY(bx+w/2))<108)continue;
+      if(hit(bx,by,w,h))continue;
+      const fill=R()<.35?'#16233b':'#121c30',k=R();
+      if(k<.28){S('rect',{x:bx,y:by,width:54,height:h,rx:6,fill},blocks);S('rect',{x:bx+66,y:by,width:54,height:h,rx:6,fill},blocks);}
+      else if(k<.45){S('rect',{x:bx,y:by,width:w,height:40,rx:6,fill},blocks);S('rect',{x:bx,y:by+52,width:w,height:40,rx:6,fill},blocks);}
+      else S('rect',{x:bx,y:by,width:w,height:h,rx:6,fill},blocks);
+    }
+    parks.forEach(p=>{S('rect',{x:p.x,y:p.y,width:p.w,height:p.h,rx:26,fill:'#123a30'},base);const n=Math.round(p.w*p.h/4200);for(let i=0;i<n;i++)S('circle',{cx:p.x+20+R()*(p.w-40),cy:p.y+20+R()*(p.h-40),r:8+R()*10,fill:'#17503f'},base);});
+    let d='';for(let x=-200;x<=2600;x+=40)d+=(x===-200?'M':'L')+x+','+this.riverY(x).toFixed(1);
+    S('path',{d,fill:'none',stroke:'#0c2b49','stroke-width':132,'stroke-linejoin':'round'},base);
+    S('path',{d,fill:'none',stroke:'#0f3658','stroke-width':100,'stroke-linejoin':'round'},base);
+    const av=S('g',{stroke:'#2a3b5c','stroke-width':18,'stroke-linecap':'round'},base);
+    [240,480].forEach(y=>S('line',{x1:-200,y1:y,x2:2600,y2:y},av));
+    [750,1500,2100].forEach(x=>S('line',{x1:x,y1:-200,x2:x,y2:1550},av));
+    const lab=S('g',{'font-size':30,'font-weight':700,fill:'#5d7194','letter-spacing':8,'text-anchor':'middle',class:'plabel'},base);
+    [['서림동',380,640],['중앙동',1120,300],['강변동',1840,470],['남산동',1120,1200],['하늘동',2200,1200],['북촌동',2000,170]].forEach(a=>{const t=T(lab,a[1],a[2],a[0]);t.setAttribute('style','font-size:30px;fill:#5d7194;stroke-width:6px');});
+    T(base,330,this.riverY(330)+10,'한빛강',{'font-size':26,'font-style':'italic',fill:'#3d6c99','letter-spacing':6});
+    // subway
+    const sub=this.sub=S('g',null,svg);
+    this.L1=[[200,250],[500,300],[820,380],[1050,420],[1300,500],[1550,420],[1900,380],[2250,300]];
+    this.L2=[[1150,150],[1300,500],[1500,620],[1700,690],[2000,1080],[2150,1300]];
+    [[this.L1,'#3b82f6'],[this.L2,'#10b981']].forEach(([pts,c])=>{
+      S('path',{d:pl(pts),fill:'none',stroke:c,'stroke-width':9,'stroke-opacity':.55,'stroke-linejoin':'round','stroke-linecap':'round'},sub);
+      pts.slice(1,-1).forEach(p=>{if(p[0]===1300)return;S('circle',{cx:p[0],cy:p[1],r:9,fill:'#0b1220',stroke:c,'stroke-width':4},sub);});
+    });
+    S('circle',{cx:1300,cy:500,r:14,fill:'#f1f5f9',stroke:'#0b1220','stroke-width':4},sub);
+    // pins
+    const pins=this.pinsG=S('g',null,svg);this.pinEls={};
+    PINS.forEach(p=>{
+      const g=hidden(S('g',{transform:`translate(${p.x},${p.y})`,class:'pin'},pins));
+      const inner=S('g',{class:'pin-in'},g);const ss=S('g',{class:'pin-s'},inner);
+      S('ellipse',{cx:0,cy:2,rx:12,ry:4,fill:'#000','fill-opacity':.45},ss);
+      const sc=S('g',{transform:'scale(.62)'},ss);
+      S('path',{d:'M0,0 C-10,-16 -28,-34 -28,-56 A28,28 0 1 1 28,-56 C28,-34 10,-16 0,0Z',fill:p.type==='cafe'?'#10b981':'#22d3ee',stroke:'#0b1220','stroke-width':3},sc);
+      if(p.type==='cafe'){
+        S('path',{d:'M-11,-66 h18 v7 a9,9 0 0 1 -18,0z',fill:'#fff'},sc);
+        S('path',{d:'M7,-64 a5,5 0 0 1 0,9',fill:'none',stroke:'#fff','stroke-width':3},sc);
+        S('path',{d:'M-14,-45 h24',stroke:'#fff','stroke-width':3,'stroke-linecap':'round'},sc);
+      }else{
+        S('path',{d:'M-12,-70 v9 M-8,-70 v9 M-4,-70 v9 M-12,-61 a4,4 0 0 0 8,0 M-8,-57 v15',fill:'none',stroke:'#fff','stroke-width':2.6,'stroke-linecap':'round'},sc);
+        S('path',{d:'M7,-70 c7,4 7,13 0,16 v12',fill:'none',stroke:'#fff','stroke-width':3,'stroke-linecap':'round'},sc);
+      }
+      T(ss,20,-22,p.name,{class:'plabel'});
+      g.addEventListener('click',e=>{e.stopPropagation();this.openCard(p.id);});
+      this.pinEls[p.id]=g;
+    });
+    this.route=S('g',null,svg);
+    this.know=hidden(S('g',null,svg));
+    svg.onclick=()=>{if(step<this.steps.length-1)next();};
+  },
+  openCard(id){
+    if(!this.zoomed||step>=4)return;
+    const p=PINS.find(q=>q.id===id);const c=$('#pcard');
+    Object.entries(this.pinEls).forEach(([k,g])=>g.classList.toggle('sel',k===id));
+    c.innerHTML=`<div class="art" style="background:${p.type==='cafe'?'#dcf7ec':'#dff6fb'}">${ART[p.type]}</div><div class="body"><h4>${p.name}</h4><div class="cat">${p.cat}</div><div class="row"><span class="chip g">영업 중</span><span class="chip">도보 ${p.walk}분</span></div>${id==='r1'?'<button class="go" id="goRoute">길찾기</button>':''}<div class="fake">가상의 지도 예시</div></div>`;
+    const v=vbOf(this.svg);const sx=(p.x-v[0])/v[2]*1920,sy=(p.y-v[1])/v[3]*1080;
+    let left=sx+52,top=sy-230;if(left>1920-420)left=sx-52-380;top=Math.max(90,Math.min(top,1080-460));
+    c.style.left=left+'px';c.style.top=top+'px';c.classList.add('on');
+    const b=$('#goRoute');if(b)b.onclick=e=>{e.stopPropagation();while(step<4)advance();};
+  },
+  walk(pts,delay,dur){
+    const p=S('path',{d:pl(pts),fill:'none'},this.route);const L=p.getTotalLength();const n=Math.max(2,Math.floor(L/16));
+    for(let i=0;i<=n;i++){const q=p.getPointAtLength(i/n*L);const c=hidden(S('circle',{cx:q.x,cy:q.y,r:4.2,fill:'#e2e8f0'},this.route));later(()=>{c.style.opacity=1;},delay+i*dur/n);}
+  },
+  ride(pts,color,delay,dur){
+    const glow=S('path',{d:pl(pts),fill:'none',stroke:color,'stroke-width':30,'stroke-opacity':.22,'stroke-linecap':'round','stroke-linejoin':'round'},this.route);
+    const main=S('path',{d:pl(pts),fill:'none',stroke:color,'stroke-width':12,'stroke-linecap':'round','stroke-linejoin':'round'},this.route);
+    const L=main.getTotalLength();[glow,main].forEach(e=>{e.style.strokeDasharray=L+' '+L;e.style.strokeDashoffset=L;});
+    const train=hidden(S('circle',{r:11,fill:'#fff',stroke:color,'stroke-width':5},this.route));
+    later(()=>{train.style.opacity=1;tween(dur,t=>{const off=L*(1-t);glow.style.strokeDashoffset=off;main.style.strokeDashoffset=off;const q=main.getPointAtLength(t*L);train.setAttribute('cx',q.x);train.setAttribute('cy',q.y);},EZ.io).then(()=>show(train,0,300));},delay);
+  },
+  routeAnim(){
+    $('#pcard').classList.remove('on');
+    vbTo(this.svg,this.ROUTE,1600);
+    Object.entries(this.pinEls).forEach(([id,g])=>{g.classList.toggle('sel',id==='r1');g.style.transition='opacity .6s';g.style.opacity=id==='r1'?1:.22;});
+    const R=this.route;R.innerHTML='';
+    const st=hidden(S('g',{transform:'translate(960,330)'},R));
+    S('circle',{r:16,fill:'#3b82f6','fill-opacity':.35,class:'pulse'},st);S('circle',{r:13,fill:'#3b82f6',stroke:'#fff','stroke-width':4},st);
+    T(st,0,-28,'출발',{class:'mlabel','text-anchor':'middle'});
+    show(st,1,500,900);
+    this.walk([[960,330],[960,420],[1050,420]],1300,600);
+    this.ride([[1050,420],[1300,500]],'#3b82f6',2000,1000);
+    later(()=>{const tg=S('g',{transform:'translate(1300,500)'},R);S('circle',{r:16,fill:'none',stroke:'#fff','stroke-width':3,class:'pulse'},tg);S('circle',{r:14,fill:'#f1f5f9',stroke:'#0b1220','stroke-width':4},tg);const tl=T(R,1324,466,'중앙역 환승',{class:'mlabel'});hidden(tl);show(tl,1,400);},3000);
+    this.ride([[1300,500],[1500,620],[1700,690]],'#10b981',3300,1300);
+    this.walk([[1700,690],[1760,690],[1760,664]],4650,400);
+    later(()=>{const t=hidden(T(R,1760,600,'도착',{class:'mlabel','text-anchor':'middle'}));show(t,1,400);},5050);
+    later(()=>{if(!s2.kmode)$('#rcard').classList.add('on');},5200);
+  },
+  toKnowledge(){
+    this.kmode=true;$('#rcard').classList.remove('on');$('#pcard').classList.remove('on');
+    [this.base,this.sub,this.pinsG,this.route].forEach((g,i)=>show(g,0,1100,i*80));
+    const K=this.know;K.innerHTML='';K.style.opacity=1;
+    const bg=hidden(S('rect',{x:-300,y:-300,width:3000,height:1950,fill:'url(#kdots)'},K));show(bg,1,1400,400);
+    const eg=S('g',null,K),ng=S('g',null,K);const pos={};
+    KN.forEach((n,i)=>{
+      pos[n.id]=n.to;
+      const g=hidden(S('g',null,ng));g.style.transform=`translate(${n.from[0]}px,${n.from[1]}px)`;
+      if(n.route){S('circle',{r:30,fill:'#10b981','fill-opacity':.14},g);S('circle',{r:19,fill:'#0b1220',stroke:'#10b981','stroke-width':5},g);S('circle',{r:6,fill:'#10b981'},g);}
+      else{S('circle',{r:15,fill:'#0b1220',stroke:'#22d3ee','stroke-width':3.5},g);}
+      T(g,0,n.route?50:42,n.label,{class:'klabel','text-anchor':'middle'});
+      later(()=>{g.style.transition='opacity .5s ease';g.style.opacity=1;},500+i*60);
+      later(()=>{g.style.transition='transform 1.6s cubic-bezier(.65,0,.35,1), opacity .5s';g.style.transform=`translate(${n.to[0]}px,${n.to[1]}px)`;},1400);
+    });
+    later(()=>{KE.forEach((e,i)=>{const a=pos[e[0]],b=pos[e[1]];const l=S('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:e[2]?'#10b981':'#3b4a66','stroke-width':e[2]?6:2.5,'stroke-linecap':'round'},eg);drawIn(l,e[2]?600:500,e[2]?500+i*260:i*40);});},3100);
+    later(()=>$('#s2 .m2').classList.add('on'),4300);
+  },
+  steps:[
+    ()=>{$$('#s2 .rv:not(.m2)').forEach(e=>e.classList.add('on'));s2.setStep(0);},
+    ()=>{s2.setStep(1);vbTo(s2.svg,s2.ZOOM,1900).then(()=>{s2.zoomed=true;});},
+    ()=>{s2.zoomed=true;Object.values(s2.pinEls).forEach((g,i)=>later(()=>{g.style.opacity=1;g.firstChild.classList.add('drop');},i*130));},
+    ()=>{s2.setStep(2);s2.openCard('r1');},
+    ()=>{s2.setStep(3);s2.routeAnim();},
+    ()=>{s2.setStep(4);s2.toKnowledge();}
+  ],
+  auto:[1500,2500,1600,3000,6400]
+};
+
+/* ================= SLIDE 3 ================= */
+const TYPES={core:{n:'핵심 개념',bg:'rgba(34,211,238,.15)',fg:'#67e8f9'},theory:{n:'기초 이론',bg:'rgba(59,130,246,.18)',fg:'#93c5fd'},concept:{n:'개념',bg:'rgba(34,211,238,.12)',fg:'#a5f3fc'},app:{n:'응용·연구',bg:'rgba(16,185,129,.16)',fg:'#6ee7b7'},event:{n:'역사적 사건',bg:'rgba(245,183,72,.16)',fg:'#fcd34d'}};
+const EDGE={prereq:{n:'선수지식',c:'#3b82f6',dash:'',arrow:1},hier:{n:'상위·하위',c:'#94a3b8',dash:'8 7',arrow:0},apply:{n:'응용·연구',c:'#10b981',dash:'2 8',arrow:1},history:{n:'역사적 계승',c:'#f5b748',dash:'',arrow:1}};
+const KGN={
+  qc:{l:'양자컴퓨팅',t:'core',d:'양자역학의 중첩과 얽힘을 이용해 정보를 처리하는 계산 방식입니다.',m:{분야:'양자정보과학',상위:'양자정보',선수지식:'선형대수 · 양자역학',시기:'1982년 파인만의 제안'}},
+  qm:{l:'양자역학',t:'theory',d:'원자 이하 미시 세계의 현상을 설명하는 물리학 이론입니다.',m:{분야:'물리학',하위:'양자얽힘 · 양자정보',시기:'1920년대 정립'}},
+  la:{l:'선형대수',t:'theory',d:'벡터와 행렬을 다루는 수학 분야로, 양자 상태를 표현하는 언어입니다.',m:{분야:'수학',쓰임:'양자 상태와 연산 표현'}},
+  prob:{l:'확률론',t:'theory',d:'불확실한 현상을 수학적으로 다루는 분야로, 측정 결과를 해석할 때 쓰입니다.',m:{분야:'수학',쓰임:'측정 결과 해석'}},
+  qi:{l:'양자정보',t:'concept',d:'정보를 양자 상태로 표현하고 처리하는 방법을 연구하는 분야입니다.',m:{상위:'양자역학',하위:'양자컴퓨팅'}},
+  qubit:{l:'큐비트',t:'concept',d:'0과 1의 중첩 상태를 가질 수 있는 양자 정보의 기본 단위입니다.',m:{상위:'양자컴퓨팅',선수지식:'선형대수'}},
+  gate:{l:'양자게이트',t:'concept',d:'큐비트의 상태를 바꾸는 연산으로, 양자 회로를 구성합니다.',m:{상위:'양자컴퓨팅',선수지식:'큐비트'}},
+  ent:{l:'양자얽힘',t:'concept',d:'두 입자의 상태가 서로 묶여 따로 기술할 수 없는 양자 현상입니다.',m:{상위:'양자역학',시기:'1935년 EPR 논문'}},
+  qec:{l:'양자오류정정',t:'concept',d:'잡음으로 생기는 큐비트 오류를 찾아 바로잡는 방법입니다.',m:{상위:'양자컴퓨팅',시기:'1995년~',상태:'활발한 연구 분야'}},
+  qalg:{l:'양자 알고리즘',t:'app',d:'양자 컴퓨터에서 특정 문제를 고전 컴퓨터보다 효율적으로 푸는 알고리즘입니다.',m:{상위:'양자컴퓨팅',예시:'쇼어 · 그로버'}},
+  shor:{l:'쇼어 알고리즘',t:'app',d:'큰 수의 소인수분해를 효율적으로 푸는 양자 알고리즘입니다.',m:{시기:'1994년',응용:'암호학'}},
+  grover:{l:'그로버 알고리즘',t:'app',d:'정렬되지 않은 데이터 검색을 제곱근 수준으로 빠르게 합니다.',m:{시기:'1996년',상위:'양자 알고리즘'}},
+  crypto:{l:'암호학',t:'app',d:'쇼어 알고리즘은 RSA 같은 공개키 암호의 안전성에 영향을 줍니다.',m:{분야:'정보보안',관련:'쇼어 알고리즘'}},
+  qsim:{l:'양자 시뮬레이션',t:'app',d:'분자나 물질처럼 양자적인 시스템을 양자 컴퓨터로 모사합니다.',m:{분야:'화학 · 재료',관련:'파인만의 제안(1982)'}},
+  qml:{l:'양자 머신러닝',t:'app',d:'양자 계산을 기계학습에 활용하려는 연구 분야입니다.',m:{분야:'인공지능',상태:'연구 진행 중'}},
+  sup:{l:'양자 우위 실험',t:'event',d:'구글 연구진이 특정 계산에서 양자 우위를 달성했다고 발표했습니다.',m:{시기:'2019년',의미:'특정 과제에 한정된 결과'}}
+};
+const KGV={
+  concept:{pos:{qc:[360,360],qm:[150,170],la:[90,390],prob:[140,590],qi:[380,120],ent:[340,600],qubit:[580,190],gate:[600,390],qec:[560,600]},
+    edges:[['qm','qi','hier'],['qi','qc','hier'],['qm','qc','prereq'],['la','qc','prereq'],['prob','qc','prereq'],['qm','ent','hier'],['ent','qc','prereq'],['qc','qubit','hier'],['qc','gate','hier'],['qubit','gate','prereq'],['qc','qec','hier'],['gate','qec','prereq']]},
+  history:{pos:{qm:[70,230],ent:[158,470],qc:[246,230],shor:[334,470],qec:[422,230],grover:[510,470],sup:[598,230]},
+    years:{qm:'1925',ent:'1935',qc:'1982',shor:'1994',qec:'1995',grover:'1996',sup:'2019'},
+    edges:[['qm','ent','history'],['ent','qc','history'],['qc','shor','history'],['shor','qec','history'],['qec','grover','history'],['grover','sup','history']]},
+  app:{pos:{qc:[300,350],qalg:[440,210],grover:[575,100],shor:[575,350],crypto:[575,590],qsim:[110,170],qml:[110,540],qec:[330,610]},
+    edges:[['qc','qalg','apply'],['qalg','grover','hier'],['qalg','shor','hier'],['shor','crypto','apply'],['qc','qsim','apply'],['qc','qml','apply'],['qc','qec','apply']]}
+};
+const RAD={core:40,theory:32,concept:27,app:31,event:24};
+const s3={
+  build(){
+    const svg=this.svg=$('#kg');svg.innerHTML='';
+    const defs=S('defs',null,svg);
+    Object.entries(EDGE).forEach(([k,e])=>{if(!e.arrow)return;const m=S('marker',{id:'ar-'+k,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);S('path',{d:'M0,0 L10,5 L0,10 z',fill:e.c},m);});
+    const bg=S('rect',{x:0,y:0,width:672,height:700,fill:'transparent'},svg);bg.addEventListener('click',()=>this.clearSel());
+    this.decor=S('g',null,svg);this.edgesG=S('g',null,svg);this.nodesG=S('g',null,svg);
+    this.els={};this.lbl={};
+    Object.entries(KGN).forEach(([id,n])=>{
+      const g=hidden(S('g',{class:'kn '+n.t},this.nodesG));g.style.transform='translate(336px,350px)';g.style.pointerEvents='none';
+      if(n.t==='core'){S('circle',{r:52,fill:'#22d3ee','fill-opacity':.25,class:'breath'},g);S('circle',{r:36,fill:'#22d3ee'},g);S('circle',{r:12,fill:'#0e1729'},g);}
+      else if(n.t==='theory'){S('rect',{x:-26,y:-26,width:52,height:52,rx:12,fill:'#0f1a2e',stroke:'#3b82f6','stroke-width':3.5},g);S('rect',{x:-9,y:-9,width:18,height:18,rx:4,fill:'#3b82f6'},g);}
+      else if(n.t==='concept'){S('circle',{r:22,fill:'#0f1a2e',stroke:'#22d3ee','stroke-width':3.5},g);S('circle',{r:6,fill:'#22d3ee'},g);}
+      else if(n.t==='app'){S('path',{d:'M0,-28 L28,0 L0,28 L-28,0Z',fill:'#0f1a2e',stroke:'#10b981','stroke-width':3.5,'stroke-linejoin':'round'},g);S('circle',{r:6,fill:'#10b981'},g);}
+      else{S('circle',{r:19,fill:'#0f1a2e',stroke:'#f5b748','stroke-width':3.5},g);S('circle',{r:6,fill:'#f5b748'},g);}
+      this.lbl[id]=T(g,0,RAD[n.t]+28,n.l,{'text-anchor':'middle'});
+      g.addEventListener('click',e=>{e.stopPropagation();this.select(id);});
+      this.els[id]=g;
+    });
+    this.view=null;this.sel=null;this.placeholder();
+    $$('#s3 .tab,#s3 .feat').forEach(b=>b.classList.remove('on'));
+    $$('#s3 .rv').forEach(e=>e.classList.remove('on'));
+    this.legend();
+  },
+  legend(){
+    const ic={core:'<circle cx="11" cy="11" r="9" fill="#22d3ee"/>',theory:'<rect x="3" y="3" width="16" height="16" rx="4" fill="none" stroke="#3b82f6" stroke-width="2.5"/>',concept:'<circle cx="11" cy="11" r="8" fill="none" stroke="#22d3ee" stroke-width="2.5"/>',app:'<path d="M11 2 L20 11 L11 20 L2 11Z" fill="none" stroke="#10b981" stroke-width="2.5"/>',event:'<circle cx="11" cy="11" r="8" fill="none" stroke="#f5b748" stroke-width="2.5"/>'};
+    let h='<div class="rw"><span class="h">노드</span>'+Object.keys(ic).map(k=>`<span class="it"><svg width="22" height="22">${ic[k]}</svg>${TYPES[k].n}</span>`).join('')+'</div>';
+    h+='<div class="rw"><span class="h">관계</span>'+Object.values(EDGE).map(e=>`<span class="it"><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" stroke="${e.c}" stroke-width="3" stroke-dasharray="${e.dash}" stroke-linecap="round"/></svg>${e.n}</span>`).join('')+'</div>';
+    $('#legend').innerHTML=h;
+  },
+  placeholder(){$('#detail').innerHTML='<div class="ph"><svg width="56" height="56" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="10" stroke="#22d3ee" stroke-width="3"/><circle cx="10" cy="12" r="5" stroke="#475569" stroke-width="2.5"/><circle cx="47" cy="14" r="5" stroke="#475569" stroke-width="2.5"/><circle cx="44" cy="46" r="5" stroke="#475569" stroke-width="2.5"/><path d="M14 15l7 6M43 18l-7 5M41 42l-6-6" stroke="#475569" stroke-width="2.5"/></svg>노드를 선택하면<br>개념의 메타데이터와<br>연결 관계가 표시됩니다.</div>';},
+  render(view){
+    if(this.view===view)return;const first=!this.view;this.view=view;this.clearSel();
+    $$('#s3 .tab,#s3 .feat').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+    const old=[...this.edgesG.children,...this.decor.children];old.forEach(e=>{e.style.transition='opacity .25s';e.style.opacity=0;});setTimeout(()=>old.forEach(e=>e.remove()),300);
+    const V=KGV[view];let i=0;
+    Object.entries(this.els).forEach(([id,g])=>{
+      const p=V.pos[id];
+      this.lbl[id].setAttribute('y',view==='history'&&p&&p[1]<340?-(RAD[KGN[id].t]+16):RAD[KGN[id].t]+28);
+      if(p){
+        if(g.style.opacity==='0'||g.style.opacity===''){g.style.transition='none';g.style.transform=`translate(${p[0]}px,${p[1]}px)`;g.getBoundingClientRect();g.style.transition=`opacity .55s ease ${first?(.15+i*.07):.5}s`;}
+        else{g.style.transition='transform .9s cubic-bezier(.65,0,.35,1), opacity .5s ease';g.style.transform=`translate(${p[0]}px,${p[1]}px)`;}
+        g.style.opacity=1;g.style.pointerEvents='auto';i++;
+      }else{g.style.transition='opacity .35s ease';g.style.opacity=0;g.style.pointerEvents='none';}
+    });
+    if(view==='history'){
+      const ax=hidden(S('line',{x1:24,y1:350,x2:648,y2:350,stroke:'#334155','stroke-width':2.5},this.decor));show(ax,1,500,500);
+      Object.entries(V.pos).forEach(([id,p],j)=>{
+        const top=p[1]<350;
+        const stem=hidden(S('line',{x1:p[0],y1:top?p[1]+30:350,x2:p[0],y2:top?350:p[1]-30,stroke:'#334155','stroke-width':2,'stroke-dasharray':'3 5'},this.decor));
+        const dt=hidden(S('circle',{cx:p[0],cy:350,r:5,fill:'#f5b748'},this.decor));
+        const yr=hidden(T(this.decor,p[0],top?380:330,V.years[id],{'font-size':18,'font-weight':700,fill:'#f5b748','text-anchor':'middle'}));
+        [stem,dt,yr].forEach(e=>show(e,1,400,700+j*80));
+      });
+    }
+    later(()=>this.drawEdges(V),first?900:950);
+  },
+  drawEdges(V){
+    V.edges.forEach(([a,b,t],i)=>{
+      const pa=V.pos[a],pb=V.pos[b],dx=pb[0]-pa[0],dy=pb[1]-pa[1],len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
+      const ra=RAD[KGN[a].t],rb=RAD[KGN[b].t]+(EDGE[t].arrow?6:0);
+      const l=S('line',{x1:pa[0]+ux*ra,y1:pa[1]+uy*ra,x2:pb[0]-ux*rb,y2:pb[1]-uy*rb,stroke:EDGE[t].c,'stroke-width':t==='hier'?2.5:3,'stroke-linecap':'round',class:'ke'},this.edgesG);
+      l.dataset.a=a;l.dataset.b=b;l.dataset.t=t;
+      if(EDGE[t].dash){l.setAttribute('stroke-dasharray',EDGE[t].dash);hidden(l);show(l,1,500,i*70);if(EDGE[t].arrow)l.setAttribute('marker-end','url(#ar-'+t+')');}
+      else{drawIn(l,550,i*70);if(EDGE[t].arrow)later(()=>l.setAttribute('marker-end','url(#ar-'+t+')'),i*70+560);}
+    });
+  },
+  select(id){
+    if(!this.view||!KGV[this.view].pos[id])return;
+    this.sel=id;const V=KGV[this.view];const nb=[];
+    V.edges.forEach(([a,b,t])=>{if(a===id)nb.push([b,t]);if(b===id)nb.push([a,t]);});
+    const keep=new Set([id,...nb.map(x=>x[0])]);
+    Object.entries(this.els).forEach(([k,g])=>g.classList.toggle('dim',!keep.has(k)&&!!V.pos[k]));
+    $$('.ke',this.edgesG).forEach(l=>l.classList.toggle('dim',l.dataset.a!==id&&l.dataset.b!==id));
+    const n=KGN[id],ty=TYPES[n.t],d=$('#detail');
+    const groups={};nb.forEach(([k,t])=>{(groups[t]=groups[t]||[]).push(k);});
+    d.innerHTML=`<div class="in fresh"><span class="ty" style="background:${ty.bg};color:${ty.fg}">${ty.n}</span><h4>${n.l}</h4><p>${n.d}</p><div class="sec">메타데이터</div><dl>${Object.entries(n.m).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><div class="sec">이 관점의 연결</div><dl>${Object.entries(groups).map(([t,ks])=>`<dt style="color:${EDGE[t].c}">${EDGE[t].n}</dt><dd>${ks.map(k=>`<button data-id="${k}">${KGN[k].l}</button>`).join('')}</dd>`).join('')}</dl></div>`;
+    setTimeout(()=>{const i=$('.in',d);if(i)i.classList.remove('fresh');},30);
+    $$('button',d).forEach(b=>b.onclick=()=>this.select(b.dataset.id));
+  },
+  clearSel(){this.sel=null;Object.values(this.els||{}).forEach(g=>g.classList.remove('dim'));$$('.ke').forEach(l=>l.classList.remove('dim'));this.placeholder();},
+  steps:[
+    ()=>{$$('#s3 .rv').forEach(e=>e.classList.add('on'));s3.render('concept');later(()=>{if(s3.view==='concept'&&!s3.sel)s3.select('qc');},2800);},
+    ()=>s3.render('history'),
+    ()=>s3.render('app')
+  ],
+  auto:[]
+};
+$$('#s3 .tab,#s3 .feat').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.view;s3.render(v);step=['concept','history','app'].indexOf(v);ui();b.blur();}));
+
+/* ================= SLIDE 4 ================= */
+const ST={
+  A:{n:'기초 수학',p:[140,660],l:[140,712,'middle'],topics:'함수, 미분과 적분, 복소수',course:'미적분학'},
+  B:{n:'선형대수',p:[360,660],l:[360,712,'middle'],topics:'벡터 공간, 행렬, 고유값, 내적',course:'선형대수학',x:1},
+  C:{n:'확률론',p:[640,660],l:[640,712,'middle'],topics:'확률분포, 기댓값, 조건부확률',course:'확률론'},
+  D:{n:'수치해석',p:[900,660],l:[900,712,'middle'],topics:'근사, 오차, 수치 계산',course:'수치해석'},
+  E:{n:'고전역학',p:[160,460],l:[160,424,'middle'],topics:'뉴턴 역학, 에너지, 진동',course:'일반물리학'},
+  G:{n:'양자역학',p:[560,460],l:[588,508,'start'],topics:'중첩, 측정, 슈뢰딩거 방정식, 스핀',course:'양자역학 입문',x:1},
+  I:{n:'고체물리',p:[940,460],l:[940,508,'middle'],topics:'결정 구조, 띠 이론, 반도체',course:'고체물리학'},
+  J:{n:'큐비트·양자게이트',p:[560,360],l:[532,367,'end'],topics:'큐비트 표현, 블로흐 구, 양자 회로',course:'양자정보 개론'},
+  K:{n:'양자 알고리즘',p:[800,280],l:[800,330,'middle'],topics:'도이치–조사, 그로버, 쇼어 알고리즘',course:'양자 알고리즘',x:1},
+  L:{n:'양자 암호',p:[1000,280],l:[1000,330,'middle'],topics:'양자 키 분배, BB84 프로토콜',course:'양자암호 특론'},
+  Dm:{n:'이산수학',p:[320,170],l:[320,138,'middle'],topics:'집합, 그래프, 논리',course:'이산수학'},
+  Al:{n:'알고리즘 기초',p:[720,170],l:[720,138,'middle'],topics:'복잡도, 정렬, 탐색',course:'알고리즘'}
+};
+const MLINES=[{n:'수학선',c:'#3b82f6',pts:['A','B','C','D']},{n:'물리선',c:'#22d3ee',pts:['E','B','G','I']},{n:'양자정보선',c:'#10b981',pts:['G','J',[560,320],[600,280],'K','L']},{n:'컴퓨터선',c:'#64748b',pts:['Dm','Al',[800,250],'K']}];
+const MROUTE=[{pts:['A','B'],c:'#3b82f6',arrive:'B'},{pts:['B','G'],c:'#22d3ee',arrive:'G'},{pts:['G','J'],c:'#10b981',arrive:'J'},{pts:['J',[560,320],[600,280],'K'],c:'#10b981',arrive:'K'}];
+const P4=p=>typeof p==='string'?ST[p].p:p;
+const s4={
+  build(){
+    const svg=this.svg=$('#metro');svg.innerHTML='';this.pick=null;
+    $('#stcard').classList.remove('on');$$('#itin li').forEach(li=>li.classList.remove('on'));$$('#s4 .rv').forEach(e=>e.classList.remove('on'));
+    const pat=S('pattern',{id:'mgrid',width:40,height:40,patternUnits:'userSpaceOnUse'},S('defs',null,svg));S('circle',{cx:20,cy:20,r:1.6,fill:'#1c2840'},pat);
+    S('rect',{x:0,y:0,width:1100,height:880,rx:24,fill:'url(#mgrid)'},svg).addEventListener('click',()=>$('#stcard').classList.remove('on'));
+    // legend
+    const lg=S('g',{transform:'translate(40,44)'},svg);let x=0;
+    MLINES.forEach(L=>{S('rect',{x,y:-14,width:28,height:8,rx:4,fill:L.c},lg);const t=T(lg,x+38,-4,L.n,{'font-size':18,'font-weight':600,fill:'#94a3b8'});x+=38+L.n.length*19+30;});
+    this.linesG=S('g',null,svg);this.routeG=S('g',null,svg);this.stG=S('g',null,svg);
+    this.lineEls=MLINES.map(L=>{const p=S('path',{d:pl(L.pts.map(P4)),fill:'none',stroke:L.c,'stroke-width':12,'stroke-linecap':'round','stroke-linejoin':'round','stroke-opacity':.32},this.linesG);p.style.opacity=0;return p;});
+    this.stEls={};
+    Object.entries(ST).forEach(([id,s])=>{
+      const g=hidden(S('g',{class:'stn'},this.stG));
+      S('circle',{cx:s.p[0],cy:s.p[1],r:26,fill:'transparent'},g);
+      if(s.x)S('circle',{cx:s.p[0],cy:s.p[1],r:15,fill:'#f1f5f9',stroke:'#0b1220','stroke-width':4.5},g);
+      else{const ln=MLINES.find(L=>L.pts.includes(id));S('circle',{cx:s.p[0],cy:s.p[1],r:10,fill:'#0b1220',stroke:ln.c,'stroke-width':4.5},g);}
+      T(g,s.l[0],s.l[1],s.n,{class:'slabel','text-anchor':s.l[2]});
+      g.addEventListener('click',e=>{e.stopPropagation();this.card(id);});
+      this.stEls[id]=g;
+    });
+  },
+  card(id){
+    const s=ST[id],c=$('#stcard');
+    c.innerHTML=`<div><span class="ty" style="background:#d1fae5;color:#065f46">학습 정거장</span><h4>${s.n}</h4></div><div><dl><dt>학습 주제</dt><dd>${s.topics}</dd><dt>관련 교과목</dt><dd>${s.course}</dd></dl><div class="ex">교과목은 예시입니다</div></div>`;
+    c.classList.add('on');
+    if(this.pick)this.pick.remove();
+    this.pick=S('circle',{cx:s.p[0],cy:s.p[1],r:24,fill:'none',stroke:'#f8fafc','stroke-width':3,'stroke-dasharray':'4 5','pointer-events':'none'},this.svg);
+  },
+  base(){
+    this.lineEls.forEach((p,i)=>{p.style.opacity=1;drawIn(p,900,i*180);});
+    Object.values(this.stEls).forEach((g,i)=>show(g,1,400,500+i*50));
+  },
+  route(){
+    const R=this.routeG;R.innerHTML='';$$('#itin li').forEach(li=>li.classList.remove('on'));$('#stcard').classList.remove('on');
+    Object.values(this.stEls).forEach(g=>g.classList.remove('vis'));
+    const a=ST.A.p;const st=hidden(S('g',null,R));S('circle',{cx:a[0],cy:a[1],r:16,fill:'#e2e8f0','fill-opacity':.4,class:'pulse'},st);S('circle',{cx:a[0],cy:a[1],r:17,fill:'#e2e8f0',stroke:'#0b1220','stroke-width':4},st);
+    show(st,1,400,100);later(()=>{$$('#itin li')[0].classList.add('on');this.stEls.A.classList.add('vis');},200);
+    let t=700;
+    MROUTE.forEach((seg,i)=>{
+      const pts=seg.pts.map(P4),d=pl(pts);
+      const glow=S('path',{d,fill:'none',stroke:seg.c,'stroke-width':30,'stroke-opacity':.2,'stroke-linecap':'round','stroke-linejoin':'round'},R);
+      const main=S('path',{d,fill:'none',stroke:seg.c,'stroke-width':13,'stroke-linecap':'round','stroke-linejoin':'round'},R);
+      const L=main.getTotalLength();[glow,main].forEach(e=>{e.style.strokeDasharray=L+' '+L;e.style.strokeDashoffset=L;});
+      const train=hidden(S('circle',{r:10,fill:'#fff',stroke:seg.c,'stroke-width':5},R));
+      const dur=900;const t0=t;
+      later(()=>{train.style.opacity=1;tween(dur,k=>{const off=L*(1-k);glow.style.strokeDashoffset=off;main.style.strokeDashoffset=off;const q=main.getPointAtLength(k*L);train.setAttribute('cx',q.x);train.setAttribute('cy',q.y);}).then(()=>{show(train,0,250);
+        const p=ST[seg.arrive].p;const pg=S('g',null,R);S('circle',{cx:p[0],cy:p[1],r:16,fill:'none',stroke:'#fff','stroke-width':3,class:'pulse'},pg);later(()=>pg.remove(),1800);
+        this.stEls[seg.arrive].classList.add('vis');$$('#itin li')[i+1].classList.add('on');});},t0);
+      t+=dur+350;
+    });
+    later(()=>{const k=ST.K.p;const f=hidden(S('g',{transform:`translate(${k[0]+4},${k[1]-18})`},R));S('line',{x1:0,y1:0,x2:0,y2:-58,stroke:'#f1f5f9','stroke-width':4,'stroke-linecap':'round'},f);S('path',{d:'M0,-58 L36,-48 L0,-36Z',fill:'#10b981'},f);show(f,1,400);this.stG.parentNode.appendChild(this.stG);},t);
+    return t;
+  },
+  steps:[
+    ()=>{$$('#s4 .rv').forEach(e=>e.classList.add('on'));s4.base();},
+    ()=>{s4.route();},
+    ()=>{s4.card('J');}
+  ],
+  auto:[1700,6000]
+};
+$('#findbtn').addEventListener('click',e=>{e.currentTarget.blur();if(slides[cur]!==s4)return;gen++;clearTimeout(autoT);step=1;ui();const t=s4.route();later(()=>{step=2;ui();s4.card('J');},t+900);});
+
+/* ================= SLIDE 5 ================= */
+const FR={
+  z1:[['미적분학',0,0],['선형대수',1,0],['고전역학',2,0],['양자역학 기초',3,0],['미분방정식',0,1],['전자기학',1,1],['열역학',2,1],['정보이론',3,1],['이산수학',0,2],['통계',1,2],['파동',2,2],['확률론',3,2]],
+  z2:[['qit','양자정보 이론',1560,470],['qec','양자오류정정',1830,700],['qal','양자 알고리즘',2060,440],['hw','양자 하드웨어',2290,780],['sim','양자 시뮬레이션',2480,520],['com','양자 통신',1660,860]],
+  z3p:[['p1',2900,430],['p2',3080,770],['p3',3260,560]],
+  z3t:[['t1','결함 허용 양자컴퓨팅',3500,420],['t2','잡음 환경의 양자 알고리즘',3520,770]],
+  z3u:[['u1','대규모 큐비트 확장',3760,580],['u2','실용적 양자 이점 입증',3780,860]]
+};
+const s5={
+  build(){
+    const svg=this.svg=$('#frsvg');svg.innerHTML='';svg.setAttribute('viewBox','0 0 1920 1080');
+    $$('#s5 .rv').forEach(e=>e.classList.remove('on'));
+    const defs=S('defs',null,svg);
+    const rg=S('radialGradient',{id:'frg'},defs);S('stop',{offset:'0','stop-color':'#10b981','stop-opacity':'.35'},rg);S('stop',{offset:'1','stop-color':'#10b981','stop-opacity':'0'},rg);
+    const pat=S('pattern',{id:'fdots',width:40,height:40,patternUnits:'userSpaceOnUse'},defs);S('circle',{cx:20,cy:20,r:1.6,fill:'#1a263d'},pat);
+    S('rect',{x:-100,y:-100,width:4200,height:1300,fill:'url(#fdots)'},svg);
+    this.E=[S('g',null,svg),S('g',null,svg),S('g',null,svg)];this.N=[S('g',null,svg),S('g',null,svg),S('g',null,svg)];
+    const pos={};
+    // zone 1 tidy grid
+    FR.z1.forEach(([l,c,r])=>{const x=300+c*250,y=470+r*150;pos[l]=[x,y];const g=hidden(S('g',null,this.N[0]));
+      S('rect',{x:x-100,y:y-30,width:200,height:60,rx:14,fill:'#111b2f',stroke:'#334155','stroke-width':2},g);T(g,x,y+8,l,{'font-size':21,'font-weight':600,fill:'#cbd5e1','text-anchor':'middle'});});
+    FR.z1.forEach(([l,c,r])=>{FR.z1.forEach(([l2,c2,r2])=>{if((c2===c+1&&r2===r)||(r2===r+1&&c2===c)){const a=pos[l],b=pos[l2];const h=c2!==c;S('line',{x1:a[0]+(h?100:0),y1:a[1]+(h?0:30),x2:b[0]-(h?100:0),y2:b[1]-(h?0:30),stroke:'#26344f','stroke-width':2.5},this.E[0]);}});});
+    // zone 2
+    FR.z2.forEach(([id,l,x,y])=>{pos[id]=[x,y];const g=hidden(S('g',null,this.N[1]));S('circle',{cx:x,cy:y,r:30,fill:'#0f1a2e',stroke:'#3b82f6','stroke-width':4},g);S('circle',{cx:x,cy:y,r:9,fill:'#3b82f6'},g);T(g,x,y+60,l,{'font-size':22,'font-weight':600,fill:'#dbeafe','text-anchor':'middle'});});
+    const e12=[['양자역학 기초','qit'],['정보이론','qit'],['확률론','qec'],['정보이론','com']];
+    e12.forEach(([a,b])=>{const pa=pos[a],pb=pos[b];S('path',{d:`M${pa[0]+100},${pa[1]} C${pa[0]+250},${pa[1]} ${pb[0]-180},${pb[1]} ${pb[0]-30},${pb[1]}`,fill:'none',stroke:'#3b5b8f','stroke-width':3},this.E[1]);});
+    [['qit','qec'],['qit','qal'],['qec','hw'],['qal','sim'],['hw','sim'],['qit','com'],['qec','qal']].forEach(([a,b])=>{const pa=pos[a],pb=pos[b];S('line',{x1:pa[0],y1:pa[1],x2:pb[0],y2:pb[1],stroke:'#3b82f6','stroke-width':3,'stroke-opacity':.7},this.E[1]);});
+    this.E[1].parentNode.insertBefore(this.E[1],this.N[0]);
+    // zone 3
+    FR.z3p.forEach(([id,x,y])=>{pos[id]=[x,y];const g=hidden(S('g',null,this.N[2]));
+      S('circle',{cx:x,cy:y,r:80,fill:'url(#frg)',class:'breath'},g);
+      S('path',{d:`M${x-28},${y-38} h40 l16,16 v60 h-56z`,fill:'#062b26',stroke:'#10b981','stroke-width':3.5,'stroke-linejoin':'round'},g);
+      S('path',{d:`M${x+12},${y-38} v16 h16`,fill:'none',stroke:'#10b981','stroke-width':3,'stroke-linejoin':'round'},g);
+      S('path',{d:`M${x-16},${y-6} h30 M${x-16},${y+6} h30 M${x-16},${y+18} h20`,stroke:'#6ee7b7','stroke-width':3,'stroke-linecap':'round'},g);
+      T(g,x,y+72,'최신 논문',{'font-size':22,'font-weight':700,fill:'#d1fae5','text-anchor':'middle'});T(g,x,y+100,'예시',{'font-size':17,fill:'#5eaa8f','text-anchor':'middle'});});
+    FR.z3t.forEach(([id,l,x,y])=>{pos[id]=[x,y];const g=hidden(S('g',null,this.N[2]));S('circle',{cx:x,cy:y,r:30,fill:'#10b981','fill-opacity':.18,stroke:'#10b981','stroke-width':4},g);S('circle',{cx:x,cy:y,r:10,fill:'#10b981'},g);T(g,x,y+62,l,{'font-size':22,'font-weight':600,fill:'#d1fae5','text-anchor':'middle'});T(g,x,y+90,'연구 주제',{'font-size':17,fill:'#5eaa8f','text-anchor':'middle'});});
+    FR.z3u.forEach(([id,l,x,y])=>{pos[id]=[x,y];const g=hidden(S('g',null,this.N[2]));S('circle',{cx:x,cy:y,r:38,fill:'none',stroke:'#10b981','stroke-width':3,'stroke-dasharray':'7 7',class:'spin',style:`transform-origin:${x}px ${y}px`},g);T(g,x,y+12,'?',{'font-size':38,'font-weight':800,fill:'#34d399','text-anchor':'middle'});T(g,x,y+70,l,{'font-size':22,'font-weight':600,fill:'#d1fae5','text-anchor':'middle'});T(g,x,y+98,'미해결 문제',{'font-size':17,fill:'#5eaa8f','text-anchor':'middle'});});
+    [['qal','p1'],['hw','p2'],['sim','p3'],['p1','t1'],['p3','t1'],['p2','t2'],['t1','u1'],['t2','u2'],['p3','u1']].forEach(([a,b])=>{const pa=pos[a],pb=pos[b];S('line',{x1:pa[0],y1:pa[1],x2:pb[0],y2:pb[1],stroke:'#10b981','stroke-width':3,'stroke-dasharray':'9 8','stroke-opacity':.75},this.E[2]);});
+    this.E[2].parentNode.insertBefore(this.E[2],this.N[0]);this.E[0].parentNode.insertBefore(this.E[0],this.N[0]);
+    this.E.forEach(g=>hidden(g));
+    // zone labels
+    this.zl=[[300,'정립된 기초지식','#94a3b8'],[1540,'전문 연구 영역','#60a5fa'],[2880,'지식의 최전선','#34d399']].map(([x,l,c])=>{const g=hidden(S('g',null,svg));S('line',{x1:x,y1:948,x2:x+60,y2:948,stroke:c,'stroke-width':3},g);T(g,x,986,l,{'font-size':24,'font-weight':700,fill:c,'letter-spacing':2});return g;});
+  },
+  zone(i){[...this.N[i].children].forEach((g,j)=>show(g,1,600,j*90));show(this.E[i],1,900,300);show(this.zl[i],1,600,200);},
+  steps:[
+    ()=>{$$('#s5 .rv:not(.f2)').forEach(e=>e.classList.add('on'));s5.zone(0);},
+    ()=>{vbTo(s5.svg,[1100,0,1920,1080],2600);s5.zone(1);},
+    ()=>{vbTo(s5.svg,[2080,0,1920,1080],2600);later(()=>{s5.zone(2);},500);},
+    ()=>{$('#s5 .f2').classList.add('on');}
+  ],
+  auto:[2600,3400,3600]
+};
+
+/* ================= SLIDE 6 ================= */
+const CL=[['수학',700,470],['물리학',1920,430],['컴퓨터과학',3140,500],['화학',640,1100],['생명과학',1900,1110],['환경과학',3180,1060],['경제학',720,1720],['심리학',1960,1740],['역사학',3120,1700]];
+const PHYS=['양자역학','양자컴퓨팅','열역학','전자기학','상대성이론','고체물리','광학','입자물리','천체물리','유체역학'];
+const s6={
+  build(){
+    const svg=this.svg=$('#vsvg');svg.innerHTML='';svg.setAttribute('viewBox','1320 40 1200 675');
+    $$('#s6 .rv').forEach(e=>e.classList.remove('on','out'));
+    const R=rng(21);const cols=['#3b82f6','#22d3ee','#10b981'];
+    this.inter=S('g',null,svg);this.cg=[];const all=[];
+    CL.forEach(([name,cx,cy],ci)=>{
+      const col=cols[ci%3];const g=hidden(S('g',null,svg));const eg=S('g',null,g),ng=S('g',null,g);
+      const pts=[[cx,cy]];for(let i=0;i<10;i++){const a=i/10*Math.PI*2+R()*.5,r=130+R()*190;pts.push([cx+Math.cos(a)*r*1.25,cy+Math.sin(a)*r*.9]);}
+      pts.slice(1).forEach((p,i)=>{S('line',{x1:cx,y1:cy,x2:p[0],y2:p[1],stroke:col,'stroke-opacity':.35,'stroke-width':2.5},eg);const q=pts[1+((i+1)%10)];S('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'#2a3a58','stroke-width':2.5},eg);});
+      pts.forEach((p,i)=>{if(i===0){S('circle',{cx:p[0],cy:p[1],r:46,fill:col,'fill-opacity':.15,class:'breath'},ng);S('circle',{cx:p[0],cy:p[1],r:24,fill:col},ng);}else{S('circle',{cx:p[0],cy:p[1],r:9+R()*6,fill:'#0f1a2e',stroke:col,'stroke-width':3},ng);if(ci===1)T(ng,p[0],p[1]+40,PHYS[i-1],{'font-size':24,'font-weight':600,fill:'#cbd5e1','text-anchor':'middle'});}all.push([ci,p]);});
+      T(ng,cx,cy-330,name,{'font-size':58,'font-weight':800,fill:col,'text-anchor':'middle','fill-opacity':.9});
+      this.cg.push(g);
+    });
+    // inter-cluster links
+    for(let k=0;k<40;k++){const a=all[Math.floor(R()*all.length)],b=all[Math.floor(R()*all.length)];if(a[0]===b[0])continue;const dx=CL[a[0]][1]-CL[b[0]][1],dy=CL[a[0]][2]-CL[b[0]][2];if(Math.hypot(dx,dy)>1500)continue;
+      const l=S('line',{x1:a[1][0],y1:a[1][1],x2:b[1][0],y2:b[1][1],stroke:'#38bdf8','stroke-opacity':.28,'stroke-width':2.5},this.inter);l.style.opacity=0;}
+    this.mapAll=[this.inter,...this.cg];
+  },
+  steps:[
+    ()=>{show(s6.cg[1],1,900,100);},
+    ()=>{vbTo(s6.svg,[0,0,3840,2160],4600);s6.cg.forEach((g,i)=>{if(i!==1)show(g,1,900,500+Math.hypot(CL[i][1]-1920,CL[i][2]-430)*.9);});[...s6.inter.children].forEach((l,i)=>show(l,1,700,1400+i*60));},
+    ()=>{s6.mapAll.forEach(g=>{g.style.transition='opacity 1.4s ease';g.style.opacity=.28;});later(()=>$('#s6 .copy').classList.add('on'),500);},
+    ()=>{$('#s6 .copy').classList.add('out');s6.mapAll.forEach(g=>{g.style.opacity=.16;});$$('#s6 .g2 .rv').forEach((e,i)=>later(()=>e.classList.add('on'),600+i*450));}
+  ],
+  auto:[2000,5400,4400]
+};
+
+
+/* ================= OVERVIEW ================= */
+const so={
+  build(){$$('#so .rv').forEach(e=>e.classList.remove('on'));},
+  steps:[
+    ()=>{$$('#so .head .rv').forEach((e,i)=>later(()=>e.classList.add('on'),i*150));},
+    ()=>{$$('#so .c1').forEach(e=>e.classList.add('on'));},
+    ()=>{$$('#so .c2').forEach((e,i)=>later(()=>e.classList.add('on'),i*200));},
+    ()=>{$$('#so .c3').forEach((e,i)=>later(()=>e.classList.add('on'),i*200));},
+    ()=>{$('#so .c4').classList.add('on');}
+  ],
+  auto:[900,1400,1400,1400]
+};
+
+/* ================= PROBLEM -> FUNCTION ================= */
+const IC={
+  map:'<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linejoin="round"><path d="M3 7l7-3 10 3 7-3v19l-7 3-10-3-7 3z"/><path d="M10 4v19M20 7v19"/></svg>',
+  info:'<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linejoin="round"><path d="M15 3l12 6-12 6-12-6z"/><path d="M3 15l12 6 12-6"/><path d="M3 21l12 6 12-6"/></svg>',
+  near:'<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#22d3ee" stroke-width="2.2"><circle cx="15" cy="15" r="4" fill="#22d3ee"/><circle cx="15" cy="15" r="11" stroke-dasharray="3 4"/><circle cx="25" cy="7" r="2.5" fill="#22d3ee" stroke="none"/><circle cx="5" cy="21" r="2.5" fill="#22d3ee" stroke="none"/></svg>',
+  nav:'<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="24" r="3"/><path d="M8.5 22L14 14h6l4-6"/><path d="M24 3v8M24 3l5 2-5 2"/></svg>',
+  upd:'<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h11l6 6v16H7z"/><path d="M18 4v6h6"/><path d="M11 16h9M11 21h6"/></svg>'
+};
+const PROWS=[
+  ['어디에 무엇이 있는지 모른다.','전체 지식 구조와 현재 위치 파악','전체 지형 보기','학문과 개념의 구조 시각화','map',0],
+  ['개념을 어떤 맥락에서 이해해야 할지 모른다.','지식의 다양한 맥락과 관계 이해','장소 정보 보기','역사·논리·응용 등 다관점 시각화','info',0],
+  ['무엇을 더 알아야 하는지 모른다.','아직 모르는 연관 지식 발견','주변 탐색','선수지식·연관 개념·타 학문 연결','near',0],
+  ['무엇을 어떤 순서로 배워야 할지 모른다.','현재 수준에서 목표까지의 학습 경로','내비게이션','개인화된 커리큘럼 구성','nav',1],
+  ['현재 어디까지 연구되었는지 모른다.','정립된 지식과 최신 연구의 연결','지도 업데이트','최신 논문·연구 동향·미해결 문제 연결','upd',1]
+];
+const AR='<svg width="36" height="24" viewBox="0 0 36 24"><path d="M4 12h24M20 5l8 7-8 7" stroke="#475569" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const sp={
+  build(){
+    $$('#sp .rv').forEach(e=>e.classList.remove('on'));
+    $('#prows').innerHTML=PROWS.map((r,i)=>`<div class="prow"><span class="pn">${i+1}</span><div class="pd">${r[0]}</div><div class="pa">${AR}</div><div class="pnd">${r[1]}</div><div class="pa">${AR}</div><div class="pf${r[5]?' ext':''}"><span class="ic">${IC[r[4]]}</span><div><div class="nm">${r[2]}${r[5]?'<span class="x">확장</span>':''}</div><div class="ds">${r[3]}</div></div></div></div>`).join('');
+  },
+  steps:[()=>{$$('#sp .rv').forEach((e,i)=>later(()=>e.classList.add('on'),i*150));}].concat(PROWS.map((_,i)=>()=>{$$('#prows .prow')[i].classList.add('on');})),
+  auto:[700,1300,1300,1300,1300]
+};
+/* ================= controller ================= */
+const slides=[s1,so,sp,s2,s3,s4,s5,s6];
+let cur=0,step=-1,autoT=null;
+const prog=$('#prog');slides.forEach((s,i)=>{const b=document.createElement('button');b.title=(i+1)+'번 슬라이드';b.innerHTML='<i><b></b></i>';b.onclick=()=>{b.blur();go(i);};prog.appendChild(b);});
+function ui(){const s=slides[cur];$$('#prog b').forEach((b,i)=>{b.style.width=i<cur?'100%':i>cur?'0%':Math.round((step+1)/s.steps.length*100)+'%';});$('#count').textContent=(cur+1)+' / '+slides.length;}
+function sched(){clearTimeout(autoT);const s=slides[cur],d=s.auto&&s.auto[step];if(d!=null&&step<s.steps.length-1){const g=gen;autoT=setTimeout(()=>{if(g===gen)advance();},d);}}
+function advance(){const s=slides[cur];if(step<s.steps.length-1){step++;s.steps[step]();sched();ui();return true;}return false;}
+function enter(){gen++;clearTimeout(autoT);slides[cur].build();step=-1;requestAnimationFrame(()=>requestAnimationFrame(()=>advance()));ui();}
+function go(i){if(i<0||i>=slides.length)return;$$('.slide').forEach((el,j)=>el.classList.toggle('active',j===i));cur=i;enter();}
+function next(){if(!advance())go(cur+1);}
+function prev(){if(cur>0)go(cur-1);else enter();}
+function full(){const d=document;if(!(d.fullscreenElement||d.webkitFullscreenElement)){const el=d.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen).call(el);}else{(d.exitFullscreen||d.webkitExitFullscreen).call(d);}}
+$('#bNext').onclick=e=>{e.currentTarget.blur();next();};
+$('#bPrev').onclick=e=>{e.currentTarget.blur();prev();};
+$('#bReplay').onclick=e=>{e.currentTarget.blur();enter();};
+$('#bFull').onclick=e=>{e.currentTarget.blur();full();};
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'||e.key==='Enter'){e.preventDefault();next();}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}
+  else if(e.key==='r'||e.key==='R'){enter();}
+  else if(e.key==='f'||e.key==='F'){full();}
+});
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+go(0);
+</script>
+</body>
+</html>
