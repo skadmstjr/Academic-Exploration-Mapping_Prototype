@@ -1,0 +1,216 @@
+{
+ "major": "관현악과",
+ "url": "https://music.snu.ac.kr/",
+ "discipline": {
+  "name": "관현악",
+  "color": "#b45309",
+  "inner_view": "시간순",
+  "basis": "하위 분야 (서울대 관현악과 2024 현악전공 전공필수: 현악합주, 현악실기, 관현악, 연주, 실내악앙상블, 현악문헌)",
+  "kdc": "670"
+ },
+ "seminar": null,
+ "sources": [
+  {
+   "id": "snu24:list",
+   "title": "서울대학교 교과과정 2024 학부 교과목 목록",
+   "url": "https://www.snu.ac.kr/webdata/uploads/kor/file/2025/04/Undergraduate_Course_List_2024.pdf",
+   "kind": "학교 자료",
+   "detail": "학과별 교과목·학점·이수표준형태 학년. *는 전공필수로 읽었다."
+  },
+  {
+   "id": "snu24:summary",
+   "title": "서울대학교 교과과정 2024 과목개요(학사과정)",
+   "url": "https://www.snu.ac.kr/webdata/uploads/kor/file/2025/04/Undergraduate_Course_Summary_2024.pdf",
+   "kind": "학교 자료",
+   "detail": "과목마다 개요에 나온 주제어를 강의 출처의 origin 칸에 남겼다."
+  },
+  {
+   "id": "std:textbook",
+   "title": "분야 표준 교재·개론서의 확립된 개념",
+   "url": null,
+   "kind": "학계 표준",
+   "detail": "과목개요(2024)에 설명이 없는 학과는 교과목 이름과 그 분야 표준 교재의 목차에 공통으로 나오는 개념만 넣었다. 세미나원·전공자 확인이 필요하다."
+  }
+ ],
+ "courses": [
+  {
+   "code": "6533.1273",
+   "name": "현악합주",
+   "credits": 1,
+   "req": "전공필수",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 1
+  },
+  {
+   "code": "6533.2260",
+   "name": "현악실기",
+   "credits": 2,
+   "req": "전공필수",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 1
+  },
+  {
+   "code": "6532.1337",
+   "name": "관현악 1",
+   "credits": 1,
+   "req": "전공필수",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 1
+  },
+  {
+   "code": "6532.3337",
+   "name": "관현악 2",
+   "credits": 1,
+   "req": "전공필수",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 3
+  },
+  {
+   "code": "6533.3303",
+   "name": "실내악앙상블(중주)",
+   "credits": 1,
+   "req": "전공필수",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 3
+  },
+  {
+   "code": "6533.4339",
+   "name": "현악문헌 1",
+   "credits": 2,
+   "req": "전공필수",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 4
+  }
+ ],
+ "places": [],
+ "people": [
+  [
+   "하이든",
+   1732,
+   [
+    "오스트리아"
+   ]
+  ]
+ ],
+ "threshold": [
+  "앙상블",
+  "오케스트라 편성"
+ ],
+ "fields": [
+  {
+   "name": "합주와 실내악",
+   "learn": [
+    "현악합주",
+    "관현악 1",
+    "관현악 2",
+    "실내악앙상블(중주)"
+   ],
+   "items": [
+    {
+     "n": "오케스트라 편성",
+     "src": "std:textbook"
+    },
+    {
+     "n": "앙상블",
+     "src": "std:textbook"
+    },
+    {
+     "n": "현악 4중주",
+     "p": [
+      "하이든"
+     ],
+     "src": "std:textbook"
+    }
+   ]
+  },
+  {
+   "name": "악기 연주",
+   "learn": [
+    "현악실기",
+    "현악문헌 1"
+   ],
+   "items": [
+    {
+     "n": "현악기 주법",
+     "a": [
+      "보잉",
+      "비브라토"
+     ],
+     "src": "std:textbook"
+    },
+    {
+     "n": "현악 문헌",
+     "src": "std:textbook"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "오케스트라 편성",
+   "선행",
+   "@관현악법",
+   null,
+   "후보"
+  ],
+  [
+   "앙상블",
+   "선행",
+   "현악기 주법",
+   null,
+   "후보"
+  ],
+  [
+   "현악 4중주",
+   "선행",
+   "앙상블",
+   null,
+   "후보"
+  ],
+  [
+   "현악 4중주",
+   "선행",
+   "@소나타 형식",
+   null,
+   "후보"
+  ],
+  [
+   "현악 문헌",
+   "선행",
+   "@음악사의 시대 구분",
+   null,
+   "후보"
+  ],
+  [
+   "현악기 주법",
+   "선행",
+   "@단순 조화 진동",
+   null,
+   "후보"
+  ]
+ ],
+ "axes": [
+  [
+   "해석적",
+   "표현",
+   0.7
+  ],
+  [
+   "해석적",
+   "설명",
+   0.3
+  ]
+ ],
+ "edge_types": [
+  "선행",
+  "반박한다",
+  "같은 개념",
+  "영향"
+ ]
+}

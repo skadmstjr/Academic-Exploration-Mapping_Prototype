@@ -1,0 +1,3 @@
+SRC_LIST = {"id": "snu24:list", "title": "서울대학교 교과과정 2024 학부 교과목 목록", "url": "https://www.snu.ac.kr/webdata/uploads/kor/file/2025/04/Undergraduate_Course_List_2024.pdf", "kind": "학교 자료", "detail": "학과별 교과목·학점·이수표준형태 학년. *는 전공필수로 읽었다."}
+SRC_SUM = {"id": "snu24:summary", "title": "서울대학교 교과과정 2024 과목개요(학사과정)", "url": "https://www.snu.ac.kr/webdata/uploads/kor/file/2025/04/Undergraduate_Course_Summary_2024.pdf", "kind": "학교 자료", "detail": "과목마다 개요에 나온 주제어를 강의 출처의 origin 칸에 남겼다."}
+SRC_STD = {"id": "std:textbook", "title": "분야 표준 교재·개론서의 확립된 개념", "url": None, "kind": "학계 표준", "detail": "과목개요(2024)에 설명이 없는 학과는 교과목 이름과 그 분야 표준 교재의 목차에 공통으로 나오는 개념만 넣었다. 세미나원·전공자 확인이 필요하다."}

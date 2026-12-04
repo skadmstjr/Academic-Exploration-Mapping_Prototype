@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+pipeline/state/
+pipeline/out/
+map/bundle.json
+map/index.html
+map/seed.sql
+map/checks.txt
+map/links/40_auto_test_*.py

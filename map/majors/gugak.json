@@ -1,0 +1,249 @@
+{
+ "major": "국악과",
+ "url": "https://music.snu.ac.kr/",
+ "discipline": {
+  "name": "국악",
+  "color": "#9a3412",
+  "inner_view": "시간순",
+  "basis": "하위 분야 (서울대 국악과 2024 전공필수: 국악가창세미나, 국악관현악, 국악기악·성악실기, 국악이론, 전통가창실습, 국악사)",
+  "kdc": "670"
+ },
+ "seminar": null,
+ "sources": [
+  {
+   "id": "snu24:list",
+   "title": "서울대학교 교과과정 2024 학부 교과목 목록",
+   "url": "https://www.snu.ac.kr/webdata/uploads/kor/file/2025/04/Undergraduate_Course_List_2024.pdf",
+   "kind": "학교 자료",
+   "detail": "학과별 교과목·학점·이수표준형태 학년. *는 전공필수로 읽었다."
+  },
+  {
+   "id": "snu24:summary",
+   "title": "서울대학교 교과과정 2024 과목개요(학사과정)",
+   "url": "https://www.snu.ac.kr/webdata/uploads/kor/file/2025/04/Undergraduate_Course_Summary_2024.pdf",
+   "kind": "학교 자료",
+   "detail": "과목마다 개요에 나온 주제어를 강의 출처의 origin 칸에 남겼다."
+  },
+  {
+   "id": "std:textbook",
+   "title": "분야 표준 교재·개론서의 확립된 개념",
+   "url": null,
+   "kind": "학계 표준",
+   "detail": "과목개요(2024)에 설명이 없는 학과는 교과목 이름과 그 분야 표준 교재의 목차에 공통으로 나오는 개념만 넣었다. 세미나원·전공자 확인이 필요하다."
+  }
+ ],
+ "courses": [
+  {
+   "code": "M1803.001300",
+   "name": "국악가창세미나",
+   "credits": 1,
+   "req": "전공필수",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 1
+  },
+  {
+   "code": "6541.1233",
+   "name": "국악관현악",
+   "credits": 1,
+   "req": "전공필수",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 1
+  },
+  {
+   "code": "6541.1248",
+   "name": "국악기악실기",
+   "credits": 2,
+   "req": "전공필수",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 1
+  },
+  {
+   "code": "6542.1257",
+   "name": "국악성악실기",
+   "credits": 2,
+   "req": "전공필수",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 1
+  },
+  {
+   "code": "6545.1260",
+   "name": "국악이론",
+   "credits": 2,
+   "req": "전공필수",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 1
+  },
+  {
+   "code": "M2183.005000",
+   "name": "전통가창실습",
+   "credits": 1,
+   "req": "전공필수",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 2
+  },
+  {
+   "code": "654.3315",
+   "name": "국악사 1",
+   "credits": 2,
+   "req": "전공필수",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 3
+  }
+ ],
+ "places": [],
+ "people": [],
+ "threshold": [
+  "장단",
+  "시김새"
+ ],
+ "fields": [
+  {
+   "name": "국악 이론",
+   "learn": [
+    "국악이론",
+    "국악사 1"
+   ],
+   "items": [
+    {
+     "n": "장단",
+     "src": "std:textbook"
+    },
+    {
+     "n": "국악 음계와 선법",
+     "a": [
+      "평조",
+      "계면조"
+     ],
+     "src": "std:textbook"
+    },
+    {
+     "n": "시김새",
+     "src": "std:textbook"
+    },
+    {
+     "n": "정악과 민속악",
+     "src": "std:textbook"
+    },
+    {
+     "n": "국악기 분류",
+     "a": [
+      "팔음"
+     ],
+     "src": "std:textbook"
+    }
+   ]
+  },
+  {
+   "name": "국악 연주",
+   "learn": [
+    "국악기악실기",
+    "국악성악실기",
+    "전통가창실습",
+    "국악관현악",
+    "국악가창세미나"
+   ],
+   "items": [
+    {
+     "n": "판소리",
+     "a": [
+      "창",
+      "아니리",
+      "발림"
+     ],
+     "src": "std:textbook"
+    },
+    {
+     "n": "산조",
+     "src": "std:textbook"
+    },
+    {
+     "n": "국악관현악 편성",
+     "src": "std:textbook"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "시김새",
+   "선행",
+   "국악 음계와 선법",
+   null,
+   "후보"
+  ],
+  [
+   "정악과 민속악",
+   "선행",
+   "장단",
+   null,
+   "후보"
+  ],
+  [
+   "판소리",
+   "선행",
+   "시김새",
+   null,
+   "후보"
+  ],
+  [
+   "판소리",
+   "선행",
+   "장단",
+   null,
+   "후보"
+  ],
+  [
+   "판소리",
+   "같은 개념",
+   "@판소리계 소설",
+   "국어국문학",
+   "후보"
+  ],
+  [
+   "산조",
+   "선행",
+   "시김새",
+   null,
+   "후보"
+  ],
+  [
+   "국악관현악 편성",
+   "선행",
+   "국악기 분류",
+   null,
+   "후보"
+  ],
+  [
+   "국악관현악 편성",
+   "영향",
+   "@오케스트라 편성",
+   null,
+   "후보"
+  ]
+ ],
+ "axes": [
+  [
+   "해석적",
+   "표현",
+   0.7
+  ],
+  [
+   "해석적",
+   "설명",
+   0.3
+  ]
+ ],
+ "edge_types": [
+  "선행",
+  "반박한다",
+  "같은 개념",
+  "영향"
+ ]
+}

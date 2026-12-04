@@ -1,0 +1,23 @@
+# n8n만 도커로 띄운다. worker는 내 PC에서 직접 돌린다 (CLI가 내 계정으로 로그인된 곳이어야 카운실이 돈다).
+# 실행: docker compose up -d  →  http://localhost:5678
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"        # 내 PC에서만 열린다
+    environment:
+      - GENERIC_TIMEZONE=Asia/Seoul
+      - TZ=Asia/Seoul
+      - N8N_SECURE_COOKIE=false
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - EXECUTIONS_DATA_PRUNE=true          # n8n 실행 기록은 2주 또는 100개까지만 남긴다
+      - EXECUTIONS_DATA_MAX_AGE=336
+      - EXECUTIONS_DATA_PRUNE_MAX_COUNT=100
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # 리눅스에서도 worker(내 PC)를 부를 수 있게
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./pipeline/n8n:/import:ro
+volumes:
+  n8n_data:

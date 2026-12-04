@@ -1,0 +1,254 @@
+{
+ "major": "수의학과",
+ "url": "https://vet.snu.ac.kr/",
+ "discipline": {
+  "name": "수의학",
+  "color": "#0d9488",
+  "inner_view": "선후관계",
+  "basis": "하위 분야 (서울대 수의과대학 2024: 기초수의학(해부·조직·생화학), 병리, 임상, 공중보건)"
+ },
+ "seminar": null,
+ "sources": [
+  {
+   "id": "snu24:list",
+   "title": "서울대학교 교과과정 2024 학부 교과목 목록",
+   "url": "https://www.snu.ac.kr/webdata/uploads/kor/file/2025/04/Undergraduate_Course_List_2024.pdf",
+   "kind": "학교 자료",
+   "detail": "학과별 교과목·학점·이수표준형태 학년. *는 전공필수로 읽었다."
+  },
+  {
+   "id": "snu24:summary",
+   "title": "서울대학교 교과과정 2024 과목개요(학사과정)",
+   "url": "https://www.snu.ac.kr/webdata/uploads/kor/file/2025/04/Undergraduate_Course_Summary_2024.pdf",
+   "kind": "학교 자료",
+   "detail": "과목마다 개요에 나온 주제어를 강의 출처의 origin 칸에 남겼다."
+  },
+  {
+   "id": "std:textbook",
+   "title": "분야 표준 교재·개론서의 확립된 개념",
+   "url": null,
+   "kind": "학계 표준",
+   "detail": "과목개요(2024)에 설명이 없는 학과는 교과목 이름과 그 분야 표준 교재의 목차에 공통으로 나오는 개념만 넣었다. 세미나원·전공자 확인이 필요하다."
+  }
+ ],
+ "courses": [
+  {
+   "code": "552.114A",
+   "name": "수의해부학 및 실습 1",
+   "credits": 3,
+   "req": "필수 표시(*)",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 3
+  },
+  {
+   "code": "552.116",
+   "name": "수의조직학 및 실습 1",
+   "credits": 3,
+   "req": "필수 표시(*)",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 3
+  },
+  {
+   "code": "552.120",
+   "name": "수의생화학 및 실습 1",
+   "credits": 3,
+   "req": "필수 표시(*)",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 3
+  },
+  {
+   "code": "552.219",
+   "name": "수의병리학 및 실습 1",
+   "credits": 3,
+   "req": "필수 표시(*)",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 4
+  }
+ ],
+ "places": [],
+ "people": [],
+ "threshold": [
+  "비교해부학",
+  "원헬스"
+ ],
+ "fields": [
+  {
+   "name": "기초수의학",
+   "learn": [
+    "수의해부학 및 실습 1",
+    "수의조직학 및 실습 1",
+    "수의생화학 및 실습 1",
+    "수의생물학",
+    "수의분자세포생물학"
+   ],
+   "items": [
+    {
+     "n": "비교해부학",
+     "a": [
+      "종간 해부 비교"
+     ],
+     "src": "std:textbook"
+    },
+    {
+     "n": "동물 생리",
+     "src": "std:textbook"
+    }
+   ]
+  },
+  {
+   "name": "병리와 임상",
+   "learn": [
+    "수의병리학 및 실습 1"
+   ],
+   "items": [
+    {
+     "n": "질병의 병리 기전",
+     "a": [
+      "염증",
+      "변성"
+     ],
+     "src": "std:textbook"
+    },
+    {
+     "n": "동물 감염병",
+     "src": "std:textbook"
+    }
+   ]
+  },
+  {
+   "name": "수의공중보건",
+   "learn": [
+    "수의학개론"
+   ],
+   "items": [
+    {
+     "n": "인수공통감염병",
+     "src": "std:textbook"
+    },
+    {
+     "n": "원헬스",
+     "src": "std:textbook"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "비교해부학",
+   "선행",
+   "@세포의 구조",
+   null,
+   "후보"
+  ],
+  [
+   "동물 생리",
+   "선행",
+   "비교해부학",
+   null,
+   "후보"
+  ],
+  [
+   "동물 생리",
+   "선행",
+   "@항상성",
+   null,
+   "후보"
+  ],
+  [
+   "질병의 병리 기전",
+   "선행",
+   "동물 생리",
+   null,
+   "후보"
+  ],
+  [
+   "동물 감염병",
+   "선행",
+   "@선천 면역",
+   null,
+   "후보"
+  ],
+  [
+   "동물 감염병",
+   "선행",
+   "@바이러스",
+   null,
+   "후보"
+  ],
+  [
+   "인수공통감염병",
+   "선행",
+   "동물 감염병",
+   null,
+   "후보"
+  ],
+  [
+   "원헬스",
+   "선행",
+   "인수공통감염병",
+   null,
+   "후보"
+  ]
+ ],
+ "axes": [
+  [
+   "통계·경험적",
+   "처방",
+   0.6
+  ],
+  [
+   "통계·경험적",
+   "설명",
+   0.4
+  ]
+ ],
+ "edge_types": [
+  "선행",
+  "사용한다",
+  "같은 개념"
+ ],
+ "more_majors": {
+  "수의예과": [
+   {
+    "code": "552P.001",
+    "name": "수의학 이해",
+    "credits": 1,
+    "req": "필수 표시(*)",
+    "status": "확정",
+    "src": "snu24:list",
+    "year": 1
+   },
+   {
+    "code": "552P.003",
+    "name": "수의학개론",
+    "credits": 2,
+    "req": "필수 표시(*)",
+    "status": "확정",
+    "src": "snu24:list",
+    "year": 1
+   },
+   {
+    "code": "M1744.000500",
+    "name": "수의생물학",
+    "credits": 3,
+    "req": "필수 표시(*)",
+    "status": "확정",
+    "src": "snu24:list",
+    "year": 1
+   },
+   {
+    "code": "552P.006",
+    "name": "수의분자세포생물학",
+    "credits": 3,
+    "req": "필수 표시(*)",
+    "status": "확정",
+    "src": "snu24:list",
+    "year": 2
+   }
+  ]
+ }
+}

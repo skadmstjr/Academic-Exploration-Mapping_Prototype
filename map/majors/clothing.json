@@ -1,0 +1,258 @@
+{
+ "major": "의류학과",
+ "url": "https://clothing.snu.ac.kr/",
+ "discipline": {
+  "name": "의류학",
+  "color": "#9333ea",
+  "inner_view": "선후관계",
+  "basis": "하위 분야 (서울대 의류학과 2024: 의류소재, 의복구성, 패션디자인, 패션마케팅)"
+ },
+ "seminar": null,
+ "sources": [
+  {
+   "id": "snu24:list",
+   "title": "서울대학교 교과과정 2024 학부 교과목 목록",
+   "url": "https://www.snu.ac.kr/webdata/uploads/kor/file/2025/04/Undergraduate_Course_List_2024.pdf",
+   "kind": "학교 자료",
+   "detail": "학과별 교과목·학점·이수표준형태 학년. *는 전공필수로 읽었다."
+  },
+  {
+   "id": "snu24:summary",
+   "title": "서울대학교 교과과정 2024 과목개요(학사과정)",
+   "url": "https://www.snu.ac.kr/webdata/uploads/kor/file/2025/04/Undergraduate_Course_Summary_2024.pdf",
+   "kind": "학교 자료",
+   "detail": "과목마다 개요에 나온 주제어를 강의 출처의 origin 칸에 남겼다."
+  },
+  {
+   "id": "std:textbook",
+   "title": "분야 표준 교재·개론서의 확립된 개념",
+   "url": null,
+   "kind": "학계 표준",
+   "detail": "과목개요(2024)에 설명이 없는 학과는 교과목 이름과 그 분야 표준 교재의 목차에 공통으로 나오는 개념만 넣었다. 세미나원·전공자 확인이 필요하다."
+  }
+ ],
+ "courses": [
+  {
+   "code": "353.213A",
+   "name": "패션드로잉",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 1
+  },
+  {
+   "code": "353.228",
+   "name": "의류소재섬유",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 1
+  },
+  {
+   "code": "353.216B",
+   "name": "의류소재구성",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 2
+  },
+  {
+   "code": "353.226",
+   "name": "인체와 의복구성설계",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 2
+  },
+  {
+   "code": "353.333",
+   "name": "패션마케팅",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 2
+  },
+  {
+   "code": "353.336",
+   "name": "패션머천다이징",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 3
+  },
+  {
+   "code": "353.332A",
+   "name": "의류소재염색가공 및 실험",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 3
+  },
+  {
+   "code": "353.331A",
+   "name": "한복구성학 및 실습",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 4
+  }
+ ],
+ "places": [],
+ "people": [],
+ "threshold": [
+  "섬유의 성질",
+  "패턴 설계"
+ ],
+ "fields": [
+  {
+   "name": "의류소재",
+   "learn": [
+    "의류소재섬유",
+    "의류소재구성",
+    "의류소재염색가공 및 실험"
+   ],
+   "items": [
+    {
+     "n": "섬유의 성질",
+     "a": [
+      "천연섬유",
+      "합성섬유"
+     ],
+     "src": "std:textbook"
+    },
+    {
+     "n": "직물 구조",
+     "a": [
+      "평직",
+      "능직",
+      "수자직"
+     ],
+     "src": "std:textbook"
+    },
+    {
+     "n": "염색과 가공",
+     "src": "std:textbook"
+    }
+   ]
+  },
+  {
+   "name": "의복구성",
+   "learn": [
+    "인체와 의복구성설계",
+    "패션드로잉",
+    "한복구성학 및 실습"
+   ],
+   "items": [
+    {
+     "n": "인체 치수와 체형",
+     "src": "std:textbook"
+    },
+    {
+     "n": "패턴 설계",
+     "a": [
+      "평면 재단",
+      "입체 재단"
+     ],
+     "src": "std:textbook"
+    },
+    {
+     "n": "한복 구성",
+     "src": "std:textbook"
+    }
+   ]
+  },
+  {
+   "name": "패션마케팅",
+   "learn": [
+    "패션마케팅",
+    "패션머천다이징"
+   ],
+   "items": [
+    {
+     "n": "패션 유행 확산",
+     "src": "std:textbook"
+    },
+    {
+     "n": "패션 머천다이징",
+     "src": "std:textbook"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "섬유의 성질",
+   "선행",
+   "@고분자 합성",
+   null,
+   "후보"
+  ],
+  [
+   "직물 구조",
+   "선행",
+   "섬유의 성질",
+   null,
+   "후보"
+  ],
+  [
+   "염색과 가공",
+   "선행",
+   "직물 구조",
+   null,
+   "후보"
+  ],
+  [
+   "패턴 설계",
+   "선행",
+   "인체 치수와 체형",
+   null,
+   "후보"
+  ],
+  [
+   "한복 구성",
+   "선행",
+   "패턴 설계",
+   null,
+   "후보"
+  ],
+  [
+   "패션 유행 확산",
+   "선행",
+   "@시장 세분화와 포지셔닝",
+   null,
+   "후보"
+  ],
+  [
+   "패션 머천다이징",
+   "선행",
+   "패션 유행 확산",
+   null,
+   "후보"
+  ]
+ ],
+ "axes": [
+  [
+   "통계·경험적",
+   "처방",
+   0.6
+  ],
+  [
+   "통계·경험적",
+   "설명",
+   0.4
+  ]
+ ],
+ "edge_types": [
+  "선행",
+  "사용한다",
+  "같은 개념"
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "major": "동양화과",
+ "url": "https://art.snu.ac.kr/",
+ "discipline": {
+  "name": "동양화",
+  "color": "#44403c",
+  "inner_view": "시간순",
+  "basis": "하위 분야 (서울대 동양화과 2024: 수묵·채색 기법, 서예, 미술사, 조형론)"
+ },
+ "seminar": null,
+ "sources": [
+  {
+   "id": "snu24:list",
+   "title": "서울대학교 교과과정 2024 학부 교과목 목록",
+   "url": "https://www.snu.ac.kr/webdata/uploads/kor/file/2025/04/Undergraduate_Course_List_2024.pdf",
+   "kind": "학교 자료",
+   "detail": "학과별 교과목·학점·이수표준형태 학년. *는 전공필수로 읽었다."
+  },
+  {
+   "id": "snu24:summary",
+   "title": "서울대학교 교과과정 2024 과목개요(학사과정)",
+   "url": "https://www.snu.ac.kr/webdata/uploads/kor/file/2025/04/Undergraduate_Course_Summary_2024.pdf",
+   "kind": "학교 자료",
+   "detail": "과목마다 개요에 나온 주제어를 강의 출처의 origin 칸에 남겼다."
+  },
+  {
+   "id": "std:textbook",
+   "title": "분야 표준 교재·개론서의 확립된 개념",
+   "url": null,
+   "kind": "학계 표준",
+   "detail": "과목개요(2024)에 설명이 없는 학과는 교과목 이름과 그 분야 표준 교재의 목차에 공통으로 나오는 개념만 넣었다. 세미나원·전공자 확인이 필요하다."
+  }
+ ],
+ "courses": [
+  {
+   "code": "601.201A",
+   "name": "전통채색기법 1",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 2
+  },
+  {
+   "code": "601.203A",
+   "name": "전통수묵기법 1",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 2
+  },
+  {
+   "code": "601.205",
+   "name": "소묘 1",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 2
+  },
+  {
+   "code": "601.211A",
+   "name": "서예와 전각 1",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 2
+  },
+  {
+   "code": "601.213A",
+   "name": "한지제작기법",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 2
+  },
+  {
+   "code": "600.225A",
+   "name": "동양미술사",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 2
+  },
+  {
+   "code": "600.230",
+   "name": "한국미술사",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 2
+  },
+  {
+   "code": "601.307A",
+   "name": "조형론 1",
+   "credits": 3,
+   "req": "전공선택",
+   "status": "확정",
+   "src": "snu24:list",
+   "year": 3
+  }
+ ],
+ "places": [],
+ "people": [],
+ "threshold": [
+  "필묵",
+  "여백"
+ ],
+ "fields": [
+  {
+   "name": "기법과 재료",
+   "learn": [
+    "전통수묵기법 1",
+    "전통채색기법 1",
+    "한지제작기법",
+    "소묘 1"
+   ],
+   "items": [
+    {
+     "n": "필묵",
+     "a": [
+      "용필",
+      "용묵",
+      "준법"
+     ],
+     "src": "std:textbook"
+    },
+    {
+     "n": "채색화 재료",
+     "a": [
+      "석채",
+      "아교",
+      "한지"
+     ],
+     "src": "std:textbook"
+    },
+    {
+     "n": "여백",
+     "src": "std:textbook"
+    }
+   ]
+  },
+  {
+   "name": "서예와 문인 전통",
+   "learn": [
+    "서예와 전각 1",
+    "동양미술사"
+   ],
+   "items": [
+    {
+     "n": "서예",
+     "a": [
+      "서체"
+     ],
+     "src": "std:textbook"
+    },
+    {
+     "n": "전각",
+     "src": "std:textbook"
+    },
+    {
+     "n": "문인화",
+     "a": [
+      "사의"
+     ],
+     "src": "std:textbook"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "채색화 재료",
+   "선행",
+   "필묵",
+   null,
+   "후보"
+  ],
+  [
+   "여백",
+   "선행",
+   "필묵",
+   null,
+   "후보"
+  ],
+  [
+   "전각",
+   "선행",
+   "서예",
+   null,
+   "후보"
+  ],
+  [
+   "문인화",
+   "선행",
+   "서예",
+   null,
+   "후보"
+  ],
+  [
+   "문인화",
+   "선행",
+   "@기운생동",
+   null,
+   "후보"
+  ],
+  [
+   "필묵",
+   "선행",
+   "@중국 산수화",
+   null,
+   "후보"
+  ]
+ ],
+ "axes": [
+  [
+   "해석적",
+   "표현",
+   0.8
+  ],
+  [
+   "해석적",
+   "설명",
+   0.2
+  ]
+ ],
+ "edge_types": [
+  "선행",
+  "반박한다",
+  "같은 개념",
+  "영향"
+ ]
+}

@@ -1,0 +1,507 @@
+{
+ "name": "학문탐색 지도 수집·판정·검증 (도커 없이)",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "a02a3695-cfba-422d-9b35-6aa0f9dea0a0",
+   "name": "수동 실행",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "weeks",
+       "triggerAtDay": [
+        1
+       ],
+       "triggerAtHour": 3
+      }
+     ]
+    }
+   },
+   "id": "5aa187c1-2d76-4752-ac49-93998bfca0a0",
+   "name": "매주 실행",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "url": "http://127.0.0.1:8787/targets",
+    "options": {
+     "timeout": 120000
+    }
+   },
+   "id": "4e3fea85-2b88-4d45-80fa-97b73e33a0a0",
+   "name": "대상 가져오기",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    220,
+    100
+   ],
+   "notes": "1단계: 다른 학문과 덜 이어진 학문의 개념을 씨앗으로 고르고, robots.txt를 지킨 수집 목록을 받는다",
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "parameters": {
+    "jsCode": "const t = $input.first().json;\nreturn t.fetch.map(f => ({ json: { ...f, run: t.run, user_agent: t.user_agent, delay_s: t.delay_s } }));"
+   },
+   "id": "57f5c907-f12f-4850-9aea-4fe9f244a0a0",
+   "name": "수집 목록 펼치기",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    100
+   ]
+  },
+  {
+   "parameters": {
+    "options": {}
+   },
+   "id": "5f8d9b17-7a0b-4d9a-bd8a-7a4cfdffa0a0",
+   "name": "하나씩 수집",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    660,
+    100
+   ]
+  },
+  {
+   "parameters": {
+    "url": "={{ $json.url }}",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "User-Agent",
+       "value": "={{ $json.user_agent }}"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 60000,
+     "response": {
+      "response": {
+       "responseFormat": "text",
+       "outputPropertyName": "body"
+      }
+     }
+    }
+   },
+   "id": "bf99d813-b9a9-4b09-9033-44011106a0a0",
+   "name": "페이지 가져오기",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    880,
+    200
+   ],
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "mode": "runOnceForEachItem",
+    "jsCode": "// 출처마다 제목·본문 앞부분·링크 이름만 남긴다 (본문 전체는 저장하지 않는다)\nconst src = $('하나씩 수집').item.json;\nconst raw = $json.body || '';\nconst strip = s => s.replace(/<script[\\s\\S]*?<\\/script>/gi, ' ').replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')\n  .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\\s+/g, ' ').trim();\nlet out = { source: src.source, url: src.page, seed: src.seed, discipline: src.discipline, title: src.seed, text: '', links: [] };\ntry {\n  if (src.source === 'wikipedia') {\n    const pages = Object.values((JSON.parse(raw).query || {}).pages || {});\n    const p = pages[0] || {};\n    if (p.missing !== undefined) return { json: { ...out, missing: true } };\n    out.title = src.seed;            // 지도에 있는 이름으로 맞춘다 (위키 제목은 리다이렉트로 바뀔 수 있다)\n    out.wiki_title = p.title;\n    out.text = (p.extract || '').slice(0, 2500);\n    out.links = (p.links || []).map(l => l.title);\n  } else if (src.source === 'sep') {\n    const h1 = (raw.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i) || [])[1] || '';\n    out.title = src.seed || strip(h1);\n    const rel = (raw.match(/id=\"related-entries\"[\\s\\S]*?<\\/div>/i) || [''])[0];\n    out.links = [...rel.matchAll(/<a[^>]*>([\\s\\S]*?)<\\/a>/gi)].map(m => strip(m[1]));\n    out.text = '';                   // SEP 본문은 저작물이라 가져오지 않는다\n  } else {\n    const title = (raw.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i) || [])[1] || '';\n    out.title = src.seed || strip(title);\n    out.text = strip(raw).slice(0, 2500);\n    out.links = [...raw.matchAll(/<a[^>]*>([\\s\\S]*?)<\\/a>/gi)].map(m => strip(m[1])).filter(x => x && x.length < 40);\n  }\n} catch (e) { out.error = String(e); }\nreturn { json: out };"
+   },
+   "id": "eae62d53-6d1e-4bdc-8ed7-b4ecffe0a0a0",
+   "name": "글 정리",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1100,
+    200
+   ]
+  },
+  {
+   "parameters": {
+    "amount": "={{ $('하나씩 수집').item.json.delay_s }}",
+    "resume": "timeInterval",
+    "unit": "seconds"
+   },
+   "id": "a34af523-dda0-458d-b7e7-c2e32810a0a0",
+   "name": "천천히",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    1320,
+    200
+   ],
+   "webhookId": "76fe91ac-7ef1-4c5f-a536-22b9218710a3",
+   "notes": "사이트에 부담을 주지 않게 요청 사이를 띄운다"
+  },
+  {
+   "parameters": {
+    "jsCode": "const run = $('대상 가져오기').first().json.run;\nconst items = $input.all().map(i => i.json).filter(x => !x.missing && !x.error && (x.text || x.links.length));\nreturn [{ json: { run, items } }];"
+   },
+   "id": "95f111f4-2201-4c8d-8357-10a25d1da0a0",
+   "name": "모으기",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    -100
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8787/ingest",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ run: $json.run, items: $json.items }) }}",
+    "options": {
+     "timeout": 120000
+    }
+   },
+   "id": "c9f311d0-3659-447e-9a5e-73f8aae9a0a0",
+   "name": "worker에 넣기",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1100,
+    -100
+   ],
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8787/propose",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ run: $('대상 가져오기').first().json.run }) }}",
+    "options": {
+     "timeout": 1800000
+    }
+   },
+   "id": "183baec5-ac41-4c8b-b271-6fcced40a0a0",
+   "name": "판정",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1320,
+    -100
+   ],
+   "notes": "2~6단계: 노드 종류·학문·자리, 간선 종류·방향·틀을 판정기가 고른다 (Claude, 안 되면 GPT. Jev 키를 넣으면 Jev)",
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8787/check",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ run: $('대상 가져오기').first().json.run }) }}",
+    "options": {
+     "timeout": 600000
+    }
+   },
+   "id": "4c49d949-766a-4e0c-a387-d173e65ba0a0",
+   "name": "빌드 검사",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1540,
+    -100
+   ],
+   "notes": "7단계: 순환·역방향·계층 겹침·단계 역행·끝점 종류에 걸린 줄을 뺀다",
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8787/council",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ run: $('대상 가져오기').first().json.run }) }}",
+    "options": {
+     "timeout": 3600000
+    }
+   },
+   "id": "14154656-2967-47f4-b30a-cfa9d995a0a0",
+   "name": "에이전트 카운실",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1760,
+    -100
+   ],
+   "notes": "내 PC의 Claude·Codex·Gemini CLI가 2라운드 토론으로 타당성을 검증한다",
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8787/finalize",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ run: $('대상 가져오기').first().json.run }) }}",
+    "options": {
+     "timeout": 600000
+    }
+   },
+   "id": "d9e23bfe-b9d5-4abb-89fa-ad442b74a0a0",
+   "name": "정리하고 다시 검사",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1980,
+    -100
+   ],
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8787/report",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ run: $('대상 가져오기').first().json.run }) }}",
+    "options": {
+     "timeout": 120000
+    }
+   },
+   "id": "b605ebbd-ef79-413a-8f66-5d85d082a0a0",
+   "name": "검토 목록 쓰기",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2200,
+    -100
+   ],
+   "notes": "pipeline/out/review_<실행>.md",
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8787/publish",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ run: $('대상 가져오기').first().json.run }) }}",
+    "options": {
+     "timeout": 600000
+    }
+   },
+   "id": "386f61b5-586e-46c5-8b63-eac09d55a0a0",
+   "name": "DB에 넣기",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2420,
+    -100
+   ],
+   "notes": "config.json publish.enabled가 true일 때만 Supabase에 넣는다",
+   "retryOnFail": true,
+   "maxTries": 5,
+   "waitBetweenTries": 5000
+  }
+ ],
+ "connections": {
+  "수동 실행": {
+   "main": [
+    [
+     {
+      "node": "대상 가져오기",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "매주 실행": {
+   "main": [
+    [
+     {
+      "node": "대상 가져오기",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "대상 가져오기": {
+   "main": [
+    [
+     {
+      "node": "수집 목록 펼치기",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "수집 목록 펼치기": {
+   "main": [
+    [
+     {
+      "node": "하나씩 수집",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "페이지 가져오기": {
+   "main": [
+    [
+     {
+      "node": "글 정리",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "글 정리": {
+   "main": [
+    [
+     {
+      "node": "천천히",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "천천히": {
+   "main": [
+    [
+     {
+      "node": "하나씩 수집",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "모으기": {
+   "main": [
+    [
+     {
+      "node": "worker에 넣기",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "worker에 넣기": {
+   "main": [
+    [
+     {
+      "node": "판정",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "판정": {
+   "main": [
+    [
+     {
+      "node": "빌드 검사",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "빌드 검사": {
+   "main": [
+    [
+     {
+      "node": "에이전트 카운실",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "에이전트 카운실": {
+   "main": [
+    [
+     {
+      "node": "정리하고 다시 검사",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "정리하고 다시 검사": {
+   "main": [
+    [
+     {
+      "node": "검토 목록 쓰기",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "검토 목록 쓰기": {
+   "main": [
+    [
+     {
+      "node": "DB에 넣기",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "하나씩 수집": {
+   "main": [
+    [
+     {
+      "node": "모으기",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "페이지 가져오기",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "id": "acmapPipeline02"
+}
