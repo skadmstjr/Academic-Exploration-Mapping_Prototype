@@ -191,31 +191,16 @@ dialog ol{padding-left:20px;font-size:14px}dialog li{margin:6px 0}
 .home.scroll{display:block;overflow-y:auto;overflow-x:hidden;padding:0}
 .first{display:flex;flex-direction:column;gap:clamp(12px,3vh,28px);padding:clamp(28px,8vh,92px) clamp(16px,4vw,48px) clamp(24px,6vh,64px)}
 .first .hero2{margin-top:0}.first{display:block}
-.first{position:relative;min-height:100%;box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:center;padding:clamp(28px,6vh,72px) clamp(16px,4vw,48px) clamp(96px,14vh,140px)}
-.first .hero2{margin:-6vh 0 0}
-.first .hhint{margin:16px auto 0}
-.scrollcue{position:absolute;left:50%;bottom:clamp(20px,4vh,40px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:#667085;font:500 14px "Noto Sans KR",sans-serif;cursor:pointer;padding:6px 12px}
-.scrollcue:hover{color:#0b1220}
-.first>.hero2,.first>.scrollcue{z-index:1}.first .hero2{position:relative}
-.hbg{position:absolute;inset:0;overflow:hidden;pointer-events:none;background-image:linear-gradient(#f1f4f8 1px,transparent 1px),linear-gradient(90deg,#f1f4f8 1px,transparent 1px);background-size:48px 48px;background-position:center;-webkit-mask-image:radial-gradient(ellipse 46% 42% at 50% 46%,transparent 45%,#000 100%);mask-image:radial-gradient(ellipse 46% 42% at 50% 46%,transparent 45%,#000 100%)}
-.hbg svg{width:100%;height:100%;display:block}
-.hbg .hl{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.3;stroke-dasharray:2600;stroke-dashoffset:2600;animation:hdraw 2.2s cubic-bezier(.4,0,.2,1) var(--d) forwards}
-.hbg .hs{opacity:0;animation:hfade .6s ease-out var(--d) forwards}
-.hbg text{font:500 14px "Noto Sans KR",sans-serif;fill:#8a94a6}.hbg circle{stroke-opacity:.75}
-@keyframes hdraw{to{stroke-dashoffset:0}}@keyframes hfade{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.hbg .hl{animation:none;stroke-dashoffset:0}.hbg .hs{animation:none;opacity:1}}
-.hex{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:18px auto 0;max-width:620px}
-.hex span{color:#98a2b3;font-size:13px;margin-right:2px}
-.hex button{border:1px solid var(--line);background:#fff;color:#344054;border-radius:999px;padding:6px 14px;font:500 13.5px "Noto Sans KR",sans-serif;cursor:pointer;transition:border-color .15s,color .15s}
-.hex button:hover{border-color:var(--link);color:var(--link)}
-.first .hero2 .hhint{margin-top:14px}
-.scrollcue span{white-space:nowrap}.scrollcue{background:#ffffffe6;border-radius:14px;padding:8px 18px 6px}.first .hero2 .hhint .lnk{margin-left:0}
-.scrollcue svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:cue 1.8s ease-in-out infinite}
-@keyframes cue{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(6px);opacity:1}}
-@media(prefers-reduced-motion:reduce){.scrollcue svg{animation:none}}
-.gdemo{max-width:1120px;margin:0 auto;padding:clamp(48px,10vh,100px) clamp(16px,4vw,48px) clamp(16px,4vh,40px)}
-.gdemo .segwrap{text-align:center}.gdemo .seg{margin-top:0}
-@media(max-height:520px){.scrollcue{display:none}}
+.first{position:relative;min-height:calc(100% - clamp(170px,27vh,250px));box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:center;padding:clamp(28px,6vh,72px) clamp(16px,4vw,48px) clamp(28px,5vh,56px)}
+.first .hero2{margin:0}.first .hero2 .hhint{margin:16px auto 0}.first .hero2 .hhint .lnk{margin-left:0}
+.gpeek{padding:0 clamp(16px,4vw,48px) clamp(16px,4vh,40px)}
+.gpeek .showwrap{margin-top:0}
+.gpeek .gsub{margin:clamp(18px,3vh,28px) auto 0}
+.gpeek .sh-dots{height:44px}
+.gpeek .sh-dots .seg{margin:0 0 0 auto;padding:3px;border-radius:9px;gap:1px}
+.gpeek .sh-dots .seg button{padding:4px 10px;font-size:12.5px;border-radius:7px}
+.gpeek .sh-dots .seg button svg{width:14px;height:14px}
+@media(max-width:700px){.gpeek .sh-dots span{display:none}.gpeek .sh-dots .seg button{padding:4px 8px}}
 .more{flex:none;align-self:center;border:0;background:none;color:var(--sub);font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 12px}.more svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;animation:bob 1.6s ease-in-out infinite}.more:hover{color:var(--ink)}@keyframes bob{50%{transform:translateY(4px)}}
 .gsec{max-width:1120px;margin:0 auto;padding:clamp(32px,7vh,72px) clamp(16px,4vw,48px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,60px);align-items:center}
 .gsec.flip .gtext{order:2}
@@ -809,33 +794,13 @@ const MODES = [['pick', '전공 지형도', '학과별 학문 구조를 한눈�
   ['curriculum', '학습 경로', '목표 개념까지 배울 순서를 잇습니다.', 'route'],
   ['near', '지식 반경', '관심 개념의 주변을 넓혀 봅니다.', 'near']];
 const MODE_NAME = Object.fromEntries(MODES.map(m => [m[0], m[1]]));
-// 시작 화면 배경: 실제 지도에 있는 개념 이름으로 그린 노선도. 가운데는 비워 검색창이 먼저 보이게 합니다
-const HOME_EX = ['딥러닝', '거듭제곱급수', '르네상스', '게임이론', '엔트로피'];
-const HOME_LINES = [
-  ['#0a5cff', [[-40,170],[200,170],[280,90],[900,90],[980,170],[1480,170]], [[160,170,'선형대수'],[420,90,'확률론'],[760,90,'기계학습'],[1080,170,'딥러닝'],[1210,170,'트랜스포머']]],
-  ['#059669', [[60,-20],[60,380],[140,460],[140,920]], [[60,300,'고전역학'],[140,540,'전자기학'],[140,620,'열역학'],[140,800,'엔트로피']]],
-  ['#ea8a1a', [[-40,700],[1480,700]], [[300,700,'플라톤'],[470,700,'칸트'],[1000,700,'사회계약론'],[1150,700,'민주주의']]],
-  ['#7c3aed', [[1350,-20],[1350,330],[1270,410],[1270,920]], [[1350,270,'미시경제학'],[1270,500,'게임이론'],[1270,590,'계량경제학']]]];
-const HOME_X = [[60,170],[1350,170],[140,700],[1270,700]];
-function homeBg(){
-  const pl = pts => pts.map(p => p.join(',')).join(' ');
-  const lines = HOME_LINES.map(([c, pts], i) => `<polyline class="hl" style="--d:${i * .12}s" points="${pl(pts)}" stroke="${c}"/>`).join('');
-  const st = HOME_LINES.map(([c, , ss], i) => ss.map(([x, y, t]) => { const vert = HOME_LINES[i][1].some((p, k, a) => k && a[k - 1][0] === p[0] && p[0] === x);
-    return `<g class="hs" style="--d:${.6 + i * .12}s"><circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="${c}" stroke-width="3.5"/><text x="${vert ? x + 16 : x}" y="${vert ? y + 5 : y - 18}" text-anchor="${vert ? 'start' : 'middle'}">${t}</text></g>`; }).join('')).join('');
-  const xs = HOME_X.map(([x, y]) => `<g class="hs" style="--d:.9s"><circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#344054" stroke-width="3"/></g>`).join('');
-  return `<div class="hbg" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">${lines}${st}${xs}</svg></div>`;
-}
 // 시작 화면: 큰 제목과 기능 세 개
 function renderHome(){
-  $('#home').innerHTML = `<section class="first">${homeBg()}<div class="hero2"><h2>학문탐색 지도</h2><p>새로운 분야를 시각화해 이해해 보세요.</p>
+  $('#home').innerHTML = `<section class="first"><div class="hero2"><h2>학문탐색 지도</h2><p>새로운 분야를 시각화해 이해해 보세요.</p>
       <div class="search hsearch"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input id="q0" type="search" placeholder="개념이나 분야를 검색하세요" autocomplete="off" aria-label="개념·분야 검색"><div class="results" id="results0" hidden></div></div>
-      <div class="hex"><span>예시</span>${HOME_EX.filter(x => DB.nodes.some(n => n.name === x)).map(x => `<button data-hx="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-      <p class="hhint"><button class="lnk" data-go-mode="pick">학과로 둘러보기</button></p></div>
-      <button class="scrollcue" id="scrollCue" aria-label="아래로 내려 기능 알아보기"><span>아래로 내려 기능을 알아보세요</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button></section>
-    <section class="gdemo" id="tour"><h2 class="ghead2">세 가지 보기</h2>
-      <p class="gsub">검색한 개념은 전공 지형도에서 강조되고, 학습 경로와 지식 반경으로 이어집니다.</p>
-      <div class="segwrap"><div class="seg" role="tablist" aria-label="미리보기">${MODES.map(([k, t, , pic]) => `<button role="tab" data-show="${k}" aria-selected="${(G.mode || 'pick') === k}">${ICON[pic]}${t}</button>`).join('')}</div></div>
-    <div class="showwrap"><div class="demo frame" id="gShow"><div class="sh-dots"><i></i><i></i><i></i><span>Academic Exploration Map</span></div><div class="dv"></div><div class="gcur" aria-hidden="true"></div></div></div></section>
+      <p class="hhint"><button class="lnk" data-go-mode="pick">학과로 둘러보기</button></p></div></section>
+    <section class="gpeek" id="tour"><div class="showwrap"><div class="demo frame" id="gShow"><div class="sh-dots"><i></i><i></i><i></i><span>Academic Exploration Map</span><div class="seg" role="tablist" aria-label="미리보기">${MODES.map(([k, t, , pic]) => `<button role="tab" data-show="${k}" aria-selected="${(G.mode || 'pick') === k}">${ICON[pic]}${t}</button>`).join('')}</div></div><div class="dv"></div><div class="gcur" aria-hidden="true"></div></div></div>
+      <p class="gsub">검색한 개념은 전공 지형도에서 강조되고, 학습 경로와 지식 반경으로 이어집니다.</p></section>
     <section class="gstruct rv" id="start"><h2 class="ghead2">학문의 구조</h2>
       <p class="gsub">형식 학문은 기초 학문의 도구가 되고, 기초 학문의 원리는 응용 학문으로 이어집니다. 선이 굵을수록 두 묶음 사이 간선이 많습니다.</p>
       <div class="stwrap"><div class="stmap" id="stMap"></div><div class="stinfo" id="stInfo"></div></div></section>
@@ -843,8 +808,6 @@ function renderHome(){
       <p class="gsub">간선 하나는 가족, 종류, 역할 틀로 읽습니다. 화살표는 기대는 쪽에서 기대어지는 쪽으로 향합니다.</p>${edgeGuideHTML()}</section>`
     + guideHTML() + footHTML();
   bindGuide(); startScenes(); reveal2(); renderStructure();
-  $('#scrollCue').onclick = () => $('#tour').scrollIntoView({behavior: 'smooth', block: 'start'});
-  $('#home').querySelectorAll('[data-hx]').forEach(b => b.onclick = () => { const n = DB.nodes.find(x => x.name === b.dataset.hx); if (n) pick(n); });
   bindSearch($('#q0'), $('#results0'), null, q => { searchFilter(q); update(true, true); });
 }
 // ---------- 홈: 학문의 구조 ----------
