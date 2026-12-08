@@ -53,6 +53,7 @@ details.adv{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}de
 .depth-t button:first-child{text-align:left}.depth-t button:last-child{text-align:right}
 .depth-t button.on{color:#2563eb}.depth-t small{display:block;font-weight:500;font-size:11px}
 .depth p{margin:8px 0 0;font-size:13px}
+.mnote{margin:10px 0 4px;padding:10px 12px;border-left:3px solid var(--line);background:#f8fafc;border-radius:0 8px 8px 0}.mnote p{margin:0 0 6px;font-size:13px;line-height:1.7;color:#344054}.mnote .xref{color:#9a5945}.mnote .by{margin:6px 0 0;font-size:11.5px;color:var(--sub)}.mnote .kt{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.mnote .kt span{font-size:11.5px;padding:1px 7px;border:1px solid var(--line);border-radius:6px;background:#fff}.mnote .ms{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--sub)}
 .ctx{display:inline-block;font-size:12px;line-height:18px;padding:0 6px;border-radius:9px;background:var(--line);color:var(--ink,#344054);margin-left:4px}
 .metro .m-line{stroke-width:12;stroke-linecap:round}.metro .m-seg:hover .m-line{stroke-width:15}
 .metro .m-xfer{fill:#fff;stroke:#0b1220;stroke-width:3}.metro .m-tick{fill:#fff;opacity:.9;pointer-events:none}
@@ -735,6 +736,7 @@ function renderDetail(){
     <div class="meta">${stage(n) ? `<span title="상하위 단계">${esc(stage(n))}</span>` : ''}<span>${esc(n.kind)}</span>${isC ? [n.requirement, n.course_code, n.credits != null ? n.credits + '학점' : null, n.year_level ? n.year_level + '학년' + (n.semester ? ' ' + n.semester + '학기' : '') : '학기 미확인'].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('') : ''}${n.kdc ? `<span title="분류번호(KDC)">KDC ${esc(n.kdc)}</span>` : ''}${n.year != null ? `<span>${n.year < 0 ? '기원전 ' + (-n.year) : n.year}년</span>` : ''}${ds.map(d => `<span>${esc(d)}</span>`).join('')}${(n.hashtags || []).map(t => `<span>#${esc(t)}</span>`).join('')}${n.tier && n.tier !== '핵심' ? `<span>${esc(n.tier)}</span>` : ''}${n.level && n.level !== '학부' ? `<span>${esc(n.level)}</span>` : ''}${n.status !== '확정' ? `<span>${esc(n.status)}</span>` : ''}</div>
     ${(n.aliases || []).length ? `<p class="muted">동의어·검색어: ${n.aliases.map(esc).join(' · ')}</p>` : ''}
     ${(n.contexts || []).length > 1 ? `<p class="muted">${n.contexts.map(esc).join('·')}에서 함께 다루는 개념입니다. 간선 옆 표시는 그 교재·학문에서 이어진 것입니다.</p>` : ''}
+    ${mNotes(n)}
     ${n.division_basis ? `<p class="muted" title="랑가나단: 한 배열에는 구분 기준 하나">하위 구분 기준: ${esc(n.division_basis)}</p>` : ''}
     ${isC ? `<div class="acts"><button class="btn" data-act="enter">이 과목에서 배우는 개념 지도 보기 · 묶음 ${hierKids(n.id, new Set(DB.nodes.map(x => x.id))).length}개</button></div>` : ''}
     <div class="route" style="margin-top:10px">${[['direct','바로 연결'],['up','선행 경로'],['down','후속 경로']].map(([k, l]) => `<button data-route="${k}" aria-pressed="${S.route === k}">${l}</button>`).join('')}</div>
@@ -1305,6 +1307,18 @@ function kicker(n){   if (n.kind === '강의') return [n.requirement, n.course_c
   if (n.kind === '하위분야' || n.kind === '학문' || n.kind === '단원') return n.kdc ? `KDC ${n.kdc}` : '';
   const x = (srcOf.get(n.id) || []).find(x => x.section); if (x){ const b = x.source_id === 'm:analysis2011' ? '해석' : x.source_id === 'm:friedberg' ? '선형' : ''; return `${b} ${x.section.replace(/^A:/, '')}`.trim(); }
   return n.kind; }
+// 세미나원 학습 지도의 설명·교재 범위·관련 절·두 교재의 연결 (원문 그대로)
+function mNotes(n){
+  const notes = n.notes || [], many = notes.length > 1, out = [];
+  if (n.sec_range) out.push(`<span>교재 범위 ${esc(n.sec_range)}</span>`);
+  if ((n.rel_secs || []).length) out.push(`<span>관련 절 ${n.rel_secs.map(esc).join(' · ')}</span>`);
+  if (!notes.length && !out.length && !(n.key_terms || []).length) return '';
+  return `<div class="mnote">${notes.map(x => `<p>${many && x.ctx ? `<span class="ctx" style="margin:0 6px 0 0">${esc(x.ctx)}</span>` : ''}${esc(x.text)}</p>`).join('')}
+    ${(n.xref || []).map(x => `<p class="xref">두 교재의 연결 · ${esc(x)}</p>`).join('')}
+    ${(n.key_terms || []).length ? `<div class="kt">${n.key_terms.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+    ${out.length ? `<div class="ms">${out.join('')}</div>` : ''}
+    ${notes.length ? `<p class="by">세미나원 「선형대수·해석학·집합론 학습 지도」의 설명입니다.</p>` : ''}</div>`;
+}
 function cardColor(n){ return n.tier === '선택' ? '#ad6a18' : n.tier === '확장' ? '#357d6c' : colorOf(n.id); }
 function drawCards(L){
   root.selectAll('*').remove();

@@ -64,12 +64,17 @@ for g in GR["groups"]:
     kind = "개념" if g["id"] in RESEARCH else "그룹"
     name = g["label"] if (g["label"], kind) not in by_key else g["label"] + " 묶음"
     mid[g["id"]] = add(name, kind, tier=TIER.get(g["status"], "핵심"), level="연구" if g["id"] in RESEARCH else "학부",
-                       tags=["연구 논문"] if g["id"] in RESEARCH else [])
+                       tags=["연구 논문"] if g["id"] in RESEARCH else [],
+                       notes=[dict(ctx=None, text=g["note"])] if g.get("note") else [],   # 세미나원 설명은 고치지 않고 그대로 옮긴다
+                       key_terms=list(g.get("keyTerms") or []), sec_range=g.get("subtitle"))
 dup = {l for l, c in Counter(n["label"] for n in G["nodes"]).items() if c > 1}
 for n in G["nodes"]:
     name = n["label"] + (f" ({SUB[n['book']]})" if n["label"] in dup else "")
     if (name, "개념") in by_key: name += " (수학)"
-    mid[n["id"]] = add(name, "개념", tier=TIER[n["status"]], level="학부", aliases=n.get("aliases") or [])
+    _bk = {"linear": "선형", "analysis": "해석"}.get(n["book"], "")
+    mid[n["id"]] = add(name, "개념", tier=TIER[n["status"]], level="학부", aliases=n.get("aliases") or [],
+                       notes=[dict(ctx=SUB[n["book"]], text=n["note"])] if n.get("note") else [],
+                       rel_secs=[f"{_bk} {x.replace('A:', '')}" for x in (n.get("relatedSections") or [])])
 group_of = defaultdict(list)
 for g in GR["groups"]:
     if g["id"] in RESEARCH: continue
@@ -543,6 +548,10 @@ for _r, mem in _groups.items():
             if a_ and a_ != cand and a_ not in al: al.append(a_)
     keep["aliases"] = [x for x in al if x != cand]
     keep["contexts"] = sorted({c for c in (_ctx[i] for i in mem) if c})
+    keep["notes"] = [x for i in mem for x in (_byid[i].get("notes") or [])]
+    keep["rel_secs"] = list(dict.fromkeys(x for i in mem for x in (_byid[i].get("rel_secs") or [])))
+    keep["xref"] = list(dict.fromkeys(e["label"] for e in edges if e["type"] == "같은 개념" and e.get("label")
+                                      and e["source_id"] in mem and e["target_id"] in mem))
     for i in mem[1:]: _to[i] = keep["id"]
     MERGED.append((cand, olds))
 _inG = set(_ctx)
