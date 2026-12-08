@@ -74,7 +74,7 @@ for n in G["nodes"]:
     _bk = {"linear": "선형", "analysis": "해석"}.get(n["book"], "")
     mid[n["id"]] = add(name, "개념", tier=TIER[n["status"]], level="학부", aliases=n.get("aliases") or [],
                        notes=[dict(ctx=SUB[n["book"]], text=n["note"])] if n.get("note") else [],
-                       rel_secs=[f"{_bk} {x.replace('A:', '')}" for x in (n.get("relatedSections") or [])])
+                       rel_secs=[["m:friedberg" if n["book"] == "linear" else "m:analysis2011", x] for x in (n.get("relatedSections") or [])])
 group_of = defaultdict(list)
 for g in GR["groups"]:
     if g["id"] in RESEARCH: continue
@@ -549,7 +549,7 @@ for _r, mem in _groups.items():
     keep["aliases"] = [x for x in al if x != cand]
     keep["contexts"] = sorted({c for c in (_ctx[i] for i in mem) if c})
     keep["notes"] = [x for i in mem for x in (_byid[i].get("notes") or [])]
-    keep["rel_secs"] = list(dict.fromkeys(x for i in mem for x in (_byid[i].get("rel_secs") or [])))
+    keep["rel_secs"] = [list(x) for x in dict.fromkeys(tuple(x) for i in mem for x in (_byid[i].get("rel_secs") or []))]
     keep["xref"] = list(dict.fromkeys(e["label"] for e in edges if e["type"] == "같은 개념" and e.get("label")
                                       and e["source_id"] in mem and e["target_id"] in mem))
     for i in mem[1:]: _to[i] = keep["id"]
@@ -622,7 +622,9 @@ axes = [dict(discipline_id=by_name[d]["id"], epistemic=e, purpose=p, weight=w) f
 groups = [dict(key=k, name=n, tier=t, blurb=b, view=v, ord=i) for i, (k, n, t, b, v) in enumerate(GRP.GROUPS)]
 disc_groups = [dict(discipline_id=by_key[(d, "학문")]["id"], grp=g, note=GRP.NOTES.get(d)) for g, ds in GRP.DISC_GROUP.items() for d in ds]
 if len(disc_groups) != sum(1 for n in nodes if n["kind"] == "학문"): raise SystemExit("묶음에 들어가지 않은 학문이 있다 (groups.py)")
-bundle = dict(node_kinds=[dict(name=k, depth=d, depth_name=dn) for k, d, dn in NODE_KINDS], nodes=nodes, edges=edges, edge_types=edge_types,
+# 교재 절 제목: 해석개론은 세미나원 자료의 목차를 그대로 쓴다. 프리드버그는 번역판 절 제목 자료가 없어 번호만 쓴다
+sec_titles = {"m:analysis2011": {s_["id"]: s_["title"] for ch_ in G["chapters"] for s_ in ch_["sections"]}}
+bundle = dict(sec_titles=sec_titles, node_kinds=[dict(name=k, depth=d, depth_name=dn) for k, d, dn in NODE_KINDS], nodes=nodes, edges=edges, edge_types=edge_types,
               frames=frames, edge_frames=edge_frames, discipline_frames=det, discipline_axes=axes, groups=groups, discipline_groups=disc_groups,
               sources=sources, node_sources=node_sources, paths=paths, path_nodes=path_nodes)
 

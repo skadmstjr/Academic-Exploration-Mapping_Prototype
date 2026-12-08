@@ -53,6 +53,8 @@ details.adv{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}de
 .depth-t button:first-child{text-align:left}.depth-t button:last-child{text-align:right}
 .depth-t button.on{color:#2563eb}.depth-t small{display:block;font-weight:500;font-size:11px}
 .depth p{margin:8px 0 0;font-size:13px}
+.wiki{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.7;color:#344054;overflow:hidden}.wiki p{margin:0 0 6px}.wiki img{float:right;width:64px;height:64px;object-fit:cover;border-radius:6px;margin:0 0 6px 10px}.wiki a{font-size:12.5px}
+.srcs{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.7}.srcs .sec{color:var(--sub)}
 .mnote{margin:10px 0 4px;padding:10px 12px;border-left:3px solid var(--line);background:#f8fafc;border-radius:0 8px 8px 0}.mnote p{margin:0 0 6px;font-size:13px;line-height:1.7;color:#344054}.mnote .xref{color:#9a5945}.mnote .by{margin:6px 0 0;font-size:11.5px;color:var(--sub)}.mnote .kt{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.mnote .kt span{font-size:11.5px;padding:1px 7px;border:1px solid var(--line);border-radius:6px;background:#fff}.mnote .ms{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--sub)}
 .ctx{display:inline-block;font-size:12px;line-height:18px;padding:0 6px;border-radius:9px;background:var(--line);color:var(--ink,#344054);margin-left:4px}
 .metro .m-line{stroke-width:12;stroke-linecap:round}.metro .m-seg:hover .m-line{stroke-width:15}
@@ -726,27 +728,25 @@ function renderDetail(){
   const group = (list, side) => { const m = new Map(); for (const e of list){ if ((e.type === '구성원' && side === 'out') || e.type === '장소' || majorOfDisc(e) || (e.type === '구성원' && n.kind === '전공')) continue; if (!m.has(e.type)) m.set(e.type, []); m.get(e.type).push(e); }
     return [...m].map(([t, es]) => { const head = isPath(typeInfo.get(t)) ? (side === 'out' ? (isC ? '먼저 들을 과목' : '먼저 알아야 할 개념') : (isC ? '이어서 들을 과목' : '이어서 배울 개념')) + (t === '교재 순서' ? ' (교재 순서)' : '') : t === '다룬다' ? (side === 'out' ? '이 과목에서 배우는 것' : '이 내용을 배우는 과목') : t === '구성원' ? '하위' : (side === 'out' ? '' : '← ') + t; const key = side + t, all = S.more.has(key), shownEs = all ? es : es.slice(0, 6);
       return `<h2>${esc(head)} <span class="muted">${es.length}</span></h2><ul class="links">${shownEs.map(e => { const o = byId.get(side === 'out' ? e.target_id : e.source_id);
-      return `<li><button data-go="${esc(o.id)}">${esc(o.name)}</button>${e.status !== '확정' ? ' <span class="muted">(후보)</span>' : ''}${e.grade && e.grade !== '권장' ? ` <span class="muted">· ${esc(e.grade)}</span>` : ''}${frameTag(e, side)}${e.ctx && (n.contexts || []).length > 1 ? ` <span class="ctx">${esc(e.ctx)}</span>` : ''}${e.label ? `<em>${esc(e.label)}</em>` : ''}</li>`; }).join('')}</ul>${es.length > 6 ? `<button class="more" data-more="${esc(key)}">${all ? '접기' : `${es.length - 6}개 더 보기`}</button>` : ''}`; }).join(''); };
-  const srcs = (srcOf.get(n.id) || []).map(x => { const so = srcById.get(x.source_id); return so ? `<li>${esc(so.title.length > 70 ? so.title.slice(0, 70) + '…' : so.title)}${x.section ? ` <b>${esc(x.section.replace(/^A:/, '해석 '))}</b>` : ''}${x.origin ? `<em>${esc(x.origin)}</em>` : ''}</li>` : ''; }).join('');
+      return `<li><button data-go="${esc(o.id)}">${esc(o.name)}</button>${e.status !== '확정' ? ' <span class="muted">(후보)</span>' : ''}${e.label ? `<em>${esc(e.label)}</em>` : ''}</li>`; }).join('')}</ul>${es.length > 6 ? `<button class="more" data-more="${esc(key)}">${all ? '접기' : `${es.length - 6}개 더 보기`}</button>` : ''}`; }).join(''); };
   const ds = (nodeDiscs.get(n.id) || []).map(d => byId.get(d).name);
   const kids = hierKids(n.id).length;
   const view = INNER[n.inner_view];
   const chain = []; { let id = parentOf(n.id), g = 0; while (id && g++ < 20){ chain.unshift(id); id = parentOf(id); } const d0 = (nodeDiscs.get(n.id) || [])[0]; if (d0 && chain[0] !== d0 && d0 !== n.id) chain.unshift(d0); }
   el.innerHTML = `<div class="detail">${chain.length ? `<nav class="loc" aria-label="위치">${chain.map(id => `<button data-go="${esc(id)}">${esc(byId.get(id).name)}</button>`).join('<span>›</span>')}<span>›</span></nav>` : ''}<h3>${esc(n.name)}</h3>
-    <div class="meta">${stage(n) ? `<span title="상하위 단계">${esc(stage(n))}</span>` : ''}<span>${esc(n.kind)}</span>${isC ? [n.requirement, n.course_code, n.credits != null ? n.credits + '학점' : null, n.year_level ? n.year_level + '학년' + (n.semester ? ' ' + n.semester + '학기' : '') : '학기 미확인'].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('') : ''}${n.kdc ? `<span title="분류번호(KDC)">KDC ${esc(n.kdc)}</span>` : ''}${n.year != null ? `<span>${n.year < 0 ? '기원전 ' + (-n.year) : n.year}년</span>` : ''}${ds.map(d => `<span>${esc(d)}</span>`).join('')}${(n.hashtags || []).map(t => `<span>#${esc(t)}</span>`).join('')}${n.tier && n.tier !== '핵심' ? `<span>${esc(n.tier)}</span>` : ''}${n.level && n.level !== '학부' ? `<span>${esc(n.level)}</span>` : ''}${n.status !== '확정' ? `<span>${esc(n.status)}</span>` : ''}</div>
-    ${(n.aliases || []).length ? `<p class="muted">동의어·검색어: ${n.aliases.map(esc).join(' · ')}</p>` : ''}
-    ${(n.contexts || []).length > 1 ? `<p class="muted">${n.contexts.map(esc).join('·')}에서 함께 다루는 개념입니다. 간선 옆 표시는 그 교재·학문에서 이어진 것입니다.</p>` : ''}
+    ${metaLine(n, isC)}
+    ${(n.aliases || []).length ? `<p class="muted">다른 이름: ${n.aliases.map(esc).join(' · ')}</p>` : ''}
+    ${WIKI_KINDS.has(n.kind) ? `<div class="wiki" id="wikiBox"><p class="muted">위키백과를 불러오는 중입니다.</p></div>` : ''}
     ${mNotes(n)}
-    ${n.division_basis ? `<p class="muted" title="랑가나단: 한 배열에는 구분 기준 하나">하위 구분 기준: ${esc(n.division_basis)}</p>` : ''}
     ${isC ? `<div class="acts"><button class="btn" data-act="enter">이 과목에서 배우는 개념 지도 보기 · 묶음 ${hierKids(n.id, new Set(DB.nodes.map(x => x.id))).length}개</button></div>` : ''}
-    <div class="route" style="margin-top:10px">${[['direct','바로 연결'],['up','선행 경로'],['down','후속 경로']].map(([k, l]) => `<button data-route="${k}" aria-pressed="${S.route === k}">${l}</button>`).join('')}</div>
     <div class="acts">
       ${prereqUp(n.id).size > 1 ? `<button class="btn" data-act="curriculum">학습 경로 보기 · 먼저 알 개념 ${prereqUp(n.id).size - 1}개</button>` : ''}
       ${!STRUCT.has(n.kind) && !META_KINDS.has(n.kind) && !ACAD.has(n.kind) && S.view !== 'near' ? `<button class="btn" data-act="near">지식 반경 보기</button>` : ''}
     </div>
     ${group(outE.get(n.id), 'out')}${group(inE.get(n.id), 'in')}
-    ${srcs ? `<details class="adv"><summary>출처</summary><ul class="links">${srcs}</ul></details>` : ''}
+    ${srcList(n)}
     </div>`;
+  fillWiki(n);
 }
 $('#detail').addEventListener('click', ev => { const pk = ev.target.closest('[data-pick]'); if (pk){ S.sel = pk.dataset.pick; update(false); return; } const b = ev.target.closest('button'); if (!b) return;
   if (b.dataset.go && ACAD.has(byId.get(b.dataset.go).kind)){ enter(b.dataset.go); update(true); return; }
@@ -1310,14 +1310,64 @@ function kicker(n){   if (n.kind === '강의') return [n.requirement, n.course_c
 // 세미나원 학습 지도의 설명·교재 범위·관련 절·두 교재의 연결 (원문 그대로)
 function mNotes(n){
   const notes = n.notes || [], many = notes.length > 1, out = [];
-  if (n.sec_range) out.push(`<span>교재 범위 ${esc(n.sec_range)}</span>`);
-  if ((n.rel_secs || []).length) out.push(`<span>관련 절 ${n.rel_secs.map(esc).join(' · ')}</span>`);
   if (!notes.length && !out.length && !(n.key_terms || []).length) return '';
   return `<div class="mnote">${notes.map(x => `<p>${many && x.ctx ? `<span class="ctx" style="margin:0 6px 0 0">${esc(x.ctx)}</span>` : ''}${esc(x.text)}</p>`).join('')}
     ${(n.xref || []).map(x => `<p class="xref">두 교재의 연결 · ${esc(x)}</p>`).join('')}
     ${(n.key_terms || []).length ? `<div class="kt">${n.key_terms.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
     ${out.length ? `<div class="ms">${out.join('')}</div>` : ''}
-    ${notes.length ? `<p class="by">세미나원 「선형대수·해석학·집합론 학습 지도」의 설명입니다.</p>` : ''}</div>`;
+    ${notes.length ? `<p class="by">세미나원 학습 지도의 설명</p>` : ''}</div>`;
+}
+const WIKI_KINDS = new Set(['개념','방법','문제','인물','사건','저작','시대','공간','학문','하위분야']);
+function metaLine(n, isC){
+  const m = [];
+  if (n.kind !== '개념') m.push(n.kind);
+  if (isC) m.push(...[n.requirement, n.course_code, n.credits != null ? n.credits + '학점' : null, n.year_level ? n.year_level + '학년' + (n.semester ? ' ' + n.semester + '학기' : '') : '학기 미확인'].filter(Boolean));
+  if (n.year != null) m.push(`${n.year < 0 ? '기원전 ' + (-n.year) : n.year}년`);
+  if (n.tier && n.tier !== '핵심') m.push(n.tier === '선택' ? '선택 절' : '다른 분야와 잇는 확장');
+  if (n.level === '연구') m.push('연구 수준');
+  if (n.status !== '확정') m.push('검증 전(' + n.status + ')');
+  return m.length ? `<div class="meta">${m.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : '';
+}
+// 출처: 교재는 「교재 – 절」, 나머지는 자료 이름만
+const BOOK_SHORT = {'m:friedberg': '프리드버그 선형대수학 (5판)', 'm:analysis2011': '해석개론 (제2개정판)'};
+function secLabel(sid, sec){ const t = ((DB.sec_titles || {})[sid] || {})[sec]; return sec.replace(/^A:/, '') + (t ? ' ' + t : sid === 'm:friedberg' ? '절' : ''); }
+function srcList(n){
+  const by = new Map();
+  for (const x of [...(srcOf.get(n.id) || []), ...(n.rel_secs || []).map(([source_id, section]) => ({source_id, section}))]){
+    if (x.source_id === 'seminar:math') continue;
+    if (!by.has(x.source_id)) by.set(x.source_id, []);
+    if (x.section && !by.get(x.source_id).includes(x.section)) by.get(x.source_id).push(x.section);
+  }
+  if ((srcOf.get(n.id) || []).some(x => x.source_id === 'seminar:math')) by.set('seminar:math', []);
+  const rows = [...by].map(([sid, secs]) => { const so = srcById.get(sid); if (!so) return null; const book = BOOK_SHORT[sid] || (so.kind === '교재' ? so.title : null);
+    const t0 = so.title.replace(/\s*[(（][^)）]*[)）]?\s*$/, '');
+    const name = book || (sid === 'seminar:math' ? '세미나원 「선형대수·해석학·집합론 학습 지도」' : t0.length > 90 ? t0.slice(0, 90) + '…' : t0);
+    const sec = book ? secs.sort(secCmp).map(x => secLabel(sid, x)).join(' · ') : '';
+    return { book: !!book, html: `<li>${so.url ? `<a href="${esc(so.url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}${sec ? ` <span class="sec">– ${esc(sec)}</span>` : ''}</li>` }; }).filter(Boolean);
+  rows.sort((a, b) => b.book - a.book);
+  return rows.length ? `<h2>출처</h2><ul class="srcs">${rows.map(r => r.html).join('')}</ul>` : '';
+}
+// 위키백과 요약: 학문 이름을 붙인 문서 → 같은 이름 → 다른 이름 순서로 찾는다. 동음이의 문서는 건너뛴다
+const WIKI = new Map();
+async function wikiFind(n){
+  const d = ((nodeDiscs.get(n.id) || []).map(x => byId.get(x).name))[0];
+  const cands = [...new Set([d && d !== n.name ? `${n.name} (${d})` : null, n.name, ...(n.aliases || []).filter(a => /[가-힣]/.test(a))].filter(Boolean))].slice(0, 4);
+  for (const t of cands){
+    if (WIKI.has(t)){ if (WIKI.get(t)) return WIKI.get(t); continue; }
+    try { const r = await fetch(`https://ko.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g, '_'))}?redirect=true`);
+      if (!r.ok){ WIKI.set(t, null); continue; }
+      const j = await r.json(), ok = j.type === 'standard' && j.extract; WIKI.set(t, ok ? j : null); if (ok) return j;
+    } catch (e){ return undefined; }
+  }
+  return null;
+}
+async function fillWiki(n){
+  const box = document.getElementById('wikiBox'); if (!box) return;
+  const j = await wikiFind(n); if (S.sel !== n.id || !document.getElementById('wikiBox')) return;
+  const search = `https://ko.wikipedia.org/w/index.php?search=${encodeURIComponent(n.name)}`;
+  if (!j){ box.innerHTML = `<a href="${esc(search)}" target="_blank" rel="noopener">위키백과에서 「${esc(n.name)}」 찾아보기 ↗</a>`; return; }
+  const ex = j.extract.length > 230 ? j.extract.slice(0, 230).replace(/\s+\S*$/, '') + '…' : j.extract;
+  box.innerHTML = `${j.thumbnail ? `<img src="${esc(j.thumbnail.source)}" alt="">` : ''}<p>${esc(ex)}</p><a href="${esc(j.content_urls.desktop.page)}" target="_blank" rel="noopener">위키백과 「${esc(j.title)}」 문서 ↗</a>`;
 }
 function cardColor(n){ return n.tier === '선택' ? '#ad6a18' : n.tier === '확장' ? '#357d6c' : colorOf(n.id); }
 function drawCards(L){
