@@ -382,6 +382,102 @@ for _lf in LINK_FILES:
         LINK_RETYPE.append((_lf, find_node(a, _lf)["id"], t, find_node(b, _lf)["id"], line))
     for sdef in _L.get("SOURCES", []):
         if not any(x["id"] == sdef["id"] for x in sources): sources.append(sdef)
+# ---------- 표준 교재 목차 (tocs/*.py) ----------
+# 학문마다 많이 쓰는 교재의 목차를 따라 개념을 더한다. 형식:
+#   SRC = 출처 정보(id, title, short, url, kind="교재"), DISC = 학문 이름
+#   CH = [(장 번호, 장 제목, 하위 분야 이름, ["개념|동의어,동의어|종류|tier", ...]), ...]
+#   PRE = ["뒤에 배울 것>먼저 배울 것", ...] (선행), SEQ = 같은 형식 (교재 순서일 뿐인 것), E = ["A|종류|B|라벨"] (그 밖의 관계)
+# 이미 그 학문에 있는 개념이면 출처(장)만 더하고, 다른 학문에 같은 이름이 있으면 그 노드를 이 분야에도 소속시킨다(지도는 하나).
+TOC_SEC = {}
+def _disc_of_map():
+    par = defaultdict(list)
+    for e in edges:
+        if e["type"] in ("상위", "구성원"): par[e["source_id"]].append(e["target_id"])
+    kind = {n["id"]: n["kind"] for n in nodes}
+    def up(i):
+        seen, st = set(), [i]
+        while st:
+            x = st.pop()
+            for q_ in par.get(x, []):
+                if q_ in seen: continue
+                seen.add(q_)
+                if kind.get(q_) == "학문": return q_
+                st.append(q_)
+        return None
+    return up
+for _tf in sorted(_glob.glob("tocs/*.py")):
+    T = _rp.run_path(_tf); so = dict(T["SRC"]); so.setdefault("kind", "교재")
+    if not any(x["id"] == so["id"] for x in sources): sources.append(so)
+    dn_ = by_key.get((T["DISC"], "학문"))
+    if not dn_: raise SystemExit(f"{_tf}: 없는 학문 {T['DISC']}")
+    up_ = _disc_of_map(); dname_ = T["DISC"]
+    TOC_SEC[so["id"]] = {str(c[0]): c[1] for c in T["CH"]}
+    loc, fcache = {}, {}
+    def _field(name):
+        if name in fcache: return fcache[name]
+        fcache[name] = _field0(name); return fcache[name]
+    def _field0(name):
+        for nm_ in (name, f"{name} ({dname_})"):
+            f_ = by_key.get((nm_, "하위분야"))
+            if f_ and up_(f_["id"]) == dn_["id"]: return f_
+        nm_ = name if (name, "하위분야") not in by_key else f"{name} ({dname_})"
+        f_ = add(nm_, "하위분야", level="학부", status="검토", aliases=[name] if nm_ != name else [], division_basis=f"{so.get('short') or so['title']} 목차")
+        link_ids(f_["id"], "상위", dn_["id"], status="검토", evidence=so["id"], author="자동 생성"); return f_
+    def _match(name, als):
+        cands = []
+        for j_, nm_ in enumerate([name] + als):
+            for k_ in ("개념", "방법", "문제", "사건"):
+                for key in ((nm_, k_), (f"{nm_} ({dname_})", k_)):
+                    if key in by_key: cands.append((j_, by_key[key]))
+        for j_, n_ in cands:
+            if up_(n_["id"]) == dn_["id"]: return n_, True
+        # 다른 학문의 노드는 이름이 똑같을 때만 같은 개념으로 본다 (동의어가 겹치는 것은 다른 개념일 수 있다)
+        for j_, n_ in cands:
+            if j_ == 0: return n_, False
+        return None, False
+    for sec, title, fname, items in T["CH"]:
+        f_ = _field(fname)
+        for raw in items:
+            nm_, als_, k_, tier_ = (raw.split("|") + ["", "", "", ""])[:4]
+            als = [a for a in als_.split(",") if a]
+            n_, same = _match(nm_, als)
+            if n_ is None:
+                n_ = add(nm_, k_ or "개념", tier=tier_ or "핵심", level="학부", aliases=als, status="검토", tags=["교재 목차"])
+                link_ids(n_["id"], "상위", f_["id"], status="검토", evidence=so["id"], author="자동 생성")
+            elif not same:
+                link_ids(n_["id"], "상위", f_["id"], status="후보", evidence=so["id"], author="자동 생성")
+            for a in als:
+                if a != n_["name"] and a not in n_["aliases"]: n_["aliases"].append(a)
+            node_sources.append(dict(node_id=n_["id"], source_id=so["id"], section=str(sec), origin=title))
+            loc[nm_] = n_
+            for a in als: loc.setdefault(a, n_)
+    def _find(x):
+        if x in loc: return loc[x]
+        return find_node(x.lstrip("@"), _tf)
+    for key, typ in (("PRE", "선행"), ("SEQ", "교재 순서")):
+        for line in T.get(key, []):
+            a, b = line.split(">")
+            link_ids(_find(a.strip())["id"], typ, _find(b.strip())["id"], None, status="후보", grade="권장", evidence=so["id"], author="자동 생성")
+    # 선행으로 이어지지 않은 개념은 앞 장 첫 개념에 '교재 순서'로 붙여 배우는 순서 보기에서 장 순서대로 놓이게 한다
+    _inv = set()
+    for line in T.get("PRE", []) + T.get("SEQ", []):
+        for x in line.split(">"): _inv.add(_find(x.strip())["id"])
+    _first = []
+    for sec, title, fname, items in T["CH"]:
+        ids_ = [loc[(r.split("|")[0])]["id"] for r in items]
+        if _first:
+            for i_ in ids_:
+                if i_ not in _inv and i_ != _first[-1]: link_ids(i_, "교재 순서", _first[-1], None, status="후보", grade="권장", evidence=so["id"], author="자동 생성")
+        if ids_: _first.append(ids_[0])
+    if len(_first) > 1:
+        for r in T["CH"][0][3]:
+            i_ = loc[r.split("|")[0]]["id"]
+            if i_ not in _inv and i_ != _first[1]: link_ids(_first[1], "교재 순서", i_, None, status="후보", grade="권장", evidence=so["id"], author="자동 생성")
+    for line in T.get("E", []):
+        a, t, b, *r = line.split("|")
+        if not EM.known(t): raise SystemExit(f"{_tf}: 없는 간선 종류 {t}")
+        link_ids(_find(a)["id"], t, _find(b)["id"], (r[0] if r and r[0] else None), status="후보", grade="권장", frames=EM.parse_frames(r[1] if len(r) > 1 else "", t), evidence=so["id"], author="자동 생성")
+    print(f"교재 {so.get('short') or so['title']}: {dname_} 개념 {len(set(id(v) for v in loc.values()))}")
 # 탐색 경로: 세미나원 "교재 사이 연결" 묶음을 학습 순서대로 세운다
 prereq = {t[0]: t[4] for t in D.EDGE_TYPES}
 def first_later(e):
@@ -392,7 +488,7 @@ _nm = {n["id"]: n["name"] for n in nodes}; byid_tmp = lambda i: _nm.get(i, i)
 for e in edges:
     fl = first_later(e)
     if not fl: continue
-    e["basis"] = "교재순서" if (byid_tmp(fl[0]), byid_tmp(fl[1])) in B.TEXTBOOK_ORDER else "논리"
+    e["basis"] = "교재순서" if e["type"] == "교재 순서" or (byid_tmp(fl[0]), byid_tmp(fl[1])) in B.TEXTBOOK_ORDER else "논리"
 _miss = B.TEXTBOOK_ORDER - {(byid_tmp(a), byid_tmp(b)) for a, b in (first_later(e) for e in edges if first_later(e))}
 if _miss: raise SystemExit(f"basis.py에 없는 선행 간선: {_miss}")
 paths, path_nodes = [], []
@@ -623,7 +719,7 @@ groups = [dict(key=k, name=n, tier=t, blurb=b, view=v, ord=i) for i, (k, n, t, b
 disc_groups = [dict(discipline_id=by_key[(d, "학문")]["id"], grp=g, note=GRP.NOTES.get(d)) for g, ds in GRP.DISC_GROUP.items() for d in ds]
 if len(disc_groups) != sum(1 for n in nodes if n["kind"] == "학문"): raise SystemExit("묶음에 들어가지 않은 학문이 있다 (groups.py)")
 # 교재 절 제목: 해석개론은 세미나원 자료의 목차를 그대로 쓴다. 프리드버그는 번역판 절 제목 자료가 없어 번호만 쓴다
-sec_titles = {"m:analysis2011": {s_["id"]: s_["title"] for ch_ in G["chapters"] for s_ in ch_["sections"]}}
+sec_titles = {"m:analysis2011": {s_["id"]: s_["title"] for ch_ in G["chapters"] for s_ in ch_["sections"]}, **TOC_SEC}
 bundle = dict(sec_titles=sec_titles, node_kinds=[dict(name=k, depth=d, depth_name=dn) for k, d, dn in NODE_KINDS], nodes=nodes, edges=edges, edge_types=edge_types,
               frames=frames, edge_frames=edge_frames, discipline_frames=det, discipline_axes=axes, groups=groups, discipline_groups=disc_groups,
               sources=sources, node_sources=node_sources, paths=paths, path_nodes=path_nodes)

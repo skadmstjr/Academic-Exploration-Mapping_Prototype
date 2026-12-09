@@ -6494,7 +6494,7 @@ caeb1ace-cbc4-518b-8738-7eca678bc685,bb051f35-d703-56aa-9417-617a3e42068b,인지
 03579e8e-dfb8-5cab-ad09-c9398601d360,99889e10-884a-542e-bb69-7cac966933e0,구성주의,발전,bb051f35-d703-56aa-9417-617a3e42068b,인지주의,한계를 보완한다: 학습자가 지식을 능동적으로 구성한다고 본다,후보,권장,선구–후속,snu24:list
 98fa796e-dc67-5614-a63a-9fa0d9d53cf8,ad894ff1-8035-55cc-8da8-953c3d5c6e08,사회인지이론,발전,0e3fbdb3-2b2e-5ab7-95f3-9def16d800b4,행동주의,한계를 보완한다: 직접 강화 없이 관찰로도 배운다고 본다,후보,권장,선구–후속,snu24:list
 d1f8f7c3-76a9-5065-8dff-34b1529bafd5,b694df33-0195-506d-9473-74cba3a0624a,피아제 인지발달이론,대립,f4ca5ffe-4937-58ef-8159-d757d77f061f,비고츠키 사회문화이론,대립한다: 발달과 학습의 관계를 다르게 설명한다 (세미나원 박시현 예시),검토,권장,,snu24:list
-1c6b2182-2bf8-5b8f-8405-7296f35d36df,e7d78d26-a8e5-5e63-ba57-add384611f20,관찰학습,지지,03a0aea6-7338-5ee7-bdc9-a3b3c4f73f61,보보인형 실험,실증한다 (세미나원 박시현 예시),검토,권장,주장–근거|가설–검증,snu24:list
+1c6b2182-2bf8-5b8f-8405-7296f35d36df,e7d78d26-a8e5-5e63-ba57-add384611f20,관찰학습,지지,03a0aea6-7338-5ee7-bdc9-a3b3c4f73f61,보보인형 실험,실증한다 (세미나원 박시현 예시),검토,권장,주장–근거;가설–검증,snu24:list
 368d9cf3-3576-50e5-b349-3c7e40b16c04,a1609f07-8d44-52bd-a657-20a146635a1f,학습의 인지적 정의,선행,bb051f35-d703-56aa-9417-617a3e42068b,인지주의,인지주의를 알아야 학습을 인지 구조의 변화로 볼 수 있다,후보,권장,기초–심화,snu24:list
 e064ed23-807c-580b-b2dd-13ee92c88f95,5e88c239-d62a-538c-8686-41e6bf127624,조작적 조건형성,선행,625773c6-6e49-5f01-a55d-7b2f43a665dc,효과의 법칙,효과의 법칙을 강화 원리로 체계화했다,후보,권장,선구–후속,snu24:list
 10eb3917-4db8-5da4-8242-5ae8568d6238,02fa6d89-f8c4-5414-899b-6de9bda624b3,강화,선행,5e88c239-d62a-538c-8686-41e6bf127624,조작적 조건형성,조작적 조건형성의 핵심 개념이다,후보,권장,기초–심화,snu24:list
@@ -7600,7 +7600,7 @@ a65b1758-1859-55a5-a808-46c3847d2c27,c371cd76-6df5-5ee7-abbd-824ead6c045e,추진
 23dca758-8efb-5a5f-b868-bd890450d160,2d367f54-033c-514c-a803-b3cd4b3f3144,섬유의 성질,사용,1a320a7e-d391-555b-98a3-a1821b1621fd,고분자 재료,섬유는 고분자다,후보,분야 간,원리–응용,claude:links
 d0fc4462-92bf-58d8-85f9-1be731505a6f,7c890a12-bf1a-5be8-a4d4-206a383e31ba,인체 치수와 체형,사용,c171b95e-a76f-5504-b4cf-5f58a61f6231,인간공학,,후보,분야 간,원리–응용,claude:links
 43ab20f2-7288-5cb2-aef6-424e60fffcb5,2f515001-7a09-5c92-8d0e-ef02bc38ecc0,산업구조 분석,응용,abeecebc-07ae-58fc-beb7-e94b695f02a3,과점,산업조직론의 시장 구조 분석을 경영 전략에 쓴다,후보,분야 간,원리–응용,claude:links
-2170d464-ab14-5f25-87a4-9d593c837d4a,2baafd38-5fa2-5314-bca4-7781d195f576,대리인 이론,응용,bd21b6c3-6b32-5728-ac03-eec7c2d6858e,정보 비대칭,주인과 대리인 사이 정보 차이에서 생기는 문제를 다룬다,후보,분야 간,문제–해결|원리–응용,claude:links
+2170d464-ab14-5f25-87a4-9d593c837d4a,2baafd38-5fa2-5314-bca4-7781d195f576,대리인 이론,응용,bd21b6c3-6b32-5728-ac03-eec7c2d6858e,정보 비대칭,주인과 대리인 사이 정보 차이에서 생기는 문제를 다룬다,후보,분야 간,문제–해결;원리–응용,claude:links
 1dae9d9b-571c-5808-9212-a0258c7f6678,8cdc63c6-5d2a-58b1-9864-984fcf384281,합리적 선택이론,사용,f2cf7789-91b6-5fd4-960e-e71519a7348a,효용 극대화,정치 행위자를 효용을 극대화하는 개인으로 본다,후보,분야 간,원리–응용,claude:links
 4db429d3-d30b-58fd-9428-c86ec1c44b25,a5a272a5-678c-50aa-9e2a-8733b6bd01cc,공공선택론,사용,68547778-6864-545d-81d5-1f4b4a7ae4cf,게임이론,,후보,분야 간,원리–응용,claude:links
 43b88104-a2b8-532d-8f7c-2d5747147495,585f3fca-c148-513a-8c82-20206ce638cd,패권안정론,사용,1a3e66b9-d1cf-57ef-a77a-fd8b3ecb501f,공공재 공급,패권국이 국제 공공재를 공급한다고 본다,후보,분야 간,원리–응용,claude:links
@@ -7814,6 +7814,544 @@ dbe1bc12-0074-52a8-87f5-b7ee01da5c94,f50de029-a676-5273-b593-3028216d4281,푸리
 9c6ab79a-871b-5351-b2c8-a38ece24cdc9,f2575f5b-f078-5870-a46f-2b97aefdbb08,푸리에계수,선행,83aa0591-c5f6-5119-9972-2293b5886209,리만적분,계수를 한 주기의 정적분으로 구한다,후보,분야 간,원리–응용,claude:links
 d8986ddb-7932-5d76-928b-7e0e1eb18353,aaba8eea-d873-5531-b21e-60fba600b9ed,삼각급수,선행,36d0aaaf-3ca4-5e9f-bccd-948835fc7b0f,급수의 수렴판정,,후보,분야 간,기초–심화,claude:links
 1a842e31-49c1-5f9a-af2a-071b29844db4,52d6ea6f-982f-5d20-b8d1-1510acaf836c,다변수 연쇄법칙,선행,f0edbdce-3c41-591a-9949-2ad0241c66bd,편도함수,,후보,분야 간,기초–심화,claude:links
+5abde5b3-88e8-5ed0-b53f-2b5bb222c6d9,0b702234-8c11-5023-91f6-beb55f013175,유동의 기본 물리량,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+8ba7f744-e7c1-537c-8a35-33ef35fedc72,101857d4-81ca-52c8-9791-988b7c701e52,공기역학적 힘과 모멘트,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+865b3ff4-ab8c-58e0-bcf9-c0ae3dd3dd23,77aaba50-27a8-5b7e-9bea-6f81c7d2c456,공력 계수,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+f17d1a51-8d65-5742-9620-a0682c6f91cc,2eb4edc7-6f3f-5edc-8687-3ba01ddfff08,표준 대기,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+65455d50-d7ee-5943-8a15-4961f088b126,c774b39c-1dbb-560a-ac96-681fe3b68595,기압 고도와 밀도 고도,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+909279d8-5306-5074-ba16-ee90cebbb7e6,5509d4e7-9220-5edf-9602-a2280563d965,연속 방정식,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+232f11d6-250c-572d-a57f-d2979f5ace81,8fba55d3-d0a4-5512-8e36-fe24638701b6,운동량 방정식,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+b3b4185e-265f-5e3f-a7a0-52599bd48cce,01d1b852-4663-5b76-add5-c0da25332365,베르누이 방정식,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,후보,권장,,tb:anderson-flight9
+f8383e34-68b3-52bd-967e-72053275b7e9,a0785d48-87cb-5c30-ad2a-0a6b66f6fb94,등엔트로피 유동,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+bbb55df2-4235-555f-89f0-5e0102beb321,e0d44715-07d3-56f9-b396-5de755172ebe,음속과 마하수,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+ad5dc654-0bb3-5b29-89cc-5cbeb1538c69,78acee86-082d-535b-97b6-248e85602ce2,풍동,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+f2c3891a-3cb8-5c7d-a2c8-0529f016dc68,407adac4-bd37-5985-8ee3-a28493aa6f9d,대기 속도 측정,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+078f9dae-5f7a-5530-8a9c-1f15d5cf80f1,31a8a3fc-5f1b-5b17-a4d7-87c1d4721701,레이놀즈 수,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+ba249672-20a3-57bf-801e-718584abed33,a656bcb8-8929-5e33-9b23-33fad042ce1d,경계층,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,후보,권장,,tb:anderson-flight9
+160aafb2-4e4e-5250-88c2-9b41040237ee,215544eb-e150-5c95-9de1-e1b0f9ef757f,유동 박리,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+8af544fa-9610-55f8-b294-3edcf0c6541f,4112f7da-997f-5603-a1ff-ee9469b89c70,익형,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+d8e9e820-5b0b-5fc4-81d1-9b2c4e4345a0,afb567f8-c486-504b-bcae-f9e0a50b82ea,실속,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+a89a1b26-ec95-5578-97e1-bbb3c27eed0b,f6d0df89-9873-5c69-8b96-953f3365eb62,압축성 보정,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+fc2f52e7-2ba7-5016-8b8b-731a6f4baacf,1d72d5ad-1244-504a-8c47-d8795fdafe50,임계 마하수,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+ec42b2db-7717-5879-bd16-4edc425c4f9b,52cec27e-ad50-58c3-b1a7-14e6df664159,항력 발산,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+25379505-f2b0-5f3a-8ed2-9272c1303ba9,f2f0a71d-4746-5e82-b3cc-7abe078fc205,충격파,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+5b21ae67-d902-5e9d-9838-8eea914931b8,3b6716a7-1d26-57a2-9c7f-1f3bb85124b4,유도 항력,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+88e0c89b-6a49-5416-a2f3-b61ec4cda5bc,dc7094b5-244e-5a90-99d5-afd41b534b93,고양력 장치,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+6e840f9c-93f9-5607-930d-7c6441fb2380,3d3ef1f1-988d-5167-a2d6-8c265e0feac5,비행 운동 방정식,구성원,93084824-c9c9-585c-9c7d-9e81914f49f1,비행역학과 제어,,검토,권장,,tb:anderson-flight9
+c45626c4-b147-53d3-825a-7333356cef26,d6fcc0c9-8a66-512a-9fa3-7c28aa8ff130,필요 추력과 가용 추력,구성원,93084824-c9c9-585c-9c7d-9e81914f49f1,비행역학과 제어,,검토,권장,,tb:anderson-flight9
+1113d130-fb60-5c0e-8be5-039ea5917a94,cc7fd08f-537f-543b-81d9-bc9a973dd43e,필요 동력과 가용 동력,구성원,93084824-c9c9-585c-9c7d-9e81914f49f1,비행역학과 제어,,검토,권장,,tb:anderson-flight9
+badbdfe1-8ab2-5153-b88e-ed06c2905bc5,6a51f647-e376-50f5-a637-04b2b6d841bf,상승 성능,구성원,93084824-c9c9-585c-9c7d-9e81914f49f1,비행역학과 제어,,검토,권장,,tb:anderson-flight9
+1e2813c5-41fe-59b1-9264-00300a679e0b,e8e91f0f-c709-505f-a867-5a7ec1de1b26,활공,구성원,93084824-c9c9-585c-9c7d-9e81914f49f1,비행역학과 제어,,검토,권장,,tb:anderson-flight9
+16eefd5e-cf24-5f0c-b056-4e5bda370f48,9c56f8d8-cbc1-5a72-b075-42aa5f274dcb,항속 거리와 체공 시간,구성원,93084824-c9c9-585c-9c7d-9e81914f49f1,비행역학과 제어,,검토,권장,,tb:anderson-flight9
+06fe91cd-3df6-5f49-b73f-9725e59e034c,66cf7735-403e-5cb2-a448-fde921c79b04,이륙과 착륙,구성원,93084824-c9c9-585c-9c7d-9e81914f49f1,비행역학과 제어,,검토,권장,,tb:anderson-flight9
+11c03559-d9d8-577c-8850-cee24503f270,3b06880a-966d-501c-9ad2-9c8542b32399,선회 비행,구성원,93084824-c9c9-585c-9c7d-9e81914f49f1,비행역학과 제어,,검토,권장,,tb:anderson-flight9
+c8f0c105-e8db-5eff-8a74-c79406bdab4f,0d54e323-579c-5d2c-a872-5db617a8262d,피칭 모멘트,구성원,93084824-c9c9-585c-9c7d-9e81914f49f1,비행역학과 제어,,검토,권장,,tb:anderson-flight9
+a306e88e-5a0c-54ac-bf56-2019477c3e03,8ea1acd3-d590-5f64-aea1-19eec8bc0cec,공력 중심,구성원,93084824-c9c9-585c-9c7d-9e81914f49f1,비행역학과 제어,,검토,권장,,tb:anderson-flight9
+02ff4941-e83f-5033-a1d2-c75ec21a32d0,2ec5d33a-d04f-5b8e-be76-ebf785b4ffe5,중립점,구성원,93084824-c9c9-585c-9c7d-9e81914f49f1,비행역학과 제어,,검토,권장,,tb:anderson-flight9
+3d1ce074-fe6f-58ad-9a84-10242226f5dd,8fdcb8ae-db25-533a-8c38-6fed2c0adae0,트림,구성원,93084824-c9c9-585c-9c7d-9e81914f49f1,비행역학과 제어,,검토,권장,,tb:anderson-flight9
+74629695-e806-5c50-b2aa-67a8f836e477,51eedc71-73a5-5aac-b899-7d11c82b96f5,탈출 속도,구성원,bba511c4-efdc-573f-b4fe-42feab58d9ab,구조와 우주역학,,검토,권장,,tb:anderson-flight9
+71d30448-4ef6-5609-a6e2-8ca7e1330f3e,99c4925e-9699-5e86-b780-503e57076a6b,궤도 전이,구성원,bba511c4-efdc-573f-b4fe-42feab58d9ab,구조와 우주역학,,검토,권장,,tb:anderson-flight9
+80723b90-ad94-5ac3-88cd-df4e6271b4d6,d0197e83-a323-5d6f-907e-f2ff94c314d1,대기권 재진입,구성원,bba511c4-efdc-573f-b4fe-42feab58d9ab,구조와 우주역학,,검토,권장,,tb:anderson-flight9
+f674e03b-a368-59b6-9550-53c31a227143,dd026c42-ab62-548a-9147-03a669e8126f,프로펠러,구성원,98784d9b-f35a-53e4-a6f1-91afb413a025,추진,,검토,권장,,tb:anderson-flight9
+f31bcf28-69f2-58ba-a595-e3760581011a,2c342b06-47a2-51be-8974-843d84b69129,램제트,구성원,98784d9b-f35a-53e4-a6f1-91afb413a025,추진,,검토,권장,,tb:anderson-flight9
+5c2601dc-0138-5ffe-9368-fad076180416,64c89772-dafd-597f-8305-424927bc1a8f,로켓 엔진,구성원,98784d9b-f35a-53e4-a6f1-91afb413a025,추진,,검토,권장,,tb:anderson-flight9
+98ef5988-0171-500c-88ec-5208195d3c22,1d04afed-c6e7-5fbb-bac0-090e6b9cf784,극초음속 유동,구성원,d4fa0300-c230-596b-b372-54ae7c5722bd,공기역학,,검토,권장,,tb:anderson-flight9
+e807aa65-6fb6-5612-9027-685ea22c7b33,77aaba50-27a8-5b7e-9bea-6f81c7d2c456,공력 계수,선행,101857d4-81ca-52c8-9791-988b7c701e52,공기역학적 힘과 모멘트,,후보,권장,,tb:anderson-flight9
+4894d234-1e57-5124-872e-d2334176bba5,77aaba50-27a8-5b7e-9bea-6f81c7d2c456,공력 계수,선행,0b702234-8c11-5023-91f6-beb55f013175,유동의 기본 물리량,,후보,권장,,tb:anderson-flight9
+e8fc01d5-0870-5f64-8129-e63df0c22cf5,c774b39c-1dbb-560a-ac96-681fe3b68595,기압 고도와 밀도 고도,선행,2eb4edc7-6f3f-5edc-8687-3ba01ddfff08,표준 대기,,후보,권장,,tb:anderson-flight9
+cde6a4ee-5b18-55f1-a92a-bd0b37cb948a,5509d4e7-9220-5edf-9602-a2280563d965,연속 방정식,선행,0b702234-8c11-5023-91f6-beb55f013175,유동의 기본 물리량,,후보,권장,,tb:anderson-flight9
+e80293c5-d52d-50e1-821f-ba2e0a44e7da,8fba55d3-d0a4-5512-8e36-fe24638701b6,운동량 방정식,선행,5509d4e7-9220-5edf-9602-a2280563d965,연속 방정식,,후보,권장,,tb:anderson-flight9
+dba2c753-c1e8-5f56-a0da-48352915017e,01d1b852-4663-5b76-add5-c0da25332365,베르누이 방정식,선행,8fba55d3-d0a4-5512-8e36-fe24638701b6,운동량 방정식,,후보,권장,,tb:anderson-flight9
+85b02a21-4f1e-5d69-93b2-ac7eba505cc2,a0785d48-87cb-5c30-ad2a-0a6b66f6fb94,등엔트로피 유동,선행,8fba55d3-d0a4-5512-8e36-fe24638701b6,운동량 방정식,,후보,권장,,tb:anderson-flight9
+191fff34-67c3-525f-811d-742627b15e97,e0d44715-07d3-56f9-b396-5de755172ebe,음속과 마하수,선행,a0785d48-87cb-5c30-ad2a-0a6b66f6fb94,등엔트로피 유동,,후보,권장,,tb:anderson-flight9
+3f14423a-471c-5924-9f0a-0448bb99b137,407adac4-bd37-5985-8ee3-a28493aa6f9d,대기 속도 측정,선행,01d1b852-4663-5b76-add5-c0da25332365,베르누이 방정식,,후보,권장,,tb:anderson-flight9
+4182880b-66c5-58a8-b93f-49486f25b92c,a656bcb8-8929-5e33-9b23-33fad042ce1d,경계층,선행,31a8a3fc-5f1b-5b17-a4d7-87c1d4721701,레이놀즈 수,,후보,권장,,tb:anderson-flight9
+ad801f6e-979a-5a91-a0d0-e0b14f5ff0f0,215544eb-e150-5c95-9de1-e1b0f9ef757f,유동 박리,선행,a656bcb8-8929-5e33-9b23-33fad042ce1d,경계층,,후보,권장,,tb:anderson-flight9
+2ed4ef9c-7b78-58ef-a607-202ae6cfa8c2,4112f7da-997f-5603-a1ff-ee9469b89c70,익형,선행,77aaba50-27a8-5b7e-9bea-6f81c7d2c456,공력 계수,,후보,권장,,tb:anderson-flight9
+fccc09af-4a38-5cbe-bcba-5f668d588090,afb567f8-c486-504b-bcae-f9e0a50b82ea,실속,선행,215544eb-e150-5c95-9de1-e1b0f9ef757f,유동 박리,,후보,권장,,tb:anderson-flight9
+16f5df16-aaed-5830-abc0-7cae1e277493,afb567f8-c486-504b-bcae-f9e0a50b82ea,실속,선행,4112f7da-997f-5603-a1ff-ee9469b89c70,익형,,후보,권장,,tb:anderson-flight9
+694a43c9-5456-5d0f-9261-3a7787d8a88f,f6d0df89-9873-5c69-8b96-953f3365eb62,압축성 보정,선행,e0d44715-07d3-56f9-b396-5de755172ebe,음속과 마하수,,후보,권장,,tb:anderson-flight9
+56c1b901-bbcc-5cf4-b7ab-c440234108a2,1d72d5ad-1244-504a-8c47-d8795fdafe50,임계 마하수,선행,f6d0df89-9873-5c69-8b96-953f3365eb62,압축성 보정,,후보,권장,,tb:anderson-flight9
+91be0ad4-18f4-5a78-88e0-f9b732eec726,52cec27e-ad50-58c3-b1a7-14e6df664159,항력 발산,선행,1d72d5ad-1244-504a-8c47-d8795fdafe50,임계 마하수,,후보,권장,,tb:anderson-flight9
+5513f46a-c1d4-5fc5-910e-74b839fbb5d4,f2f0a71d-4746-5e82-b3cc-7abe078fc205,충격파,선행,e0d44715-07d3-56f9-b396-5de755172ebe,음속과 마하수,,후보,권장,,tb:anderson-flight9
+a508dbd5-e0aa-565c-9954-a0e1dbee7310,a10a87ad-0908-5d64-bc95-eb255117655f,초음속 유동,선행,f2f0a71d-4746-5e82-b3cc-7abe078fc205,충격파,,후보,권장,,tb:anderson-flight9
+d5d19d6e-1207-52b0-85c3-264a44df0b93,59bc13b8-3b49-5d57-8e63-7d0b12df9b5a,날개 이론,선행,4112f7da-997f-5603-a1ff-ee9469b89c70,익형,,후보,권장,,tb:anderson-flight9
+80d3f611-45b8-5dfe-896b-47c0f20d3e60,3b6716a7-1d26-57a2-9c7f-1f3bb85124b4,유도 항력,선행,59bc13b8-3b49-5d57-8e63-7d0b12df9b5a,날개 이론,,후보,권장,,tb:anderson-flight9
+7436cb0b-c213-595e-bfe1-cae408723374,dc7094b5-244e-5a90-99d5-afd41b534b93,고양력 장치,선행,afb567f8-c486-504b-bcae-f9e0a50b82ea,실속,,후보,권장,,tb:anderson-flight9
+2e38fc60-6b32-5052-9f51-0feeb0dfdd2b,3d3ef1f1-988d-5167-a2d6-8c265e0feac5,비행 운동 방정식,선행,101857d4-81ca-52c8-9791-988b7c701e52,공기역학적 힘과 모멘트,,후보,권장,,tb:anderson-flight9
+d91f5859-4111-53d1-8524-2855f7f178b0,d6fcc0c9-8a66-512a-9fa3-7c28aa8ff130,필요 추력과 가용 추력,선행,3d3ef1f1-988d-5167-a2d6-8c265e0feac5,비행 운동 방정식,,후보,권장,,tb:anderson-flight9
+41ba0b77-97cd-5f09-8b85-f74c27343e14,d6fcc0c9-8a66-512a-9fa3-7c28aa8ff130,필요 추력과 가용 추력,선행,3b6716a7-1d26-57a2-9c7f-1f3bb85124b4,유도 항력,,후보,권장,,tb:anderson-flight9
+8a29c04e-bde9-52bf-bac6-7d326519c3a2,cc7fd08f-537f-543b-81d9-bc9a973dd43e,필요 동력과 가용 동력,선행,d6fcc0c9-8a66-512a-9fa3-7c28aa8ff130,필요 추력과 가용 추력,,후보,권장,,tb:anderson-flight9
+636b4aed-643c-538d-931a-a0726897d1bc,6a51f647-e376-50f5-a637-04b2b6d841bf,상승 성능,선행,cc7fd08f-537f-543b-81d9-bc9a973dd43e,필요 동력과 가용 동력,,후보,권장,,tb:anderson-flight9
+62b287a2-3f45-5c0c-8806-20c606a91f70,e8e91f0f-c709-505f-a867-5a7ec1de1b26,활공,선행,3d3ef1f1-988d-5167-a2d6-8c265e0feac5,비행 운동 방정식,,후보,권장,,tb:anderson-flight9
+0a616645-bc2d-5509-9d85-6493d9465394,9c56f8d8-cbc1-5a72-b075-42aa5f274dcb,항속 거리와 체공 시간,선행,d6fcc0c9-8a66-512a-9fa3-7c28aa8ff130,필요 추력과 가용 추력,,후보,권장,,tb:anderson-flight9
+aa77c69a-91ec-5132-9f1f-121cef70d0f7,66cf7735-403e-5cb2-a448-fde921c79b04,이륙과 착륙,선행,d6fcc0c9-8a66-512a-9fa3-7c28aa8ff130,필요 추력과 가용 추력,,후보,권장,,tb:anderson-flight9
+bf042037-2608-5f21-bb81-7d2f4b0dc81c,3b06880a-966d-501c-9ad2-9c8542b32399,선회 비행,선행,3d3ef1f1-988d-5167-a2d6-8c265e0feac5,비행 운동 방정식,,후보,권장,,tb:anderson-flight9
+f6a40b85-af6b-513b-8c50-de0caa1c2318,0d54e323-579c-5d2c-a872-5db617a8262d,피칭 모멘트,선행,101857d4-81ca-52c8-9791-988b7c701e52,공기역학적 힘과 모멘트,,후보,권장,,tb:anderson-flight9
+6e4d4288-5798-5032-9407-bee6a306e754,8ea1acd3-d590-5f64-aea1-19eec8bc0cec,공력 중심,선행,0d54e323-579c-5d2c-a872-5db617a8262d,피칭 모멘트,,후보,권장,,tb:anderson-flight9
+3dc9f3d7-82fd-5411-8f01-c62e1fdc8771,2ec5d33a-d04f-5b8e-be76-ebf785b4ffe5,중립점,선행,8ea1acd3-d590-5f64-aea1-19eec8bc0cec,공력 중심,,후보,권장,,tb:anderson-flight9
+9dfd5fb0-0946-55fc-8acc-5dbe1f991798,560e8bd1-814c-59fb-963a-b7a86f9f108c,비행 안정성,선행,2ec5d33a-d04f-5b8e-be76-ebf785b4ffe5,중립점,,후보,권장,,tb:anderson-flight9
+750b0015-9ebd-5920-9709-111ded0fe5c4,8fdcb8ae-db25-533a-8c38-6fed2c0adae0,트림,선행,0d54e323-579c-5d2c-a872-5db617a8262d,피칭 모멘트,,후보,권장,,tb:anderson-flight9
+1f15b2fd-cd0a-5f51-b910-949ca58b30e1,49de7c90-6952-5cd1-8284-b23744f91b08,비행 제어,선행,8fdcb8ae-db25-533a-8c38-6fed2c0adae0,트림,,후보,권장,,tb:anderson-flight9
+3933d952-1394-5702-991a-3bfaad061f02,51eedc71-73a5-5aac-b899-7d11c82b96f5,탈출 속도,선행,80a75257-14f0-53e7-a9d0-842a3ed3335e,궤도역학,,후보,권장,,tb:anderson-flight9
+4e513f67-8f2d-54f4-9cba-c674dbba14b2,99c4925e-9699-5e86-b780-503e57076a6b,궤도 전이,선행,80a75257-14f0-53e7-a9d0-842a3ed3335e,궤도역학,,후보,권장,,tb:anderson-flight9
+3644aa76-9b31-5da2-9fb7-7d46d1ae1e28,d0197e83-a323-5d6f-907e-f2ff94c314d1,대기권 재진입,선행,80a75257-14f0-53e7-a9d0-842a3ed3335e,궤도역학,,후보,권장,,tb:anderson-flight9
+c7d2cdbe-1141-5691-88fe-5f3abe713b58,2c342b06-47a2-51be-8974-843d84b69129,램제트,선행,10a62438-99f5-5b09-a97b-064abb86634d,제트 엔진 사이클,,후보,권장,,tb:anderson-flight9
+64759d99-f369-58bc-97a6-2b8890b58cc4,10a62438-99f5-5b09-a97b-064abb86634d,제트 엔진 사이클,선행,a0785d48-87cb-5c30-ad2a-0a6b66f6fb94,등엔트로피 유동,,후보,권장,,tb:anderson-flight9
+027410af-317b-54b3-b83a-40469c9a7d7b,1e96a508-bfde-5896-b9d1-693a13ed0536,로켓 방정식,선행,64c89772-dafd-597f-8305-424927bc1a8f,로켓 엔진,,후보,권장,,tb:anderson-flight9
+57778b80-b27a-5cac-a542-88a771b23b4c,1d04afed-c6e7-5fbb-bac0-090e6b9cf784,극초음속 유동,선행,f2f0a71d-4746-5e82-b3cc-7abe078fc205,충격파,,후보,권장,,tb:anderson-flight9
+736dabfa-ae65-568f-bf68-02792207e13f,78acee86-082d-535b-97b6-248e85602ce2,풍동,교재 순서,2eb4edc7-6f3f-5edc-8687-3ba01ddfff08,표준 대기,,후보,권장,,tb:anderson-flight9
+3c0889c0-4688-5e89-8dc0-2c8ea51d9731,dd026c42-ab62-548a-9147-03a669e8126f,프로펠러,교재 순서,80a75257-14f0-53e7-a9d0-842a3ed3335e,궤도역학,,후보,권장,,tb:anderson-flight9
+6adaae6f-470e-5b5c-b580-9f5043749785,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),구성원,04e02108-679b-56cd-8dd1-07431827f120,응용생물화학,,검토,권장,,tb:lehninger8
+6456c2db-6b1e-5ece-8424-6f3d9b8e6a2f,1e3a1a1f-0ddc-5d84-8db3-773d92e199f7,pH와 완충 용액,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+3e8ac563-408d-5c30-ac41-a66e039620a2,04b076dd-69ab-5ee1-8d56-9ba2df724174,아미노산,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+eae91a7b-4c23-5d97-acbf-a04639230144,bf1c9c79-727e-5a40-9886-cf25f73c4b1d,단백질 정제,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+b8f2bf8d-406d-58a5-bf2f-0b2edcb0b469,88bfcb2a-40bf-57b0-8da1-6ca1639930d0,단백질 구조,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+00081b4f-a1cc-58a4-bd8d-7412c362e01c,f90d18ed-9165-5983-8811-903dbeab25d7,단백질 접힘,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+2f0130b4-8819-5186-8551-e13bc001f2be,d8db9065-0bb1-59af-8d0f-ff1860d532c2,단백질 기능,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+94d78217-877f-59f3-bfbc-443dce940e98,3e927163-3340-5ef5-987e-6d54bdcee1a7,효소,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,후보,권장,,tb:lehninger8
+3fee8356-8714-5071-a421-72a32f758ea8,a678bf52-70d2-522e-97da-be209c784fa9,효소 반응 속도론,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,후보,권장,,tb:lehninger8
+b71f157e-19f1-5add-a72b-4c52552b3ef5,4b361c9d-9e97-5605-ab74-147ac8f59240,효소 저해,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+48d64f4f-f733-5153-92f5-720170c8983e,02518204-0bec-5915-9b34-30747251120e,효소 조절,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+8237865d-a634-5845-9378-5ec3ec030814,d28c157a-4e5a-5bbe-8e80-aa9a3915b0f8,탄수화물,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+2f18a9a4-0adb-5927-8bf3-1863aee7c4e1,16758b42-289e-5e04-817d-b9cae40a146e,뉴클레오타이드와 핵산,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+f680b8f4-676d-5b07-bd77-3d3cf8c09203,2e259f24-7041-55ea-a719-776778bcedd4,재조합 DNA 기술,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+42325805-56f4-5bd8-80b7-1da495094507,42b110e6-2751-53d3-8a9f-6a2dd9cbc571,지질,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+a9872772-67a4-50a3-8871-be7f5382b63b,cc1fa944-fe99-5e4a-ab79-cecc55ff083b,생체막,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,후보,권장,,tb:lehninger8
+b86d6264-ae94-5655-ba4c-bee790ce01ff,d751e83d-48c7-56b5-8489-52c95a58c125,막 수송,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+aa2f60b9-788b-5775-a36c-436f9e84c463,94358f49-80ba-5b49-95a3-05604f98389a,세포 신호전달,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,후보,권장,,tb:lehninger8
+1c5ea750-3429-5274-a948-604b6352e381,60cb58ac-61f7-573e-87ea-c72bcd2f557d,대사의 원리,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+6758c011-55dd-5ad8-aabb-73922a9d43b5,1dbdabbf-c7a4-5f70-b220-8ad80f7518ea,해당 과정,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+24038d58-5a86-572a-97d3-bde054c4db45,310600da-9dd1-5c22-80fa-6a71e11cb26a,포도당신생합성,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+b9f93c3f-baa2-5a82-8976-ec54a4e81dd9,ce6cce68-f1e4-53af-b457-cecf12cdcc6f,오탄당 인산 경로,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+f8e6680a-88eb-58c0-ba55-7a430ba9cb2d,3224d4b0-2614-5be0-a5e4-df237abe17e8,글리코젠 대사,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+eb8c1587-96af-517e-9e96-2125d616c28d,1edeb9a4-bc83-5a61-858f-f57c5308eb0f,시트르산 회로,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+8449cf87-1386-5181-8fa6-84533f7cab4c,edd3077c-ce3b-553c-b86e-6c8e476bd476,지방산 산화,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+54db3189-cb65-5691-9745-959f6a5dfb6c,4f188715-1e6d-5f4f-a9d2-6d5df92930b9,요소 회로,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+2b36e2f2-a123-5637-9204-251a99676001,fd40a9a2-7666-534a-bb3b-1c5991ca598d,산화적 인산화,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+e2d22294-ae51-5c15-8993-78d68d8205ef,16f89cb7-6fe6-54d6-af32-d96f8cc6879c,광합성,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,후보,권장,,tb:lehninger8
+5ce972fe-f8f0-5ad0-bb43-13765c0cdba5,e7414b2a-df1a-55db-8dee-f1f7f6708365,탄소 고정,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+179286e8-9edc-5e3e-b8ba-deeb54a119d1,4cdec0f4-4296-595b-9245-b34c0457268c,지질 생합성,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+ed1b355d-db8a-591b-8f0f-8d0eb790633f,05dbd90a-e198-58e1-90f1-84ab91a6d428,아미노산과 뉴클레오타이드 생합성,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+8b10a13e-5298-5b6a-a81a-c92d6bbdc919,a9a8930b-e6bb-5026-ae03-b4ef09034e58,대사의 호르몬 조절,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+e8806794-28e0-54df-a85a-6649bd13b415,031ddb48-273e-5492-8e39-2838a1853799,유전체와 염색체,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+a283330c-ed42-5e69-8bd7-418d45e90513,6e04c552-7f84-5fe9-9354-03305fcbc973,DNA 복제,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,후보,권장,,tb:lehninger8
+6a09fb39-06b2-568e-ae49-96c578ef6feb,ca87ebd2-1ce6-5d35-9e45-8c52ff1c31f6,DNA 수선,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+ad816ff6-1ec1-5787-9809-589c91b72ab1,b8a20cb9-8f93-51c3-8628-09e394b29936,DNA 재조합,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+bc3e0e1f-4d09-56d0-8ab4-1b1daf55438a,d3c03a62-a836-5966-b278-cbe10525cb3b,전사,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,후보,권장,,tb:lehninger8
+bc721f5f-2bd4-5cf3-a93b-a8965e84bc8a,444ce592-faf6-5421-b5f7-912a4fbc4956,RNA 가공,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+f460b413-7495-5cd6-b603-86fa4f5091cf,f2379d3d-693f-569a-9b20-c656a6977774,유전 암호,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+2356fef9-c254-5634-a046-7539ec9823d8,2453559b-a32c-5191-86a8-336838fe459d,번역,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,후보,권장,,tb:lehninger8
+5f92135f-535e-530e-b74c-3b369042f90f,4bd23661-3a2b-5872-af66-a94c425de3dd,유전자 발현 조절,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,후보,권장,,tb:lehninger8
+98825ca9-5efa-572f-a014-07a604eae438,20fff2d2-5d8b-5a42-a7bd-593241765865,오페론,구성원,479fde0d-b102-5f99-af68-1984b7ad1457,생화학 (응용생물화학),,검토,권장,,tb:lehninger8
+3bfaf7b1-7abd-5d74-ac8a-8bd4cc14079d,04b076dd-69ab-5ee1-8d56-9ba2df724174,아미노산,선행,1e3a1a1f-0ddc-5d84-8db3-773d92e199f7,pH와 완충 용액,,후보,권장,,tb:lehninger8
+60704dae-d4da-5cc8-9f6d-dd6e6671cdab,88bfcb2a-40bf-57b0-8da1-6ca1639930d0,단백질 구조,선행,04b076dd-69ab-5ee1-8d56-9ba2df724174,아미노산,,후보,권장,,tb:lehninger8
+ba3edbbf-5626-50eb-8117-a6ed89b6d173,f90d18ed-9165-5983-8811-903dbeab25d7,단백질 접힘,선행,88bfcb2a-40bf-57b0-8da1-6ca1639930d0,단백질 구조,,후보,권장,,tb:lehninger8
+fabd01c5-3550-52f6-90d5-8d501f1d6d4b,d8db9065-0bb1-59af-8d0f-ff1860d532c2,단백질 기능,선행,88bfcb2a-40bf-57b0-8da1-6ca1639930d0,단백질 구조,,후보,권장,,tb:lehninger8
+c1d27615-aea7-533d-aa9f-5ac57071ca2b,bf1c9c79-727e-5a40-9886-cf25f73c4b1d,단백질 정제,선행,04b076dd-69ab-5ee1-8d56-9ba2df724174,아미노산,,후보,권장,,tb:lehninger8
+b42ae710-96df-525a-9c89-ec4a61543437,3e927163-3340-5ef5-987e-6d54bdcee1a7,효소,선행,88bfcb2a-40bf-57b0-8da1-6ca1639930d0,단백질 구조,,후보,권장,,tb:lehninger8
+ef02a2ff-2d04-5ee5-bd9a-16a72e363d75,4b361c9d-9e97-5605-ab74-147ac8f59240,효소 저해,선행,a678bf52-70d2-522e-97da-be209c784fa9,효소 반응 속도론,,후보,권장,,tb:lehninger8
+138ef2b6-3b25-51e9-9610-3e3fb12335a2,02518204-0bec-5915-9b34-30747251120e,효소 조절,선행,a678bf52-70d2-522e-97da-be209c784fa9,효소 반응 속도론,,후보,권장,,tb:lehninger8
+6c35f5a5-b9ed-5388-a56a-d65d4d05ff6e,cc1fa944-fe99-5e4a-ab79-cecc55ff083b,생체막,선행,42b110e6-2751-53d3-8a9f-6a2dd9cbc571,지질,,후보,권장,,tb:lehninger8
+cf8d1098-3160-547a-8ad3-aa77fe439832,d751e83d-48c7-56b5-8489-52c95a58c125,막 수송,선행,cc1fa944-fe99-5e4a-ab79-cecc55ff083b,생체막,,후보,권장,,tb:lehninger8
+79a17ece-2c2b-5a92-a053-1d03de91a1c0,94358f49-80ba-5b49-95a3-05604f98389a,세포 신호전달,선행,d751e83d-48c7-56b5-8489-52c95a58c125,막 수송,,후보,권장,,tb:lehninger8
+26c577c8-1dc3-56ec-aa59-93d63ba33f79,60cb58ac-61f7-573e-87ea-c72bcd2f557d,대사의 원리,선행,3e927163-3340-5ef5-987e-6d54bdcee1a7,효소,,후보,권장,,tb:lehninger8
+cd6c3730-2616-54d0-b06e-7085a225150c,1dbdabbf-c7a4-5f70-b220-8ad80f7518ea,해당 과정,선행,60cb58ac-61f7-573e-87ea-c72bcd2f557d,대사의 원리,,후보,권장,,tb:lehninger8
+54ac7504-56cf-586c-9958-7b1799bf9972,1dbdabbf-c7a4-5f70-b220-8ad80f7518ea,해당 과정,선행,d28c157a-4e5a-5bbe-8e80-aa9a3915b0f8,탄수화물,,후보,권장,,tb:lehninger8
+af6f067c-465b-59e6-8107-60f82154ab6a,310600da-9dd1-5c22-80fa-6a71e11cb26a,포도당신생합성,선행,1dbdabbf-c7a4-5f70-b220-8ad80f7518ea,해당 과정,,후보,권장,,tb:lehninger8
+cce2b6c7-c1b9-5c1d-a182-14f5519da707,ce6cce68-f1e4-53af-b457-cecf12cdcc6f,오탄당 인산 경로,선행,1dbdabbf-c7a4-5f70-b220-8ad80f7518ea,해당 과정,,후보,권장,,tb:lehninger8
+4f4be11f-6b42-5dcc-a96d-c6b8693eb94e,3224d4b0-2614-5be0-a5e4-df237abe17e8,글리코젠 대사,선행,1dbdabbf-c7a4-5f70-b220-8ad80f7518ea,해당 과정,,후보,권장,,tb:lehninger8
+6a1d3fe1-513c-5bdb-bb19-691044649356,1edeb9a4-bc83-5a61-858f-f57c5308eb0f,시트르산 회로,선행,1dbdabbf-c7a4-5f70-b220-8ad80f7518ea,해당 과정,,후보,권장,,tb:lehninger8
+e3eb5c7b-f1b3-5cf2-aea9-1b89664e9f78,edd3077c-ce3b-553c-b86e-6c8e476bd476,지방산 산화,선행,42b110e6-2751-53d3-8a9f-6a2dd9cbc571,지질,,후보,권장,,tb:lehninger8
+d51d3088-b939-5eef-847d-774a073ee1d3,edd3077c-ce3b-553c-b86e-6c8e476bd476,지방산 산화,선행,1edeb9a4-bc83-5a61-858f-f57c5308eb0f,시트르산 회로,,후보,권장,,tb:lehninger8
+fd3fc16c-09b5-5c35-ac65-c39a68e3d290,4f188715-1e6d-5f4f-a9d2-6d5df92930b9,요소 회로,선행,1edeb9a4-bc83-5a61-858f-f57c5308eb0f,시트르산 회로,,후보,권장,,tb:lehninger8
+37ceb9d4-d4b9-5c4c-b02d-a094ef27c4ee,fd40a9a2-7666-534a-bb3b-1c5991ca598d,산화적 인산화,선행,1edeb9a4-bc83-5a61-858f-f57c5308eb0f,시트르산 회로,,후보,권장,,tb:lehninger8
+8628142d-f05b-534c-a65b-6461557b0162,e7414b2a-df1a-55db-8dee-f1f7f6708365,탄소 고정,선행,16f89cb7-6fe6-54d6-af32-d96f8cc6879c,광합성,,후보,권장,,tb:lehninger8
+9709df83-81c7-5180-b792-e126f8a5d84d,4cdec0f4-4296-595b-9245-b34c0457268c,지질 생합성,선행,edd3077c-ce3b-553c-b86e-6c8e476bd476,지방산 산화,,후보,권장,,tb:lehninger8
+be9b2a91-015a-5c45-8735-17541711ed7e,05dbd90a-e198-58e1-90f1-84ab91a6d428,아미노산과 뉴클레오타이드 생합성,선행,4f188715-1e6d-5f4f-a9d2-6d5df92930b9,요소 회로,,후보,권장,,tb:lehninger8
+e956939f-f122-5288-852d-b2435c7fdade,a9a8930b-e6bb-5026-ae03-b4ef09034e58,대사의 호르몬 조절,선행,3224d4b0-2614-5be0-a5e4-df237abe17e8,글리코젠 대사,,후보,권장,,tb:lehninger8
+0fe64239-1f05-5a24-93b1-9aff649cbdbf,a9a8930b-e6bb-5026-ae03-b4ef09034e58,대사의 호르몬 조절,선행,94358f49-80ba-5b49-95a3-05604f98389a,세포 신호전달,,후보,권장,,tb:lehninger8
+f4bfe7e6-4685-5415-bc5c-af2b614441be,031ddb48-273e-5492-8e39-2838a1853799,유전체와 염색체,선행,16758b42-289e-5e04-817d-b9cae40a146e,뉴클레오타이드와 핵산,,후보,권장,,tb:lehninger8
+3161f436-b0d0-5a35-a321-0fd7063088e4,2e259f24-7041-55ea-a719-776778bcedd4,재조합 DNA 기술,선행,16758b42-289e-5e04-817d-b9cae40a146e,뉴클레오타이드와 핵산,,후보,권장,,tb:lehninger8
+ed570650-ac7b-54d8-b348-fac6012a8d84,6e04c552-7f84-5fe9-9354-03305fcbc973,DNA 복제,선행,031ddb48-273e-5492-8e39-2838a1853799,유전체와 염색체,,후보,권장,,tb:lehninger8
+b9d0c206-f02a-571a-9c67-a16fc45f6345,ca87ebd2-1ce6-5d35-9e45-8c52ff1c31f6,DNA 수선,선행,6e04c552-7f84-5fe9-9354-03305fcbc973,DNA 복제,,후보,권장,,tb:lehninger8
+ff569f29-5bef-5eb0-925c-51b3090ab0b2,b8a20cb9-8f93-51c3-8628-09e394b29936,DNA 재조합,선행,6e04c552-7f84-5fe9-9354-03305fcbc973,DNA 복제,,후보,권장,,tb:lehninger8
+16c7154c-a2e3-5700-bf9a-9187cf41a5f2,d3c03a62-a836-5966-b278-cbe10525cb3b,전사,선행,16758b42-289e-5e04-817d-b9cae40a146e,뉴클레오타이드와 핵산,,후보,권장,,tb:lehninger8
+73152950-2b77-5a96-b0a7-732a1662ccce,444ce592-faf6-5421-b5f7-912a4fbc4956,RNA 가공,선행,d3c03a62-a836-5966-b278-cbe10525cb3b,전사,,후보,권장,,tb:lehninger8
+fdcdca23-154e-55ea-b72e-5155ca6aa881,2453559b-a32c-5191-86a8-336838fe459d,번역,선행,f2379d3d-693f-569a-9b20-c656a6977774,유전 암호,,후보,권장,,tb:lehninger8
+2e41d68d-6b50-5175-82bf-947232e40c09,2453559b-a32c-5191-86a8-336838fe459d,번역,선행,444ce592-faf6-5421-b5f7-912a4fbc4956,RNA 가공,,후보,권장,,tb:lehninger8
+965544c1-f20d-52d6-b0ee-2bd9516f5e22,20fff2d2-5d8b-5a42-a7bd-593241765865,오페론,선행,4bd23661-3a2b-5872-af66-a94c425de3dd,유전자 발현 조절,,후보,권장,,tb:lehninger8
+ae5529fd-9761-5de2-8fc4-dbfba484dc65,12772f1c-7c0e-529f-a8e9-d974905ef316,단위 환산,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,검토,권장,,tb:felder4
+7b2c212b-ff49-56b5-b393-a858702e00f4,1ec34f38-bd0d-5411-854b-19cafbbf56b1,공정 변수,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,검토,권장,,tb:felder4
+6d7c2cca-bc1f-5d38-b2c0-43e0af23f77f,3391659b-edc6-5d64-bdd7-f0f32329f90a,물질수지,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,후보,권장,,tb:felder4
+849ec29b-6767-54fc-a3fe-42a0222cc86a,eb2457c7-0554-58f7-bb67-959a67c8ad5a,반응계 물질수지,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,검토,권장,,tb:felder4
+b273f715-5c1c-58b0-84e6-3052e286eeed,326cd184-74a9-5e5a-81b2-cd9e9b81e358,이상기체 상태방정식,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,검토,권장,,tb:felder4
+ba061c40-f32a-5ae6-a120-31762423f075,70da48e7-8161-5403-ab53-53521f8d1450,실제 기체 상태방정식,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,검토,권장,,tb:felder4
+9c82a8fc-9ffe-5a04-9a85-bde85957dcb2,098434c0-c854-588c-93f0-fb4ecab32181,기액 평형,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,검토,권장,,tb:felder4
+fec78537-aabd-592d-9ef5-1ed9c47013b6,49f8a600-8f73-5067-bb32-2ae64d958990,습도와 포화,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,검토,권장,,tb:felder4
+d3ce04b2-e92d-5d2d-b07b-ab7b418aa3ea,ba50e05c-d104-5100-9fc8-29e3446f2660,깁스 상률,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,검토,권장,,tb:felder4
+cadf38f5-a990-56a2-84c3-c0f547b2bbd4,7feffdbd-0efc-54e9-8820-43c7f94e065b,열린계 에너지수지,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,검토,권장,,tb:felder4
+bea7e2e1-0f87-5461-9ed3-9ab8a9543947,2236560b-4175-5abb-8fd8-958050fbe1cc,기계적 에너지수지,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,검토,권장,,tb:felder4
+68ef0e58-b0d1-5b74-9035-15afee6dca48,c501f770-0b67-59e6-bead-b026dc2b8b7a,현열과 잠열,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,검토,권장,,tb:felder4
+327d17f5-849e-5c52-8749-277f779671a4,21ea9d61-105f-597f-bf1d-9920b4ffdf96,혼합열,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,검토,권장,,tb:felder4
+55f569e5-3385-54ab-8238-6793a9e62eab,c0925960-316f-52d9-9eaa-df1631782308,반응열,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,검토,권장,,tb:felder4
+306b7985-d035-5378-8688-8bef4e191c23,85d17fad-0f9d-5cad-93fa-b83946cda8dd,연소,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,후보,권장,,tb:felder4
+725b1eed-7176-5c01-94cc-ba0daefef89c,bb11097e-9d10-5cda-85dc-c1780a28f0c9,비정상 상태 수지,구성원,f5ad2eda-1440-562f-b671-61b10e5caa5f,공정 기초,,검토,권장,,tb:felder4
+82d3e4f7-1d86-599f-9390-2cae8990e300,1ec34f38-bd0d-5411-854b-19cafbbf56b1,공정 변수,선행,12772f1c-7c0e-529f-a8e9-d974905ef316,단위 환산,,후보,권장,,tb:felder4
+f2a3bec9-9b09-5396-8f97-2e72f3cb3692,3391659b-edc6-5d64-bdd7-f0f32329f90a,물질수지,선행,1ec34f38-bd0d-5411-854b-19cafbbf56b1,공정 변수,,후보,권장,,tb:felder4
+69f79521-c691-549f-8168-d81521f61b0a,eb2457c7-0554-58f7-bb67-959a67c8ad5a,반응계 물질수지,선행,3391659b-edc6-5d64-bdd7-f0f32329f90a,물질수지,,후보,권장,,tb:felder4
+2f70efcb-a786-51f4-a2ed-5cf25e7669c8,d1b05ec3-d7f3-5ebe-ae3a-8ea5007b2022,물질수지와 에너지수지,선행,3391659b-edc6-5d64-bdd7-f0f32329f90a,물질수지,,후보,권장,,tb:felder4
+c924c968-a2e1-5582-aa47-f6dbedece403,326cd184-74a9-5e5a-81b2-cd9e9b81e358,이상기체 상태방정식,선행,1ec34f38-bd0d-5411-854b-19cafbbf56b1,공정 변수,,후보,권장,,tb:felder4
+c91fe20d-b413-5029-98e7-1b63b0ec3491,70da48e7-8161-5403-ab53-53521f8d1450,실제 기체 상태방정식,선행,326cd184-74a9-5e5a-81b2-cd9e9b81e358,이상기체 상태방정식,,후보,권장,,tb:felder4
+a3be5b63-328e-5eb2-a6dd-9f6434d0a898,098434c0-c854-588c-93f0-fb4ecab32181,기액 평형,선행,326cd184-74a9-5e5a-81b2-cd9e9b81e358,이상기체 상태방정식,,후보,권장,,tb:felder4
+e113ffea-7d6f-506c-a1d5-41ff19c9071d,49f8a600-8f73-5067-bb32-2ae64d958990,습도와 포화,선행,098434c0-c854-588c-93f0-fb4ecab32181,기액 평형,,후보,권장,,tb:felder4
+cd02f17c-2760-5b6f-b730-5785cfa3cff6,7feffdbd-0efc-54e9-8820-43c7f94e065b,열린계 에너지수지,선행,3391659b-edc6-5d64-bdd7-f0f32329f90a,물질수지,,후보,권장,,tb:felder4
+882c8df8-ab7d-5c38-b832-578d12ee1371,2236560b-4175-5abb-8fd8-958050fbe1cc,기계적 에너지수지,선행,7feffdbd-0efc-54e9-8820-43c7f94e065b,열린계 에너지수지,,후보,권장,,tb:felder4
+3f6f6f9d-3b09-5e8b-998d-3118eac0568d,c501f770-0b67-59e6-bead-b026dc2b8b7a,현열과 잠열,선행,7feffdbd-0efc-54e9-8820-43c7f94e065b,열린계 에너지수지,,후보,권장,,tb:felder4
+147fc029-f7cf-5e68-b92b-8929460290df,21ea9d61-105f-597f-bf1d-9920b4ffdf96,혼합열,선행,c501f770-0b67-59e6-bead-b026dc2b8b7a,현열과 잠열,,후보,권장,,tb:felder4
+e2c22b9c-4768-57bf-baaa-d9142ef9ecac,c0925960-316f-52d9-9eaa-df1631782308,반응열,선행,7feffdbd-0efc-54e9-8820-43c7f94e065b,열린계 에너지수지,,후보,권장,,tb:felder4
+f7a3b28c-772e-5812-9593-f4ea78c64359,c0925960-316f-52d9-9eaa-df1631782308,반응열,선행,eb2457c7-0554-58f7-bb67-959a67c8ad5a,반응계 물질수지,,후보,권장,,tb:felder4
+624e671c-7b72-5cad-9e6b-c51cff16523f,85d17fad-0f9d-5cad-93fa-b83946cda8dd,연소,선행,c0925960-316f-52d9-9eaa-df1631782308,반응열,,후보,권장,,tb:felder4
+97d3c880-ad9a-5718-9024-d7d40fe3c726,bb11097e-9d10-5cda-85dc-c1780a28f0c9,비정상 상태 수지,선행,7feffdbd-0efc-54e9-8820-43c7f94e065b,열린계 에너지수지,,후보,권장,,tb:felder4
+01f1546b-1b2e-574e-9c33-28ed5ed27716,d1b05ec3-d7f3-5ebe-ae3a-8ea5007b2022,물질수지와 에너지수지,선행,7feffdbd-0efc-54e9-8820-43c7f94e065b,열린계 에너지수지,,후보,권장,,tb:felder4
+3b8f765f-cd30-5112-a24d-8ea5c1fc655d,ba50e05c-d104-5100-9fc8-29e3446f2660,깁스 상률,교재 순서,326cd184-74a9-5e5a-81b2-cd9e9b81e358,이상기체 상태방정식,,후보,권장,,tb:felder4
+333bb30c-8b2e-54ed-8cfc-d4d0c35cc4d3,935ba9ea-a3e8-5daa-accd-5ab571a8c652,재료의 분류,구성원,c39d0df0-251c-54e9-a914-4b441aec269c,재료의 구조,,검토,권장,,tb:callister10
+ebe0f7b1-9991-5d76-99ff-f7dfd9c9be04,721e3d4a-c443-5c69-814c-1b1351419134,원자 간 결합,구성원,c39d0df0-251c-54e9-a914-4b441aec269c,재료의 구조,,검토,권장,,tb:callister10
+4c3cccca-b614-505e-9f1a-eed8277e2158,78f7c6ca-dc68-5ade-9bea-ef5c97f23034,2차 결합,구성원,c39d0df0-251c-54e9-a914-4b441aec269c,재료의 구조,,검토,권장,,tb:callister10
+7a81ca72-4d02-5931-b34a-e10854c2160c,80cb21d0-15b8-5364-9005-b05dd965fc5a,단위 격자,구성원,c39d0df0-251c-54e9-a914-4b441aec269c,재료의 구조,,검토,권장,,tb:callister10
+18fe4f50-b5a8-59d9-931c-bc6304f74cef,8b87b13c-fb48-5880-9a6b-db76de6f8411,결정학적 방향과 면,구성원,c39d0df0-251c-54e9-a914-4b441aec269c,재료의 구조,,검토,권장,,tb:callister10
+c161088c-50ae-5862-8ab9-c337e5e46cf2,1a72cce2-abe9-57b8-8e7d-ba2602d1d922,동소체,구성원,c39d0df0-251c-54e9-a914-4b441aec269c,재료의 구조,,검토,권장,,tb:callister10
+ff4c5867-9eb8-52c7-af87-7839964627c2,152ee6a4-13c0-5817-900a-f15b267b4494,다결정과 이방성,구성원,c39d0df0-251c-54e9-a914-4b441aec269c,재료의 구조,,검토,권장,,tb:callister10
+09719ca7-deb9-589f-87a8-571e0445758a,416ea055-04c8-5240-b8a3-e30446864ab3,비정질 고체,구성원,c39d0df0-251c-54e9-a914-4b441aec269c,재료의 구조,,검토,권장,,tb:callister10
+5ba68650-a78f-5bdb-befa-ee470dc7ae58,cc4acdf2-ba4c-5c14-8cd2-ab8bc567a912,점결함,구성원,c39d0df0-251c-54e9-a914-4b441aec269c,재료의 구조,,검토,권장,,tb:callister10
+df4bc07e-44e8-5433-9bfe-f9b9d0f3e061,0219e156-25fb-5633-92de-32d3282f75f9,고용체,구성원,c39d0df0-251c-54e9-a914-4b441aec269c,재료의 구조,,검토,권장,,tb:callister10
+c2ace5fb-a102-584d-995e-5391d5c2ff9b,f5b2bdb6-4c32-55de-b263-ab5af8c2be94,전위,구성원,c39d0df0-251c-54e9-a914-4b441aec269c,재료의 구조,,검토,권장,,tb:callister10
+973280ba-b4ac-55b2-9dd0-63309bc50da2,341cb7c8-6eed-5e31-be83-98d3326fdac1,계면 결함,구성원,c39d0df0-251c-54e9-a914-4b441aec269c,재료의 구조,,검토,권장,,tb:callister10
+b1d0acaa-69cf-5167-88f5-0b9d01ce415e,583b651f-9464-512a-a84d-f1ef233fed90,확산 기구,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+a8e8cfa7-b112-5035-910f-d3bbfb56f9ef,70a61c2f-fa3a-53ea-833b-9d4c5d44399d,픽의 제1법칙,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+303e816b-491c-5609-a42b-7f279360fc98,e9c3345f-542a-5cc2-9547-8aa0d560ca8d,픽의 제2법칙,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+4911a7da-0f94-5778-b625-0bc0801f6780,c320c432-7a1e-580d-a070-1c26eb8b5808,응력과 변형률,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,후보,권장,,tb:callister10
+65f4ef05-83d9-58bd-92d0-581727aa1a09,e258fd47-a228-542f-b858-69394ba6a259,탄성 변형,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+d5c43e3c-329c-5001-b0ed-a85db28747a2,02d31570-19a2-56b2-a7cc-b525c04d0596,항복 강도,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+9887add8-0906-518a-aff0-261297cba772,8b147bc2-47d5-56eb-a6a5-877bdcc77bad,인장 강도,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+65f1b38c-f51a-536b-abd7-6cbd6eddd7c7,375cfef1-829c-58cd-ab5e-2409b1d4c5a2,연성,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+9c3cbdcf-98e1-5d85-a912-be9e3ffe0029,71ffaacf-40e9-5b87-b2f4-8cbdf35c66b0,진응력과 진변형률,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+7c0e24f9-d295-583f-aef1-24be35124f09,4374aae2-8eb4-5bb9-a6a7-a32b6bec9d35,경도,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+a1e8c162-be76-5e68-81fa-0f2d30061309,aea8cdb8-5ed3-599d-8147-cc756999a958,안전계수,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+91c4766a-cd1e-5ed2-a993-365c360a7a67,575544a7-3dad-52f6-b003-615e7e911eb5,슬립계,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+89d93d67-53e3-5c5b-8d40-d2d929faba05,8e7e57ac-0e49-56d5-a749-aa6d5120ae6f,임계 분해 전단 응력,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+798434c3-adfa-54dd-b09f-d267a681a834,4dd7c460-b88a-59f1-b9aa-c5720ab2f2da,쌍정,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+40e67d31-01eb-51c8-921b-e29f20f43796,970c9c23-4352-5e51-a8ec-70da483c8102,회복과 재결정,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+90dd2dfd-60e2-521f-8633-e1e81f0a25b5,4a90c05b-e4d7-519e-8fca-c064a14ca8a3,연성 파괴와 취성 파괴,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+ad2ba21a-d132-5fe0-8eda-9c8c9ded6d42,5599052c-1c7c-5502-8285-5eb1225c2295,파괴 역학,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+e10e30c3-afe2-5522-a04b-35bc4fc06b5c,8937650d-6455-55d3-82a4-fec6d5efc745,피로,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,후보,권장,,tb:callister10
+8a657e27-e8d0-5eb4-ac67-4e1ffaeb32fc,2e350bff-e2e5-5662-9a24-a6c5c6110325,크리프,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+ca2afe66-b65d-58c3-88a6-01b893d451ce,ecf7c28e-752f-5d35-be62-31bc692b393d,상,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+d803c8e5-5a7b-54a2-b654-ea65bf392a1c,339ebe9e-d6a3-5f87-94d1-cca100455e94,용해도 한계,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+063bf124-ea92-5fd8-8bd8-91b91ea1dd9d,85a6fd45-5c12-556d-a80a-529f3cb706a3,지렛대 법칙,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+7df5c2f8-dfff-5b10-9bc6-74753ca02d48,67d85bc4-566b-595c-845e-cbe23ccdbeee,공정 반응,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+822d8b97-00f1-57b9-80fd-fa65680383e7,2799490b-406c-58ec-914f-23d7ba116bea,공석 반응과 포정 반응,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+84f09cc7-621e-52ff-b21a-873ae1dafeeb,ba50e05c-d104-5100-9fc8-29e3446f2660,깁스 상률,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,후보,권장,,tb:callister10
+9393d10a-bdf6-5881-9982-fb8fda810834,0611aaae-ff48-5778-b3a2-7a0156c9e1cc,철-탄소 상태도,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+4f8491df-792e-5deb-aee6-78fe167fc602,74a0499d-f3b4-555a-87fa-7444b20a9ac6,상변태 속도론,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+307ca386-ec33-5ad6-99db-508a04044111,f28d62ad-c42d-5f6a-9f29-2fbe0e1bec51,등온 변태 곡선,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+c31dd03b-5e26-5c66-87b6-abccd9923314,5c6e13f7-71c9-55cf-a099-2e7d19c0b91c,연속 냉각 변태 곡선,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+977444de-a25d-5f4a-9ee7-b4d3f0a35fb8,4dcb9d49-a25f-568c-a4ad-9c48169e5ff9,마르텐사이트,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+6dceda81-1868-5d2e-9824-697939ea7975,9d339621-b614-5e39-a2e8-c61fdd3e017f,철계 합금,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+539ad97f-6a5a-5525-a482-a3adab924ffa,0ed0ac42-fdfd-56bb-9e17-66b911095a3c,비철 합금,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+2bf85300-0cbc-57f8-8742-3aa16e9ee18e,49d3618e-f84f-5eeb-b94e-234e1dc3ac38,소성 가공,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+2ada2b68-6bb2-5f5a-b34c-28f170f03e92,112a8b6b-d90e-5c5f-8907-8880dde409f5,주조,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,후보,권장,,tb:callister10
+a9a5455a-985c-5f90-9572-07a57b6b1bdb,d6944dc2-4a2b-5db8-9da4-32f376862f73,적층 제조,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+b12f78a3-8cc5-5948-9054-47907b024b4f,86cb1f8a-bdc6-5a63-b145-193377b4a933,어닐링,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+924c245a-4b23-5379-a506-85aa6b63e9b7,14d4ea1f-1988-5c54-b32a-02fe0856399e,석출 경화,구성원,61d8ebb5-de3a-5097-97f0-3ed83ff4050a,열역학과 상변태,,검토,권장,,tb:callister10
+8a8b32a8-492f-5c44-ba1d-5c66e99184a7,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,구성원,4729c102-cf6e-5111-bbce-22718ae31b32,재료공학,,검토,권장,,tb:callister10
+6429ad25-857f-5c7d-b37d-afb48a7d0389,23c49fc0-988c-50a2-a35f-3ab2d53eed82,세라믹 결정 구조,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+e2a313fe-f061-5816-8772-75d78ceb9a65,943759b4-0023-593f-807b-7f87f20b3b03,규산염 세라믹,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+158ca794-f7b0-57c0-8a8e-167c769007bd,408bc357-0bf3-51e0-a7df-892c2852e1a6,세라믹의 취성 파괴,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+051bec7e-070b-5403-8814-3e72d13027f1,f30782d5-edc8-5f32-88e8-244c9ea280ab,유리와 유리세라믹,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+5c2b4270-d6ad-52c8-ac2a-64d1666c8643,a1e9cd4c-8fdb-514f-a6ed-f07c2ba21219,시멘트,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+10d9ae42-982a-5afc-a796-c5819c013d24,8f3d30f1-9088-5976-9fbc-73d635b61000,분말 성형과 소결,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+f046b730-6986-5ffe-a306-e4950a3d0731,332ba8f2-8a86-56e4-897f-6934658ca231,고분자 사슬,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+5b87720d-636e-5980-b6b7-be9274909e1c,f7c364a2-e9c9-5bd6-b4b5-d93553ee74ca,분자량 분포,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+27e29266-9b86-598c-bf9c-dcd1ea99489d,a4b5e573-db74-523a-b3b3-bdb44b346961,열가소성 수지와 열경화성 수지,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+1ce3742f-33f3-5f24-b401-c6e2924a79ab,93b12955-58b8-59f1-a1e6-461ed1d2caa0,공중합체,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+36a89ba5-0625-5ec5-b2d6-18f43baca882,d2ce0ff0-b260-5f66-8f5f-fa1301fdddfb,고분자 결정성,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+73df9be0-83de-5bee-ade2-4891689ed6d0,42d4d902-98da-5998-a10d-d8ffc29bad60,점탄성,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+f053cdc9-95e2-5df1-b45f-ab73119920ca,3db77719-9740-5814-a238-e3cf90d9c711,유리 전이 온도,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+143bec14-49f0-5cdb-9b4b-4c2ca540b772,76445116-e1eb-5607-b27c-8e88cc70d1c9,탄성체,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+a9ed14c3-374d-5a79-8a20-7f49f95ee15c,4be13c2f-43ed-55b8-93ab-c250284e49a8,중합 반응,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+0b4cd2a6-4e54-5c24-817f-825104ddf3a6,9697618e-5211-5852-8193-ec119224ae45,복합재료,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+ed431b7d-6f92-5814-a6f0-aa9bfed13187,827490f2-c7b3-5b8a-bc3f-fbdb50cc47f6,혼합 법칙,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+b03573bb-fe16-5d00-8b9c-8f7fe39f383a,acabdd71-d568-5989-a58c-c431a96c9879,적층 복합재료,구성원,b80fe78f-5e89-5bd5-860f-820f9ed42a78,재료의 종류,,검토,권장,,tb:callister10
+a5004ebf-0172-5631-8390-8333cacea559,0b140df0-e563-5f8f-bf4e-03b9917c1aaf,부식,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+a392d715-358c-5de9-bd07-3506c21452f2,2a5f0e94-dbbf-55be-aabe-f4078b10c19b,부동태,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+cb202337-2f83-5045-8857-ed30624183ef,5531cbb1-78c8-5174-9a50-e93667213987,부식 방지,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+c6ec2b6c-ae23-59bc-8d60-6ebf6eb244ae,2cb37eca-3f08-515c-a3b5-333a28f694dd,에너지 띠 구조,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+bd3349f5-70e9-5a8b-ad66-112a7da03658,c30309ab-a24a-5521-bf23-d0b27d0ec057,진성 반도체,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+649a7cb0-c0f0-5a05-a11a-8030789d8acf,5201ee30-4216-547f-88a5-85719c4e27f5,외인성 반도체,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+010144e5-2cc5-5cca-a592-e957858fc5f5,632aa2f4-28e3-5ade-95f1-712910d3fb38,홀 효과,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+c6803c99-58a0-5e7f-8466-5d702adbc7c7,827d9cc0-bc24-5618-9529-4cd3eb6d71d2,유전체,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+f8f30f93-f1ac-5ab2-9891-ed63011751fd,5052ea8c-a9bd-5885-9b6d-13bce5535265,강유전성과 압전성,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+d2c4e183-a0e1-54af-b746-e12c3c7fdcad,c97dfff5-2b8c-505e-a399-678dbee2bc72,열용량,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+ed8efe2f-a6cb-5662-8ccc-f40268632402,93f9c149-4e24-5c0d-9b5c-1af4060ade73,열팽창,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+35094072-b610-5d88-9d47-d9f5b986f0d9,e313e4f1-13fc-5b3b-beff-ed8f5dc2f8ca,열전도도,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+d21ab4fd-b6a3-5e92-963d-e56ab6e03849,348d5a82-3dda-501b-818c-3427a6d4258e,열응력,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+39498d25-df8c-5d66-a760-dc0b7e9dd7b0,903b6915-64b2-5197-ab0f-86e94020e6cf,반자성과 상자성,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+b458c06d-b58a-51ff-b62f-e5678dc3727c,6461478d-32c7-5acd-90e1-4f672d46916e,강자성,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+b0501d85-9f09-5f36-b061-afcf0b10a0c5,68cccd32-00c6-5e0d-9fad-6f279148aaf7,초전도,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,후보,권장,,tb:callister10
+b1414d05-7bcc-5f2c-b8ff-80bf77475dd6,aa0405d0-eba1-5ac0-9e10-d4cc306ebd93,빛과 고체의 상호작용,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+c1bd6937-573f-57dd-a910-7345d7e6edd8,0dfc2519-4e25-5b7f-a7e7-37c0781a2c7e,발광,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+96d4a7a0-da00-5e60-b124-39160d4be972,484ac8f9-320f-524b-96f4-28f6ebc6f8dc,광섬유,구성원,3ec6f3bb-f768-5a37-a3d8-728b6861bf85,재료의 성질,,검토,권장,,tb:callister10
+b24ea00c-1e5d-5e75-a4ca-286638048b47,e8feb9fb-05fb-5c8b-b161-f7ec0255c09e,결정 구조,선행,80cb21d0-15b8-5364-9005-b05dd965fc5a,단위 격자,,후보,권장,,tb:callister10
+02cd6cda-d8c9-55bb-8d3a-602933b51869,e8feb9fb-05fb-5c8b-b161-f7ec0255c09e,결정 구조,선행,721e3d4a-c443-5c69-814c-1b1351419134,원자 간 결합,,후보,권장,,tb:callister10
+d95aff85-2e36-5351-8330-d72772730a52,8b87b13c-fb48-5880-9a6b-db76de6f8411,결정학적 방향과 면,선행,80cb21d0-15b8-5364-9005-b05dd965fc5a,단위 격자,,후보,권장,,tb:callister10
+7ce20d0e-975b-5ef3-a828-772451759fb4,152ee6a4-13c0-5817-900a-f15b267b4494,다결정과 이방성,선행,e8feb9fb-05fb-5c8b-b161-f7ec0255c09e,결정 구조,,후보,권장,,tb:callister10
+45c7f994-faab-5fc3-9a9a-a6ec9a43fbdb,e3cf9ddd-87c1-555e-8ca3-9502af6c7039,X선 회절,선행,8b87b13c-fb48-5880-9a6b-db76de6f8411,결정학적 방향과 면,,후보,권장,,tb:callister10
+089cd38c-1240-59f3-9d65-13fe1d8f6999,cc4acdf2-ba4c-5c14-8cd2-ab8bc567a912,점결함,선행,e8feb9fb-05fb-5c8b-b161-f7ec0255c09e,결정 구조,,후보,권장,,tb:callister10
+f2a32569-e6ee-50c7-80e8-2bcdb5879f36,0219e156-25fb-5633-92de-32d3282f75f9,고용체,선행,cc4acdf2-ba4c-5c14-8cd2-ab8bc567a912,점결함,,후보,권장,,tb:callister10
+fe8e019d-7f78-5b93-bb79-9c9381ed8792,f5b2bdb6-4c32-55de-b263-ab5af8c2be94,전위,선행,e8feb9fb-05fb-5c8b-b161-f7ec0255c09e,결정 구조,,후보,권장,,tb:callister10
+2f46e7ea-247b-52b3-acec-a7ce92244a4f,341cb7c8-6eed-5e31-be83-98d3326fdac1,계면 결함,선행,152ee6a4-13c0-5817-900a-f15b267b4494,다결정과 이방성,,후보,권장,,tb:callister10
+3dd5c2d8-efd6-5286-97c7-d3471c7930cf,583b651f-9464-512a-a84d-f1ef233fed90,확산 기구,선행,cc4acdf2-ba4c-5c14-8cd2-ab8bc567a912,점결함,,후보,권장,,tb:callister10
+2d61e7b2-de7b-5852-a39f-3cabf7d96865,70a61c2f-fa3a-53ea-833b-9d4c5d44399d,픽의 제1법칙,선행,583b651f-9464-512a-a84d-f1ef233fed90,확산 기구,,후보,권장,,tb:callister10
+5e6bc624-bf55-5015-9d23-99f5ab90921a,e9c3345f-542a-5cc2-9547-8aa0d560ca8d,픽의 제2법칙,선행,70a61c2f-fa3a-53ea-833b-9d4c5d44399d,픽의 제1법칙,,후보,권장,,tb:callister10
+d799b7dc-8851-5d9a-81f4-c75e392c6c3f,e258fd47-a228-542f-b858-69394ba6a259,탄성 변형,선행,c320c432-7a1e-580d-a070-1c26eb8b5808,응력과 변형률,,후보,권장,,tb:callister10
+7ae051a6-e06c-54b7-a7d1-62f35d328b7d,e258fd47-a228-542f-b858-69394ba6a259,탄성 변형,선행,721e3d4a-c443-5c69-814c-1b1351419134,원자 간 결합,,후보,권장,,tb:callister10
+a264d1f5-ab7c-5bda-97b1-2dc499790fd9,02d31570-19a2-56b2-a7cc-b525c04d0596,항복 강도,선행,e258fd47-a228-542f-b858-69394ba6a259,탄성 변형,,후보,권장,,tb:callister10
+15c9e37a-1ef5-5591-8f16-afe714412e44,8b147bc2-47d5-56eb-a6a5-877bdcc77bad,인장 강도,선행,02d31570-19a2-56b2-a7cc-b525c04d0596,항복 강도,,후보,권장,,tb:callister10
+20a98c5e-32b0-545c-b518-7b6757b20e2f,71ffaacf-40e9-5b87-b2f4-8cbdf35c66b0,진응력과 진변형률,선행,8b147bc2-47d5-56eb-a6a5-877bdcc77bad,인장 강도,,후보,권장,,tb:callister10
+efe90eb1-3886-5ce4-8017-943d62073d99,375cfef1-829c-58cd-ab5e-2409b1d4c5a2,연성,선행,8b147bc2-47d5-56eb-a6a5-877bdcc77bad,인장 강도,,후보,권장,,tb:callister10
+0c45e065-6f5c-592f-b9ba-ae39c16557e8,575544a7-3dad-52f6-b003-615e7e911eb5,슬립계,선행,f5b2bdb6-4c32-55de-b263-ab5af8c2be94,전위,,후보,권장,,tb:callister10
+0c66421a-5d9e-5580-b2f4-296e56aa281b,575544a7-3dad-52f6-b003-615e7e911eb5,슬립계,선행,8b87b13c-fb48-5880-9a6b-db76de6f8411,결정학적 방향과 면,,후보,권장,,tb:callister10
+ac35d5f7-8f11-5b8c-a74f-0a410f8d1564,8e7e57ac-0e49-56d5-a749-aa6d5120ae6f,임계 분해 전단 응력,선행,575544a7-3dad-52f6-b003-615e7e911eb5,슬립계,,후보,권장,,tb:callister10
+7880c6d1-8619-538a-a198-1912ed6823f9,ac8aa1f3-bf2c-55bc-b465-5b1592a6ddc8,소성 변형과 강화,선행,8e7e57ac-0e49-56d5-a749-aa6d5120ae6f,임계 분해 전단 응력,,후보,권장,,tb:callister10
+ab770053-6df4-59eb-8214-ed3b0a3b32fe,ac8aa1f3-bf2c-55bc-b465-5b1592a6ddc8,소성 변형과 강화,선행,0219e156-25fb-5633-92de-32d3282f75f9,고용체,,후보,권장,,tb:callister10
+4c402eb7-047e-536d-a2fe-66a4d827133b,ac8aa1f3-bf2c-55bc-b465-5b1592a6ddc8,소성 변형과 강화,선행,341cb7c8-6eed-5e31-be83-98d3326fdac1,계면 결함,,후보,권장,,tb:callister10
+4fddddb8-96cf-54ee-a30e-292d2383f0d2,970c9c23-4352-5e51-a8ec-70da483c8102,회복과 재결정,선행,ac8aa1f3-bf2c-55bc-b465-5b1592a6ddc8,소성 변형과 강화,,후보,권장,,tb:callister10
+03009838-8887-5b04-b65c-2998066417ee,5599052c-1c7c-5502-8285-5eb1225c2295,파괴 역학,선행,4a90c05b-e4d7-519e-8fca-c064a14ca8a3,연성 파괴와 취성 파괴,,후보,권장,,tb:callister10
+deede886-7482-546f-b79c-32672e6f6dd6,8937650d-6455-55d3-82a4-fec6d5efc745,피로,선행,8b147bc2-47d5-56eb-a6a5-877bdcc77bad,인장 강도,,후보,권장,,tb:callister10
+a0b96fb1-d633-58fa-a72b-f96b9527e465,2e350bff-e2e5-5662-9a24-a6c5c6110325,크리프,선행,236a2670-d5f8-5733-a10c-eaa610f08ba3,확산,,후보,권장,,tb:callister10
+1f539757-c130-5e67-84c6-007d226ea0f9,8bc805ab-c3d9-588c-8fe0-39dd4a1d3cfa,상태도,선행,ecf7c28e-752f-5d35-be62-31bc692b393d,상,,후보,권장,,tb:callister10
+099cf712-91c6-5e0b-8c84-aafcf2f15a5b,8bc805ab-c3d9-588c-8fe0-39dd4a1d3cfa,상태도,선행,339ebe9e-d6a3-5f87-94d1-cca100455e94,용해도 한계,,후보,권장,,tb:callister10
+989ab286-ddc6-5916-b699-c4cbe3d61cf3,ba50e05c-d104-5100-9fc8-29e3446f2660,깁스 상률,선행,ecf7c28e-752f-5d35-be62-31bc692b393d,상,,후보,권장,,tb:callister10
+0ea31be9-62f8-5fa7-a653-127cdb83bc98,85a6fd45-5c12-556d-a80a-529f3cb706a3,지렛대 법칙,선행,8bc805ab-c3d9-588c-8fe0-39dd4a1d3cfa,상태도,,후보,권장,,tb:callister10
+fc7bb3c7-c7ea-5502-b48d-5a0c282a6fad,67d85bc4-566b-595c-845e-cbe23ccdbeee,공정 반응,선행,8bc805ab-c3d9-588c-8fe0-39dd4a1d3cfa,상태도,,후보,권장,,tb:callister10
+c8a79dca-088b-5989-b33d-847621d61ac8,2799490b-406c-58ec-914f-23d7ba116bea,공석 반응과 포정 반응,선행,67d85bc4-566b-595c-845e-cbe23ccdbeee,공정 반응,,후보,권장,,tb:callister10
+df05ac4a-2c30-54ba-8534-0e71253e91c3,0611aaae-ff48-5778-b3a2-7a0156c9e1cc,철-탄소 상태도,선행,2799490b-406c-58ec-914f-23d7ba116bea,공석 반응과 포정 반응,,후보,권장,,tb:callister10
+0c7cd281-ba0c-59b8-b960-13b5707ea2f9,74a0499d-f3b4-555a-87fa-7444b20a9ac6,상변태 속도론,선행,060150f1-553d-55a2-b954-0d00cb3ef386,핵생성과 성장,,후보,권장,,tb:callister10
+75d7755b-cc55-5f8a-a205-ff9a90c7ec35,f28d62ad-c42d-5f6a-9f29-2fbe0e1bec51,등온 변태 곡선,선행,74a0499d-f3b4-555a-87fa-7444b20a9ac6,상변태 속도론,,후보,권장,,tb:callister10
+a37cef7f-c291-5491-9d4e-ae6c2cb2239d,f28d62ad-c42d-5f6a-9f29-2fbe0e1bec51,등온 변태 곡선,선행,0611aaae-ff48-5778-b3a2-7a0156c9e1cc,철-탄소 상태도,,후보,권장,,tb:callister10
+c8fd0881-7462-5dbb-a038-096556be3185,5c6e13f7-71c9-55cf-a099-2e7d19c0b91c,연속 냉각 변태 곡선,선행,f28d62ad-c42d-5f6a-9f29-2fbe0e1bec51,등온 변태 곡선,,후보,권장,,tb:callister10
+77861f07-9f68-523f-9b01-53f078c73e54,4dcb9d49-a25f-568c-a4ad-9c48169e5ff9,마르텐사이트,선행,f28d62ad-c42d-5f6a-9f29-2fbe0e1bec51,등온 변태 곡선,,후보,권장,,tb:callister10
+16b3a6e4-377c-5866-b9a0-ce4ecf6c0e09,60691a5c-82c6-5072-806e-b0d93e89e7a3,열처리,선행,4dcb9d49-a25f-568c-a4ad-9c48169e5ff9,마르텐사이트,,후보,권장,,tb:callister10
+1197f8aa-acf8-5261-a5fe-0ecbc8da9618,14d4ea1f-1988-5c54-b32a-02fe0856399e,석출 경화,선행,8bc805ab-c3d9-588c-8fe0-39dd4a1d3cfa,상태도,,후보,권장,,tb:callister10
+1092249b-4e36-5672-8715-4ffdb4fbf702,14d4ea1f-1988-5c54-b32a-02fe0856399e,석출 경화,선행,ac8aa1f3-bf2c-55bc-b465-5b1592a6ddc8,소성 변형과 강화,,후보,권장,,tb:callister10
+90eb4519-84ef-5d5f-a6a5-76d2c8b89b70,86cb1f8a-bdc6-5a63-b145-193377b4a933,어닐링,선행,970c9c23-4352-5e51-a8ec-70da483c8102,회복과 재결정,,후보,권장,,tb:callister10
+1dc6d4e3-4c94-5ef2-a677-da9386a7ead1,d2ce0ff0-b260-5f66-8f5f-fa1301fdddfb,고분자 결정성,선행,332ba8f2-8a86-56e4-897f-6934658ca231,고분자 사슬,,후보,권장,,tb:callister10
+375f9742-6f1b-5ad2-8362-3cc5465726f2,f7c364a2-e9c9-5bd6-b4b5-d93553ee74ca,분자량 분포,선행,332ba8f2-8a86-56e4-897f-6934658ca231,고분자 사슬,,후보,권장,,tb:callister10
+4f7c3c5f-8499-5c4f-b7a5-da3b8a16db5f,3db77719-9740-5814-a238-e3cf90d9c711,유리 전이 온도,선행,d2ce0ff0-b260-5f66-8f5f-fa1301fdddfb,고분자 결정성,,후보,권장,,tb:callister10
+350c1089-53eb-5de3-a95a-8c8ffd47caca,42d4d902-98da-5998-a10d-d8ffc29bad60,점탄성,선행,3db77719-9740-5814-a238-e3cf90d9c711,유리 전이 온도,,후보,권장,,tb:callister10
+22d5cc15-870d-5097-8538-b4ae5d8d4853,827490f2-c7b3-5b8a-bc3f-fbdb50cc47f6,혼합 법칙,선행,9697618e-5211-5852-8193-ec119224ae45,복합재료,,후보,권장,,tb:callister10
+6e80213a-a040-5ec7-984c-cc031a545d19,2a5f0e94-dbbf-55be-aabe-f4078b10c19b,부동태,선행,0b140df0-e563-5f8f-bf4e-03b9917c1aaf,부식,,후보,권장,,tb:callister10
+c387ec04-cf01-54fe-bf18-eb2172bd350d,5531cbb1-78c8-5174-9a50-e93667213987,부식 방지,선행,0b140df0-e563-5f8f-bf4e-03b9917c1aaf,부식,,후보,권장,,tb:callister10
+43fab74c-deb3-5633-8516-8a8e79486965,c30309ab-a24a-5521-bf23-d0b27d0ec057,진성 반도체,선행,2cb37eca-3f08-515c-a3b5-333a28f694dd,에너지 띠 구조,,후보,권장,,tb:callister10
+e1d09a47-767a-549a-99ec-674bbdc154d9,5201ee30-4216-547f-88a5-85719c4e27f5,외인성 반도체,선행,c30309ab-a24a-5521-bf23-d0b27d0ec057,진성 반도체,,후보,권장,,tb:callister10
+db505bda-1280-5374-9c55-f759dcf047c4,632aa2f4-28e3-5ade-95f1-712910d3fb38,홀 효과,선행,5201ee30-4216-547f-88a5-85719c4e27f5,외인성 반도체,,후보,권장,,tb:callister10
+41509bd5-b340-5173-9e70-edd94040ef2a,5052ea8c-a9bd-5885-9b6d-13bce5535265,강유전성과 압전성,선행,827d9cc0-bc24-5618-9529-4cd3eb6d71d2,유전체,,후보,권장,,tb:callister10
+ad8afa64-c1e9-5ca3-9e38-a04db46f9ede,348d5a82-3dda-501b-818c-3427a6d4258e,열응력,선행,93f9c149-4e24-5c0d-9b5c-1af4060ade73,열팽창,,후보,권장,,tb:callister10
+23a8e23c-243e-5f48-b6e2-67ad4b88b88d,6461478d-32c7-5acd-90e1-4f672d46916e,강자성,선행,903b6915-64b2-5197-ab0f-86e94020e6cf,반자성과 상자성,,후보,권장,,tb:callister10
+b920b0d2-f4dc-543d-bde9-8b0c1e39cd32,0dfc2519-4e25-5b7f-a7e7-37c0781a2c7e,발광,선행,2cb37eca-3f08-515c-a3b5-333a28f694dd,에너지 띠 구조,,후보,권장,,tb:callister10
+16485eed-33d8-55aa-ade2-dfde1c139371,78f7c6ca-dc68-5ade-9bea-ef5c97f23034,2차 결합,교재 순서,935ba9ea-a3e8-5daa-accd-5ab571a8c652,재료의 분류,,후보,권장,,tb:callister10
+857e38ae-bee7-5775-a413-92830251ce24,1a72cce2-abe9-57b8-8e7d-ba2602d1d922,동소체,교재 순서,721e3d4a-c443-5c69-814c-1b1351419134,원자 간 결합,,후보,권장,,tb:callister10
+2395d88b-fb96-5fab-980a-c5b78c567e21,416ea055-04c8-5240-b8a3-e30446864ab3,비정질 고체,교재 순서,721e3d4a-c443-5c69-814c-1b1351419134,원자 간 결합,,후보,권장,,tb:callister10
+0e7b0a2a-4416-5343-9e4f-eb8b8841d768,cf37dbf7-e92d-5803-b6f6-b3cb77b3a061,결함,교재 순서,80cb21d0-15b8-5364-9005-b05dd965fc5a,단위 격자,,후보,권장,,tb:callister10
+29eea588-5c4e-5f96-a9b8-6e2ec2930984,4374aae2-8eb4-5bb9-a6a7-a32b6bec9d35,경도,교재 순서,583b651f-9464-512a-a84d-f1ef233fed90,확산 기구,,후보,권장,,tb:callister10
+52d45e75-9431-5405-8e0d-06dad4f47da9,aea8cdb8-5ed3-599d-8147-cc756999a958,안전계수,교재 순서,583b651f-9464-512a-a84d-f1ef233fed90,확산 기구,,후보,권장,,tb:callister10
+c5e0d886-3024-5036-bdc3-29c3473ed7ab,4dd7c460-b88a-59f1-b9aa-c5720ab2f2da,쌍정,교재 순서,c320c432-7a1e-580d-a070-1c26eb8b5808,응력과 변형률,,후보,권장,,tb:callister10
+dd6c23bb-5fc5-579f-8f13-7d1f62cf8fd4,e4f707a4-edec-5e68-9d93-ba865ea353f8,파괴와 인성,교재 순서,575544a7-3dad-52f6-b003-615e7e911eb5,슬립계,,후보,권장,,tb:callister10
+0e2f8eba-f271-5e22-a11a-2485e6625043,9d339621-b614-5e39-a2e8-c61fdd3e017f,철계 합금,교재 순서,060150f1-553d-55a2-b954-0d00cb3ef386,핵생성과 성장,,후보,권장,,tb:callister10
+cc45e0e1-1893-56be-9d9a-60e59b46b1e3,0ed0ac42-fdfd-56bb-9e17-66b911095a3c,비철 합금,교재 순서,060150f1-553d-55a2-b954-0d00cb3ef386,핵생성과 성장,,후보,권장,,tb:callister10
+4977ad70-bea9-56b4-a3d9-a080031e9e5c,49d3618e-f84f-5eeb-b94e-234e1dc3ac38,소성 가공,교재 순서,060150f1-553d-55a2-b954-0d00cb3ef386,핵생성과 성장,,후보,권장,,tb:callister10
+4b7f5614-4c51-5214-8157-648169a2665f,112a8b6b-d90e-5c5f-8907-8880dde409f5,주조,교재 순서,060150f1-553d-55a2-b954-0d00cb3ef386,핵생성과 성장,,후보,권장,,tb:callister10
+8a782685-1c14-5f01-84e5-451cd86b7f92,d6944dc2-4a2b-5db8-9da4-32f376862f73,적층 제조,교재 순서,060150f1-553d-55a2-b954-0d00cb3ef386,핵생성과 성장,,후보,권장,,tb:callister10
+e65aa4c8-203d-5523-b690-d5b20b8d035b,23c49fc0-988c-50a2-a35f-3ab2d53eed82,세라믹 결정 구조,교재 순서,9d339621-b614-5e39-a2e8-c61fdd3e017f,철계 합금,,후보,권장,,tb:callister10
+f8c8985c-88b9-56fd-bbbe-65494abd7ce7,943759b4-0023-593f-807b-7f87f20b3b03,규산염 세라믹,교재 순서,9d339621-b614-5e39-a2e8-c61fdd3e017f,철계 합금,,후보,권장,,tb:callister10
+8365d10e-a404-5ce6-9c11-939287f489b7,408bc357-0bf3-51e0-a7df-892c2852e1a6,세라믹의 취성 파괴,교재 순서,9d339621-b614-5e39-a2e8-c61fdd3e017f,철계 합금,,후보,권장,,tb:callister10
+077a5993-8532-540a-be45-ec4734c20fb8,f30782d5-edc8-5f32-88e8-244c9ea280ab,유리와 유리세라믹,교재 순서,23c49fc0-988c-50a2-a35f-3ab2d53eed82,세라믹 결정 구조,,후보,권장,,tb:callister10
+e611d325-05c4-5087-bf79-93b7e7e5bf5e,a1e9cd4c-8fdb-514f-a6ed-f07c2ba21219,시멘트,교재 순서,23c49fc0-988c-50a2-a35f-3ab2d53eed82,세라믹 결정 구조,,후보,권장,,tb:callister10
+8e4c717a-bc33-573c-91f3-082757212ef8,8f3d30f1-9088-5976-9fbc-73d635b61000,분말 성형과 소결,교재 순서,23c49fc0-988c-50a2-a35f-3ab2d53eed82,세라믹 결정 구조,,후보,권장,,tb:callister10
+02b3a624-e76e-5b7f-9f79-fd164b4c915f,1a320a7e-d391-555b-98a3-a1821b1621fd,고분자 재료,교재 순서,f30782d5-edc8-5f32-88e8-244c9ea280ab,유리와 유리세라믹,,후보,권장,,tb:callister10
+e6ff26e3-4c35-5ad2-a4c0-bcded4e62083,a4b5e573-db74-523a-b3b3-bdb44b346961,열가소성 수지와 열경화성 수지,교재 순서,f30782d5-edc8-5f32-88e8-244c9ea280ab,유리와 유리세라믹,,후보,권장,,tb:callister10
+06b3c55b-9aa1-5914-bece-947b1eb2ad18,93b12955-58b8-59f1-a1e6-461ed1d2caa0,공중합체,교재 순서,f30782d5-edc8-5f32-88e8-244c9ea280ab,유리와 유리세라믹,,후보,권장,,tb:callister10
+bfa7fca0-b69d-54ae-8227-f5ea09b9f65c,76445116-e1eb-5607-b27c-8e88cc70d1c9,탄성체,교재 순서,1a320a7e-d391-555b-98a3-a1821b1621fd,고분자 재료,,후보,권장,,tb:callister10
+c2a22834-f67b-5d55-85ed-43da3edc5605,4be13c2f-43ed-55b8-93ab-c250284e49a8,중합 반응,교재 순서,1a320a7e-d391-555b-98a3-a1821b1621fd,고분자 재료,,후보,권장,,tb:callister10
+22b110f8-81e9-561f-b607-c8da3792069c,acabdd71-d568-5989-a58c-c431a96c9879,적층 복합재료,교재 순서,42d4d902-98da-5998-a10d-d8ffc29bad60,점탄성,,후보,권장,,tb:callister10
+d622d2fe-9977-55e7-a937-91e0a2447bda,654cf603-4150-53f5-8d78-67148d9c6aac,재료의 전기적 성질,교재 순서,0b140df0-e563-5f8f-bf4e-03b9917c1aaf,부식,,후보,권장,,tb:callister10
+220d38a8-40fa-56a7-907b-5b68a5423e68,c97dfff5-2b8c-505e-a399-678dbee2bc72,열용량,교재 순서,654cf603-4150-53f5-8d78-67148d9c6aac,재료의 전기적 성질,,후보,권장,,tb:callister10
+da2f9d03-fb14-5283-a246-64a836d8ea16,e313e4f1-13fc-5b3b-beff-ed8f5dc2f8ca,열전도도,교재 순서,654cf603-4150-53f5-8d78-67148d9c6aac,재료의 전기적 성질,,후보,권장,,tb:callister10
+66710bfa-6441-577b-a1a6-00496d2e3a12,872d8b85-63c2-5c5b-9f4a-c0d54cc1a776,자성 재료,교재 순서,c97dfff5-2b8c-505e-a399-678dbee2bc72,열용량,,후보,권장,,tb:callister10
+8fec0800-8235-57a4-92a5-df3e34724d90,68cccd32-00c6-5e0d-9fad-6f279148aaf7,초전도,교재 순서,c97dfff5-2b8c-505e-a399-678dbee2bc72,열용량,,후보,권장,,tb:callister10
+96af03fc-09d7-5822-ae53-11575be1c6c5,aa0405d0-eba1-5ac0-9e10-d4cc306ebd93,빛과 고체의 상호작용,교재 순서,903b6915-64b2-5197-ab0f-86e94020e6cf,반자성과 상자성,,후보,권장,,tb:callister10
+80ef9fdf-f562-55c7-bd18-13e3666746e6,484ac8f9-320f-524b-96f4-28f6ebc6f8dc,광섬유,교재 순서,903b6915-64b2-5197-ab0f-86e94020e6cf,반자성과 상자성,,후보,권장,,tb:callister10
+e7453fc7-d6a6-5f28-82f9-4188125f5fb9,721e3d4a-c443-5c69-814c-1b1351419134,원자 간 결합,교재 순서,935ba9ea-a3e8-5daa-accd-5ab571a8c652,재료의 분류,,후보,권장,,tb:callister10
+c18d84de-0ef2-5e50-84f4-d1c95894e480,721e3d4a-c443-5c69-814c-1b1351419134,원자 간 결합,교재 순서,4e358260-47e1-5af9-8b08-e95cdbf94313,구조-성질-공정의 관계,,후보,권장,,tb:callister10
+67c970de-7e1d-5469-8752-311b8e2dead8,39321588-596b-5c90-a65b-ed776db3cea8,원자핵 구조,구성원,c5523d97-ae53-5878-9758-ee75bae7de28,핵물리 기초,,검토,권장,,tb:lamarsh3
+229325fd-384a-517d-a20f-9b191e045345,1bd748ce-0e5f-5eb5-9b35-ab98abb3dfa0,질량-에너지 등가,구성원,c5523d97-ae53-5878-9758-ee75bae7de28,핵물리 기초,,검토,권장,,tb:lamarsh3
+2b7c6af5-06d6-540f-83de-b0ff49da0a74,c87484d3-ac92-53dd-9c2f-a99a51922b08,핵반응,구성원,c5523d97-ae53-5878-9758-ee75bae7de28,핵물리 기초,,검토,권장,,tb:lamarsh3
+75e7104a-c424-5efe-9f96-2b888a09fe67,18c86096-ac84-51ad-91b2-18193abca68c,핵 모형,구성원,c5523d97-ae53-5878-9758-ee75bae7de28,핵물리 기초,,검토,권장,,tb:lamarsh3
+e4b96958-9f94-585c-95cd-815090170588,e1fd79f0-e28a-51c4-8260-d0a3118d3a28,중성자 상호작용,구성원,883f3b68-913c-5d98-aff6-b73ae5310def,방사선 공학,,검토,권장,,tb:lamarsh3
+9e907a8c-380c-565d-9fa5-228cda52bd28,e25481f6-496e-58c5-984f-f533e8047560,반응 단면적,구성원,883f3b68-913c-5d98-aff6-b73ae5310def,방사선 공학,,검토,권장,,tb:lamarsh3
+ada6a00b-82cd-507e-aff7-dc531bd3606f,f2139442-7284-5e65-88fd-129e2874aac9,중성자 속,구성원,883f3b68-913c-5d98-aff6-b73ae5310def,방사선 공학,,검토,권장,,tb:lamarsh3
+9f332a6f-cec7-5669-a4bc-055229284be0,4600aecf-6812-592a-9d07-ee55fdcd7469,산란에 의한 에너지 손실,구성원,883f3b68-913c-5d98-aff6-b73ae5310def,방사선 공학,,검토,권장,,tb:lamarsh3
+111e0911-d02a-57ea-95a2-c44933affa61,096f3da8-078d-5cd3-9ddb-67af53caec7d,감마선과 물질의 상호작용,구성원,883f3b68-913c-5d98-aff6-b73ae5310def,방사선 공학,,검토,권장,,tb:lamarsh3
+541aa6c5-f77c-552e-9912-a871c8f23c68,b38bdf36-f095-5bf6-afb6-f498f588f430,하전 입자의 저지능,구성원,883f3b68-913c-5d98-aff6-b73ae5310def,방사선 공학,,검토,권장,,tb:lamarsh3
+c671ab85-3c9a-59a7-8767-d306da533037,55676e8b-13d7-587c-a74f-98cd77b8f956,핵연료,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+fa294b9b-66be-5c90-8a09-dccb2ae3fe08,d77f6bc6-85c5-5726-b407-405ec444fb83,경수로,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+4638a548-b0ba-553c-a96a-15d995d13eb4,f638b386-0601-580a-aa2d-723b565619e0,핵연료 주기,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+9484ab37-5028-5ef3-9563-b609ec6d4eca,1f23e280-483d-5bec-9773-820ab83e724e,방사성 폐기물 처분,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+10043f72-5b4b-5154-9911-4611ec7548d4,993ddfb1-81a7-5b2d-af7b-2df0d14450eb,중성자 확산 방정식,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+f3632d25-f9ad-54da-b7f8-89f23802ec64,bdc135b7-9e09-5368-b755-4c6917d08a43,확산 길이,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+6a32f24a-4884-5942-baaf-47dedb5ba4ee,98923405-4cbb-5a92-ad86-742c44a788f4,중성자 감속,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+49a633c9-4a3b-51b0-8745-75a14ce7a145,38a49b25-9aef-5d99-9dec-6e76c7401bc5,군 확산법,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+106d8d70-b9b4-58b5-9571-f6f5c708fe84,886437bb-be03-5e92-adcd-86cc2924c603,원자로 방정식,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+4fa41778-851d-53c6-b21e-2bf8035d7290,2e1fe747-69f4-57fc-bb95-f16411ff5c2c,임계 조건,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+62188ae5-f0e0-5c65-bb7a-84beccfdf25e,41f3fde7-2a0e-52c5-a1a2-2b0ae8b79f45,반사체,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+30b7572e-6f06-535f-b124-b2e06a2c4f9a,606bb7c3-fc10-5196-9640-8941e9c9a6f0,비균질 원자로,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+87714da3-1cd2-58ef-bf04-ab38ffc2130c,fe1688a0-cf83-5882-9a22-abbffaab7a77,제어봉과 화학 보상,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+69ffa684-5390-5623-ad12-4fdf1a64cbcd,df6928f5-dfec-580f-88ca-1f1ee3ba2053,온도 반응도 계수,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+16262f6b-e724-5aec-9da2-3511d72014be,4ce81ca1-8321-52a8-b65c-23b1c354f70d,핵분열 생성물 독작용,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+237afa39-3fba-5e8d-aa13-9e86c777fbbb,2c7c50b4-36bc-5cf9-ad8e-a91b02c77856,원자로 내 열 발생,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+492907fd-11b7-5826-89ca-3221a6221136,cf4b5cc1-e0e0-5334-ad73-9932ef7392e3,비등 열전달,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+e22a864f-d8cf-5da0-b764-aad26062c324,99ea95f5-aec5-5057-a330-b31ad63fd0e9,선량 단위,구성원,883f3b68-913c-5d98-aff6-b73ae5310def,방사선 공학,,검토,권장,,tb:lamarsh3
+f2d5acac-4137-52ab-a7bd-5e85d781a86d,af0e6d83-733e-54b8-bf60-d8a76d65c107,방사선의 생물학적 효과,구성원,883f3b68-913c-5d98-aff6-b73ae5310def,방사선 공학,,검토,권장,,tb:lamarsh3
+c3b9021d-415b-56b2-9b6b-79a415690967,e88822b8-7e33-5efe-9e29-35efef0f23bc,방사선 방호 기준,구성원,883f3b68-913c-5d98-aff6-b73ae5310def,방사선 공학,,검토,권장,,tb:lamarsh3
+ae0b2674-bd13-545a-9a20-fcefb6e905a7,70a75080-3161-5ee5-92bb-34a1c6c26146,감마선 차폐,구성원,883f3b68-913c-5d98-aff6-b73ae5310def,방사선 공학,,검토,권장,,tb:lamarsh3
+a7ac434b-18fc-518a-9216-48805c17cfa0,5404d7cc-981b-5537-8b05-d57c2a94f423,원자로 차폐,구성원,883f3b68-913c-5d98-aff6-b73ae5310def,방사선 공학,,검토,권장,,tb:lamarsh3
+4c130b97-b0de-5aa7-acd7-f8954f84ed81,1caaee56-afe1-59dc-a7cd-83aa318847f3,원자력 안전 원칙,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+7d964892-4def-5af5-9aef-50e1110d2a57,2a023775-76a4-5802-8e7b-75f795f0f48f,원자로 사고,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+21b4b0f7-d084-5e36-b0c7-a9d150202e85,da28cd18-d657-5934-bb6a-249449e4da78,확률론적 안전성 평가,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+cd07b194-112b-576c-a745-7856b3c5b4e1,aeddfe18-9aa8-5bba-9f1c-81d97e5474a1,원자로 부지 선정,구성원,cb27ce1d-9ad4-596c-af84-a4453685d2fa,원자로 공학,,검토,권장,,tb:lamarsh3
+307af495-f475-57a1-a4fa-46ac449a782d,87a8a5a1-5c00-50c7-8080-1c1ef0165ab0,핵 결합에너지,선행,1bd748ce-0e5f-5eb5-9b35-ab98abb3dfa0,질량-에너지 등가,,후보,권장,,tb:lamarsh3
+e928336c-d0ec-5e56-be05-e72ebfdf8c95,87a8a5a1-5c00-50c7-8080-1c1ef0165ab0,핵 결합에너지,선행,39321588-596b-5c90-a65b-ed776db3cea8,원자핵 구조,,후보,권장,,tb:lamarsh3
+faf5eed3-7619-5d10-a177-820778a2bd11,b3c96c3c-da7e-55ce-9be2-d40dc45dae93,방사성 붕괴,선행,39321588-596b-5c90-a65b-ed776db3cea8,원자핵 구조,,후보,권장,,tb:lamarsh3
+47967d51-2ed2-5756-8b7f-46d726e4768f,c87484d3-ac92-53dd-9c2f-a99a51922b08,핵반응,선행,87a8a5a1-5c00-50c7-8080-1c1ef0165ab0,핵 결합에너지,,후보,권장,,tb:lamarsh3
+0725a3e4-a327-5067-ba47-e43f7d70d173,18c86096-ac84-51ad-91b2-18193abca68c,핵 모형,선행,87a8a5a1-5c00-50c7-8080-1c1ef0165ab0,핵 결합에너지,,후보,권장,,tb:lamarsh3
+dfe554d1-b1a2-56ed-8739-9e9b0c17c8c9,e7cc219a-5162-59a8-b497-023669b68bc6,핵분열,선행,c87484d3-ac92-53dd-9c2f-a99a51922b08,핵반응,,후보,권장,,tb:lamarsh3
+2becab7f-f791-52bd-a168-8b17c680a4a6,e25481f6-496e-58c5-984f-f533e8047560,반응 단면적,선행,e1fd79f0-e28a-51c4-8260-d0a3118d3a28,중성자 상호작용,,후보,권장,,tb:lamarsh3
+8e7cd08c-32a4-502e-8089-722bab64095e,f2139442-7284-5e65-88fd-129e2874aac9,중성자 속,선행,e25481f6-496e-58c5-984f-f533e8047560,반응 단면적,,후보,권장,,tb:lamarsh3
+6abd6774-592f-5849-8e08-26b2dfeced14,4600aecf-6812-592a-9d07-ee55fdcd7469,산란에 의한 에너지 손실,선행,e1fd79f0-e28a-51c4-8260-d0a3118d3a28,중성자 상호작용,,후보,권장,,tb:lamarsh3
+66b12367-6f0b-519b-a318-958f3726ecca,096f3da8-078d-5cd3-9ddb-67af53caec7d,감마선과 물질의 상호작용,선행,39321588-596b-5c90-a65b-ed776db3cea8,원자핵 구조,,후보,권장,,tb:lamarsh3
+03e0134d-a45f-5e5b-8e63-0a17fc140833,ea29d93f-ae63-5007-9da4-c709491f2a02,핵분열 연쇄반응,선행,e25481f6-496e-58c5-984f-f533e8047560,반응 단면적,,후보,권장,,tb:lamarsh3
+ee64bdac-bfd4-5bc5-9ea2-f023e108b19b,d77f6bc6-85c5-5726-b407-405ec444fb83,경수로,선행,ea29d93f-ae63-5007-9da4-c709491f2a02,핵분열 연쇄반응,,후보,권장,,tb:lamarsh3
+0df993a1-748b-5e79-879e-afaeb4d2d174,f638b386-0601-580a-aa2d-723b565619e0,핵연료 주기,선행,55676e8b-13d7-587c-a74f-98cd77b8f956,핵연료,,후보,권장,,tb:lamarsh3
+ce407ae6-5ccb-5dc2-8f2a-95ca86721d40,1f23e280-483d-5bec-9773-820ab83e724e,방사성 폐기물 처분,선행,f638b386-0601-580a-aa2d-723b565619e0,핵연료 주기,,후보,권장,,tb:lamarsh3
+e5488962-b2e8-5ff0-989b-b5af50032407,993ddfb1-81a7-5b2d-af7b-2df0d14450eb,중성자 확산 방정식,선행,f2139442-7284-5e65-88fd-129e2874aac9,중성자 속,,후보,권장,,tb:lamarsh3
+ab547628-8a86-56b0-a878-4a08d9dd4d6d,bdc135b7-9e09-5368-b755-4c6917d08a43,확산 길이,선행,993ddfb1-81a7-5b2d-af7b-2df0d14450eb,중성자 확산 방정식,,후보,권장,,tb:lamarsh3
+216fbd3f-843b-582c-bbc9-965f17efc126,98923405-4cbb-5a92-ad86-742c44a788f4,중성자 감속,선행,4600aecf-6812-592a-9d07-ee55fdcd7469,산란에 의한 에너지 손실,,후보,권장,,tb:lamarsh3
+f3e9292c-2041-58d3-a0f7-5aaf53e68eda,38a49b25-9aef-5d99-9dec-6e76c7401bc5,군 확산법,선행,993ddfb1-81a7-5b2d-af7b-2df0d14450eb,중성자 확산 방정식,,후보,권장,,tb:lamarsh3
+d3378fdb-265b-5ca8-8e1d-c61d2dfa0ae7,38a49b25-9aef-5d99-9dec-6e76c7401bc5,군 확산법,선행,98923405-4cbb-5a92-ad86-742c44a788f4,중성자 감속,,후보,권장,,tb:lamarsh3
+0fc90cf6-0866-537a-b730-2358c895513f,886437bb-be03-5e92-adcd-86cc2924c603,원자로 방정식,선행,993ddfb1-81a7-5b2d-af7b-2df0d14450eb,중성자 확산 방정식,,후보,권장,,tb:lamarsh3
+835f9a09-3951-5f03-b205-9a29b287a210,2e1fe747-69f4-57fc-bb95-f16411ff5c2c,임계 조건,선행,886437bb-be03-5e92-adcd-86cc2924c603,원자로 방정식,,후보,권장,,tb:lamarsh3
+c0eeeb60-eeaf-5f90-9f29-609566b3690c,2e1fe747-69f4-57fc-bb95-f16411ff5c2c,임계 조건,선행,ea29d93f-ae63-5007-9da4-c709491f2a02,핵분열 연쇄반응,,후보,권장,,tb:lamarsh3
+aa990a0c-d12f-519b-9bca-6b22731f544d,41f3fde7-2a0e-52c5-a1a2-2b0ae8b79f45,반사체,선행,886437bb-be03-5e92-adcd-86cc2924c603,원자로 방정식,,후보,권장,,tb:lamarsh3
+f050ce96-d38d-529d-9a15-20e79f47cdab,606bb7c3-fc10-5196-9640-8941e9c9a6f0,비균질 원자로,선행,2e1fe747-69f4-57fc-bb95-f16411ff5c2c,임계 조건,,후보,권장,,tb:lamarsh3
+f75509b1-d047-5977-9cbd-a30db2a361d4,e745695b-cfcf-5451-99d1-bb1a13ec422c,중성자 수송,선행,f2139442-7284-5e65-88fd-129e2874aac9,중성자 속,,후보,권장,,tb:lamarsh3
+68938f8c-a113-562c-8a00-ec1d9c25d6de,e8333330-ee96-5341-8b00-93e29cd3e422,원자로 동특성,선행,2e1fe747-69f4-57fc-bb95-f16411ff5c2c,임계 조건,,후보,권장,,tb:lamarsh3
+6b0cac64-2e8c-5797-b24f-b92dc4ee578d,fe1688a0-cf83-5882-9a22-abbffaab7a77,제어봉과 화학 보상,선행,e8333330-ee96-5341-8b00-93e29cd3e422,원자로 동특성,,후보,권장,,tb:lamarsh3
+cb815c75-ec21-599c-8762-13fb1e958b4c,df6928f5-dfec-580f-88ca-1f1ee3ba2053,온도 반응도 계수,선행,e8333330-ee96-5341-8b00-93e29cd3e422,원자로 동특성,,후보,권장,,tb:lamarsh3
+4a2dd859-92a8-5297-8c87-842f2dabc666,4ce81ca1-8321-52a8-b65c-23b1c354f70d,핵분열 생성물 독작용,선행,e8333330-ee96-5341-8b00-93e29cd3e422,원자로 동특성,,후보,권장,,tb:lamarsh3
+ef7b7adb-d10c-5b54-9ad0-bc17eda1df94,2c7c50b4-36bc-5cf9-ad8e-a91b02c77856,원자로 내 열 발생,선행,e7cc219a-5162-59a8-b497-023669b68bc6,핵분열,,후보,권장,,tb:lamarsh3
+17fa8ef4-b932-5969-8b08-35c77f5b252a,43c09ba4-a469-53f8-a32f-9e18c0d1b75b,노심 열수력,선행,2c7c50b4-36bc-5cf9-ad8e-a91b02c77856,원자로 내 열 발생,,후보,권장,,tb:lamarsh3
+6cf04ecc-eafb-58b9-88b4-28e30f924686,cf4b5cc1-e0e0-5334-ad73-9932ef7392e3,비등 열전달,선행,43c09ba4-a469-53f8-a32f-9e18c0d1b75b,노심 열수력,,후보,권장,,tb:lamarsh3
+880f1e57-69e8-5819-9d54-5b9274f569d2,99ea95f5-aec5-5057-a330-b31ad63fd0e9,선량 단위,선행,2c9793b7-30bb-5ac4-a449-c7ca2fbe095a,방사선과 물질의 상호작용,,후보,권장,,tb:lamarsh3
+d6aeeb68-8649-5231-9e34-6c5bc6af522b,af0e6d83-733e-54b8-bf60-d8a76d65c107,방사선의 생물학적 효과,선행,99ea95f5-aec5-5057-a330-b31ad63fd0e9,선량 단위,,후보,권장,,tb:lamarsh3
+d118e171-e488-5e10-b9b4-3e37912cef4a,e88822b8-7e33-5efe-9e29-35efef0f23bc,방사선 방호 기준,선행,af0e6d83-733e-54b8-bf60-d8a76d65c107,방사선의 생물학적 효과,,후보,권장,,tb:lamarsh3
+b701be56-ee7c-52c4-9ce4-3a5aeb080230,adbb96eb-0b03-53dd-a5b2-351f619a27a5,방사선 방호,선행,e88822b8-7e33-5efe-9e29-35efef0f23bc,방사선 방호 기준,,후보,권장,,tb:lamarsh3
+d572e8b5-c618-508a-8c36-f331a36d6809,70a75080-3161-5ee5-92bb-34a1c6c26146,감마선 차폐,선행,096f3da8-078d-5cd3-9ddb-67af53caec7d,감마선과 물질의 상호작용,,후보,권장,,tb:lamarsh3
+9129f8c9-1da0-5629-a531-54ff8d3011b8,5404d7cc-981b-5537-8b05-d57c2a94f423,원자로 차폐,선행,70a75080-3161-5ee5-92bb-34a1c6c26146,감마선 차폐,,후보,권장,,tb:lamarsh3
+794b5dd6-e126-5130-a05c-8d79e92721c4,5404d7cc-981b-5537-8b05-d57c2a94f423,원자로 차폐,선행,993ddfb1-81a7-5b2d-af7b-2df0d14450eb,중성자 확산 방정식,,후보,권장,,tb:lamarsh3
+5dbf6b06-8f53-564d-8fd6-21264535b707,2a023775-76a4-5802-8e7b-75f795f0f48f,원자로 사고,선행,1caaee56-afe1-59dc-a7cd-83aa318847f3,원자력 안전 원칙,,후보,권장,,tb:lamarsh3
+1d57931e-7711-58bf-a1a5-ec384731aab7,da28cd18-d657-5934-bb6a-249449e4da78,확률론적 안전성 평가,선행,2a023775-76a4-5802-8e7b-75f795f0f48f,원자로 사고,,후보,권장,,tb:lamarsh3
+3f67c379-0399-5a56-9d65-32631a4edac9,b38bdf36-f095-5bf6-afb6-f498f588f430,하전 입자의 저지능,교재 순서,39321588-596b-5c90-a65b-ed776db3cea8,원자핵 구조,,후보,권장,,tb:lamarsh3
+5956593d-755a-555c-bf72-2823a83e8425,aeddfe18-9aa8-5bba-9f1c-81d97e5474a1,원자로 부지 선정,교재 순서,70a75080-3161-5ee5-92bb-34a1c6c26146,감마선 차폐,,후보,권장,,tb:lamarsh3
+7ea7541d-b417-5daf-b7c5-b64336cb80ed,5e43ac07-b812-505f-8cef-cd6515576083,작용제와 길항제,구성원,dd091244-2114-5f73-b21a-0d855244dd48,약리학,,검토,권장,,tb:katzung9
+79fa07ee-7bae-5436-86bb-47cda374c429,8efbc715-4369-582d-ab0d-ab269c522537,약동학,구성원,dd091244-2114-5f73-b21a-0d855244dd48,약리학,,검토,권장,,tb:katzung9
+1c1f0230-e5f1-542c-b039-61e943999d13,3d859fce-8c2e-5e25-8040-648e0c5f4f11,용량 결정,구성원,dd091244-2114-5f73-b21a-0d855244dd48,약리학,,검토,권장,,tb:katzung9
+92b16b7c-c9c0-5186-8cdd-1807255a83d5,ec23734b-35d8-5877-aae8-90bf4568ff35,약물 대사,구성원,dd091244-2114-5f73-b21a-0d855244dd48,약리학,,검토,권장,,tb:katzung9
+9abba0ba-3f06-5aaf-8eab-ca165a4a9afa,bb5edfa6-ead2-57ea-80be-5f8f34c7cc6c,자율신경계 약물,구성원,71e39d3e-65c6-5fd2-968f-57bc1a11e4cb,약학,,검토,권장,,tb:katzung9
+5b6615d5-c565-523d-9c56-95fbbe45784e,9746ee25-6943-5a5b-aca6-bc2575b3c6e5,자율신경계 약리학,구성원,bb5edfa6-ead2-57ea-80be-5f8f34c7cc6c,자율신경계 약물,,검토,권장,,tb:katzung9
+8590f2e6-eeb3-5011-88c3-2e8c49b011a5,e5bbe88f-89cc-5dae-827d-3c998f5c2584,콜린성 약물,구성원,bb5edfa6-ead2-57ea-80be-5f8f34c7cc6c,자율신경계 약물,,검토,권장,,tb:katzung9
+336cbe44-5965-54ea-ac60-ff0d48a5f00d,ee551a43-10d4-5ab0-a8b5-a935c5378867,항콜린제,구성원,bb5edfa6-ead2-57ea-80be-5f8f34c7cc6c,자율신경계 약물,,검토,권장,,tb:katzung9
+bdb8c649-1fcf-571b-83e3-4a2bd0259644,66647685-1fd6-5907-a094-d0f44995962b,아드레날린성 약물,구성원,bb5edfa6-ead2-57ea-80be-5f8f34c7cc6c,자율신경계 약물,,검토,권장,,tb:katzung9
+945edef5-9d02-5336-a4c2-1cc405242b53,050e0878-9d14-5e8f-aca1-d9249844dd76,아드레날린 수용체 차단제,구성원,bb5edfa6-ead2-57ea-80be-5f8f34c7cc6c,자율신경계 약물,,검토,권장,,tb:katzung9
+e21ee79d-7ab6-5aae-a2c9-9a2a7599fb84,ff743117-eccf-590d-a3f8-fb5ba4f6a800,심혈관·신장 약물,구성원,71e39d3e-65c6-5fd2-968f-57bc1a11e4cb,약학,,검토,권장,,tb:katzung9
+45483650-66a4-537b-aef3-5e458e949e54,5235861f-ccdd-5d0d-b9ac-42ad5514b858,항고혈압제,구성원,ff743117-eccf-590d-a3f8-fb5ba4f6a800,심혈관·신장 약물,,검토,권장,,tb:katzung9
+06ce94ea-f73e-5bc5-8a56-ecb2c2919570,f18aaa5b-33bd-5e56-98b3-810dfca75600,협심증 치료제,구성원,ff743117-eccf-590d-a3f8-fb5ba4f6a800,심혈관·신장 약물,,검토,권장,,tb:katzung9
+7dfedc1b-99e6-52fb-9f9d-6532493cc719,5313bb8d-bf46-57de-99fe-6b803702f818,심부전 치료제,구성원,ff743117-eccf-590d-a3f8-fb5ba4f6a800,심혈관·신장 약물,,검토,권장,,tb:katzung9
+41b24468-77c4-5808-bc29-8f35ab3fc876,b1556ff0-b929-59bb-abda-874d0e88c9cb,항부정맥제,구성원,ff743117-eccf-590d-a3f8-fb5ba4f6a800,심혈관·신장 약물,,검토,권장,,tb:katzung9
+7eb1e32d-e666-581c-95ca-014a41fb2d71,fa1e38bf-672a-52d2-a48a-3a58ce840dee,이뇨제,구성원,ff743117-eccf-590d-a3f8-fb5ba4f6a800,심혈관·신장 약물,,검토,권장,,tb:katzung9
+6d4cf4ae-e553-5f52-8c1f-0c7e9fece6fc,6b4d75d4-e225-57b8-bdbc-6c4f689c4d79,중추신경계 약물,구성원,71e39d3e-65c6-5fd2-968f-57bc1a11e4cb,약학,,검토,권장,,tb:katzung9
+12f91202-7cf7-5980-9384-84a6c3d7ba8d,e9101ebb-e70f-5397-834c-da0861d11a66,중추신경계 약리학,구성원,6b4d75d4-e225-57b8-bdbc-6c4f689c4d79,중추신경계 약물,,검토,권장,,tb:katzung9
+7223de8e-ae31-5fd2-bf08-d895ef9dca8d,6fe3395d-4fbf-5fbd-9013-f5580b8f45be,진정수면제,구성원,6b4d75d4-e225-57b8-bdbc-6c4f689c4d79,중추신경계 약물,,검토,권장,,tb:katzung9
+111fad64-4d1f-5a2a-936a-06d7fe90863d,89919294-738e-599d-a97c-a85dac045394,항경련제,구성원,6b4d75d4-e225-57b8-bdbc-6c4f689c4d79,중추신경계 약물,,검토,권장,,tb:katzung9
+ca2d3dd0-c949-596c-b8bc-cb0688eda0e1,4a9af446-9e99-55e8-8636-9e4050cb4406,전신 마취제,구성원,6b4d75d4-e225-57b8-bdbc-6c4f689c4d79,중추신경계 약물,,검토,권장,,tb:katzung9
+17d38520-1509-5242-af35-c08915317a63,d74dc0bc-0290-5b9b-b08e-9de918d90ec0,국소 마취제,구성원,6b4d75d4-e225-57b8-bdbc-6c4f689c4d79,중추신경계 약물,,검토,권장,,tb:katzung9
+99b59b11-927d-59bc-91e7-1484d284d962,5c6d7235-cbae-565d-b0ec-8257fc907c39,항정신병약,구성원,6b4d75d4-e225-57b8-bdbc-6c4f689c4d79,중추신경계 약물,,검토,권장,,tb:katzung9
+bb045717-f090-5e5c-bb8b-4f9281f56f5a,adc03d2d-c4b6-513e-8293-0e0b48eb2d39,항우울제,구성원,6b4d75d4-e225-57b8-bdbc-6c4f689c4d79,중추신경계 약물,,검토,권장,,tb:katzung9
+89f5396a-eb75-54e9-81c7-d89c91e964ab,66b81df9-17bd-5024-8bf9-c56777282dd3,오피오이드 진통제,구성원,6b4d75d4-e225-57b8-bdbc-6c4f689c4d79,중추신경계 약물,,검토,권장,,tb:katzung9
+bcd13641-c323-50b1-b1f1-5e49b31c989a,77e9f5c3-8ad0-501f-ac32-4bce131c8bfa,약물 남용,구성원,6b4d75d4-e225-57b8-bdbc-6c4f689c4d79,중추신경계 약물,,검토,권장,,tb:katzung9
+6d863cf0-86a0-5698-8860-8eafbee9b259,2b0af601-84be-5ed4-9b08-d250d5d3157e,혈액·염증 약물,구성원,71e39d3e-65c6-5fd2-968f-57bc1a11e4cb,약학,,검토,권장,,tb:katzung9
+23956da8-8575-5dbd-b3eb-b62c64e9f19a,a2f17bc9-2e09-5a43-b2fe-9a938bf10f9a,항응고제,구성원,2b0af601-84be-5ed4-9b08-d250d5d3157e,혈액·염증 약물,,검토,권장,,tb:katzung9
+ba2e1a61-dcd0-56ab-8e1c-95e1f0e47a29,1ec222ea-8135-53ea-a034-089fcaa0c1ba,지질 강하제,구성원,2b0af601-84be-5ed4-9b08-d250d5d3157e,혈액·염증 약물,,검토,권장,,tb:katzung9
+2155579a-9f1b-59ec-b7c6-7db6d0eaceef,1c57ff60-f49e-5d84-a53b-ee3d9e956804,비스테로이드성 소염제,구성원,2b0af601-84be-5ed4-9b08-d250d5d3157e,혈액·염증 약물,,검토,권장,,tb:katzung9
+c06bfd0a-91ca-5ddf-bd82-238125c91cc8,606b6733-9a80-56eb-8636-a2d08c251d13,내분비 약물,구성원,71e39d3e-65c6-5fd2-968f-57bc1a11e4cb,약학,,검토,권장,,tb:katzung9
+d4a2022d-2df2-54da-8798-b918fdbbf490,366b662e-aedf-5ca9-9b97-e3d46b946c1f,갑상선 약물,구성원,606b6733-9a80-56eb-8636-a2d08c251d13,내분비 약물,,검토,권장,,tb:katzung9
+5eed3021-e45a-58af-854d-8f7fff064ea4,7235ffa0-7b08-5017-9abf-141f4d07fccb,코르티코스테로이드,구성원,606b6733-9a80-56eb-8636-a2d08c251d13,내분비 약물,,검토,권장,,tb:katzung9
+30cf41d9-0764-5323-8169-992a3678d674,235c11bc-6782-5357-922d-0a62ac86f5c9,당뇨병 치료제,구성원,606b6733-9a80-56eb-8636-a2d08c251d13,내분비 약물,,검토,권장,,tb:katzung9
+cb481acd-28ba-56bc-aef9-cfd1bed587c0,9b8fabfa-6546-570c-a739-9149396d3689,화학요법제,구성원,71e39d3e-65c6-5fd2-968f-57bc1a11e4cb,약학,,검토,권장,,tb:katzung9
+511716b3-329c-54c0-bffd-2f3bd1825331,0aac0af5-a0a7-565e-ad3d-c1102d19bea6,베타락탐 항생제,구성원,9b8fabfa-6546-570c-a739-9149396d3689,화학요법제,,검토,권장,,tb:katzung9
+3607e64e-e251-5b00-a385-03253d55d87a,9977ee8f-c930-54fe-b4eb-9f224273eba9,단백질 합성 억제 항생제,구성원,9b8fabfa-6546-570c-a739-9149396d3689,화학요법제,,검토,권장,,tb:katzung9
+26ee4223-3ee7-5545-88f6-c6d3aa90fd34,dbad1bc9-b6bd-5add-8a1b-6c9ed52d7368,항진균제,구성원,9b8fabfa-6546-570c-a739-9149396d3689,화학요법제,,검토,권장,,tb:katzung9
+bcba0f5a-1b1f-5f65-a69b-fa23588dbdcf,0b9ca957-66d7-56c4-8dd8-13b411cb4c85,항바이러스제,구성원,9b8fabfa-6546-570c-a739-9149396d3689,화학요법제,,검토,권장,,tb:katzung9
+48aaa2d5-3b4b-5599-85f6-79f283e3046b,7198b542-1cb9-59e7-95c8-57bc7fd17185,항암 화학요법,구성원,9b8fabfa-6546-570c-a739-9149396d3689,화학요법제,,검토,권장,,tb:katzung9
+428b2e25-4c66-5ffc-9d11-dde9009b297c,ee499317-7aad-5f6d-964b-9dae68dc795d,면역약리학,구성원,9b8fabfa-6546-570c-a739-9149396d3689,화학요법제,,검토,권장,,tb:katzung9
+7a807abe-b800-5303-9fad-60fe40b57169,2d106f31-cc72-5462-84b7-b5e39d6f3ab6,독성학,구성원,bb7e7a89-5e92-5c33-9124-1195ed91244d,약물치료와 실무,,검토,권장,,tb:katzung9
+d3d9024f-42da-567c-90f2-72469d7d8f52,5e43ac07-b812-505f-8cef-cd6515576083,작용제와 길항제,선행,f786a8cc-4448-514c-a219-5d2e3bd9e45d,약물-수용체 상호작용,,후보,권장,,tb:katzung9
+421c341a-8661-5c86-946d-10dc7d7a1445,3d859fce-8c2e-5e25-8040-648e0c5f4f11,용량 결정,선행,8efbc715-4369-582d-ab0d-ab269c522537,약동학,,후보,권장,,tb:katzung9
+c390c6aa-216c-5433-94eb-dc42b0fc9fcf,3d859fce-8c2e-5e25-8040-648e0c5f4f11,용량 결정,선행,468e81ca-f9e9-573e-8774-1d68385bc7e7,약력학,,후보,권장,,tb:katzung9
+3ff9d570-0ca1-5009-8073-5d8f2536232c,ec23734b-35d8-5877-aae8-90bf4568ff35,약물 대사,선행,8efbc715-4369-582d-ab0d-ab269c522537,약동학,,후보,권장,,tb:katzung9
+9cbc831f-8757-518b-a3e9-66014b5afcca,c5aa151c-f2ac-5882-a63c-4ab1cd232f25,약물 상호작용,선행,ec23734b-35d8-5877-aae8-90bf4568ff35,약물 대사,,후보,권장,,tb:katzung9
+4aca7937-0927-5fee-ab27-9ea8379f6520,9746ee25-6943-5a5b-aca6-bc2575b3c6e5,자율신경계 약리학,선행,5e43ac07-b812-505f-8cef-cd6515576083,작용제와 길항제,,후보,권장,,tb:katzung9
+7447995c-2a9f-5802-83dc-ae017ae3051d,e5bbe88f-89cc-5dae-827d-3c998f5c2584,콜린성 약물,선행,9746ee25-6943-5a5b-aca6-bc2575b3c6e5,자율신경계 약리학,,후보,권장,,tb:katzung9
+1ef4385c-523c-5dbb-9459-cef9f233bf14,ee551a43-10d4-5ab0-a8b5-a935c5378867,항콜린제,선행,e5bbe88f-89cc-5dae-827d-3c998f5c2584,콜린성 약물,,후보,권장,,tb:katzung9
+17b8b243-6d1a-55ed-a0c7-d6a27909a810,66647685-1fd6-5907-a094-d0f44995962b,아드레날린성 약물,선행,9746ee25-6943-5a5b-aca6-bc2575b3c6e5,자율신경계 약리학,,후보,권장,,tb:katzung9
+a8908c69-df8f-545d-a692-ae8237ba6760,050e0878-9d14-5e8f-aca1-d9249844dd76,아드레날린 수용체 차단제,선행,66647685-1fd6-5907-a094-d0f44995962b,아드레날린성 약물,,후보,권장,,tb:katzung9
+e0d89830-6a2e-5d1e-bbd0-b2aa97b65e83,5235861f-ccdd-5d0d-b9ac-42ad5514b858,항고혈압제,선행,050e0878-9d14-5e8f-aca1-d9249844dd76,아드레날린 수용체 차단제,,후보,권장,,tb:katzung9
+c963f247-868c-5497-a87c-0eb31ceef861,5235861f-ccdd-5d0d-b9ac-42ad5514b858,항고혈압제,선행,fa1e38bf-672a-52d2-a48a-3a58ce840dee,이뇨제,,후보,권장,,tb:katzung9
+81698cb9-62c1-5b0b-a69d-ee16e2bc7057,5313bb8d-bf46-57de-99fe-6b803702f818,심부전 치료제,선행,fa1e38bf-672a-52d2-a48a-3a58ce840dee,이뇨제,,후보,권장,,tb:katzung9
+70e7ddfb-23df-593f-9b8f-a4631e865fb9,b1556ff0-b929-59bb-abda-874d0e88c9cb,항부정맥제,선행,050e0878-9d14-5e8f-aca1-d9249844dd76,아드레날린 수용체 차단제,,후보,권장,,tb:katzung9
+e52e8931-0968-5d0c-8964-b39aee30dee0,f18aaa5b-33bd-5e56-98b3-810dfca75600,협심증 치료제,선행,050e0878-9d14-5e8f-aca1-d9249844dd76,아드레날린 수용체 차단제,,후보,권장,,tb:katzung9
+e782c432-f243-5ea4-b8a4-f4172c38832f,e9101ebb-e70f-5397-834c-da0861d11a66,중추신경계 약리학,선행,5e43ac07-b812-505f-8cef-cd6515576083,작용제와 길항제,,후보,권장,,tb:katzung9
+6a0ba351-fc6f-5980-9d6a-e8ec64306e0b,6fe3395d-4fbf-5fbd-9013-f5580b8f45be,진정수면제,선행,e9101ebb-e70f-5397-834c-da0861d11a66,중추신경계 약리학,,후보,권장,,tb:katzung9
+c4dc6392-7452-5e56-8c06-d434d4fb45ee,89919294-738e-599d-a97c-a85dac045394,항경련제,선행,e9101ebb-e70f-5397-834c-da0861d11a66,중추신경계 약리학,,후보,권장,,tb:katzung9
+997f6a76-dad1-588c-8e71-6de96ae838b8,4a9af446-9e99-55e8-8636-9e4050cb4406,전신 마취제,선행,6fe3395d-4fbf-5fbd-9013-f5580b8f45be,진정수면제,,후보,권장,,tb:katzung9
+71cb7dc8-597b-5dfb-986f-569977566fc2,5c6d7235-cbae-565d-b0ec-8257fc907c39,항정신병약,선행,e9101ebb-e70f-5397-834c-da0861d11a66,중추신경계 약리학,,후보,권장,,tb:katzung9
+9263ac45-7b5e-594e-89b0-6c3de2c87b2e,adc03d2d-c4b6-513e-8293-0e0b48eb2d39,항우울제,선행,e9101ebb-e70f-5397-834c-da0861d11a66,중추신경계 약리학,,후보,권장,,tb:katzung9
+e8a351f9-c483-5635-86d6-ba68c5a15a38,66b81df9-17bd-5024-8bf9-c56777282dd3,오피오이드 진통제,선행,5e43ac07-b812-505f-8cef-cd6515576083,작용제와 길항제,,후보,권장,,tb:katzung9
+88e3e8b5-aef5-5a1e-8882-3d523b3ab6be,77e9f5c3-8ad0-501f-ac32-4bce131c8bfa,약물 남용,선행,66b81df9-17bd-5024-8bf9-c56777282dd3,오피오이드 진통제,,후보,권장,,tb:katzung9
+59eaa0fe-88fd-5d28-9f6d-52a041100b8a,a2f17bc9-2e09-5a43-b2fe-9a938bf10f9a,항응고제,선행,8efbc715-4369-582d-ab0d-ab269c522537,약동학,,후보,권장,,tb:katzung9
+2f69a68d-120a-58c0-af74-36fe2fd868bd,1ec222ea-8135-53ea-a034-089fcaa0c1ba,지질 강하제,선행,8efbc715-4369-582d-ab0d-ab269c522537,약동학,,후보,권장,,tb:katzung9
+c0d07fa9-9797-5213-bb9c-49f194653ece,7235ffa0-7b08-5017-9abf-141f4d07fccb,코르티코스테로이드,선행,1c57ff60-f49e-5d84-a53b-ee3d9e956804,비스테로이드성 소염제,,후보,권장,,tb:katzung9
+6e6ab26f-f515-5493-b136-5af4e172423b,0c891e6d-d96b-5763-ac5c-ce257bdd88ca,항생제와 내성,선행,0aac0af5-a0a7-565e-ad3d-c1102d19bea6,베타락탐 항생제,,후보,권장,,tb:katzung9
+c3b2be17-5ad9-5026-95ee-325c22e8f164,0c891e6d-d96b-5763-ac5c-ce257bdd88ca,항생제와 내성,선행,9977ee8f-c930-54fe-b4eb-9f224273eba9,단백질 합성 억제 항생제,,후보,권장,,tb:katzung9
+14566b4e-fd44-5ee7-bfcb-7a7483068358,7198b542-1cb9-59e7-95c8-57bc7fd17185,항암 화학요법,선행,8efbc715-4369-582d-ab0d-ab269c522537,약동학,,후보,권장,,tb:katzung9
+db113c61-e058-517c-9f8c-5080e3d72fe6,2d106f31-cc72-5462-84b7-b5e39d6f3ab6,독성학,선행,8efbc715-4369-582d-ab0d-ab269c522537,약동학,,후보,권장,,tb:katzung9
+acf1acbf-22fa-5dc3-804f-cd3a2f937318,53263dcc-5292-500c-9884-9c25da18c150,신약 개발 과정,선행,8efbc715-4369-582d-ab0d-ab269c522537,약동학,,후보,권장,,tb:katzung9
+b6a7bfc4-9d75-5714-8603-1b75c5d40fe6,d74dc0bc-0290-5b9b-b08e-9de918d90ec0,국소 마취제,교재 순서,4a9af446-9e99-55e8-8636-9e4050cb4406,전신 마취제,,후보,권장,,tb:katzung9
+025044b0-0f76-5e03-9395-c21271d37c3f,366b662e-aedf-5ca9-9b97-e3d46b946c1f,갑상선 약물,교재 순서,1c57ff60-f49e-5d84-a53b-ee3d9e956804,비스테로이드성 소염제,,후보,권장,,tb:katzung9
+4675c614-4b33-5561-b7e4-65f803629c85,235c11bc-6782-5357-922d-0a62ac86f5c9,당뇨병 치료제,교재 순서,7235ffa0-7b08-5017-9abf-141f4d07fccb,코르티코스테로이드,,후보,권장,,tb:katzung9
+516c5a50-32a7-5995-943e-3ed2dda2822b,dbad1bc9-b6bd-5add-8a1b-6c9ed52d7368,항진균제,교재 순서,9977ee8f-c930-54fe-b4eb-9f224273eba9,단백질 합성 억제 항생제,,후보,권장,,tb:katzung9
+2a2a4fe0-c21c-517d-9cc1-79bc319c3a29,0b9ca957-66d7-56c4-8dd8-13b411cb4c85,항바이러스제,교재 순서,dbad1bc9-b6bd-5add-8a1b-6c9ed52d7368,항진균제,,후보,권장,,tb:katzung9
+3dcbc884-fb08-5c4e-ae3b-1fbef7eaf03e,ee499317-7aad-5f6d-964b-9dae68dc795d,면역약리학,교재 순서,7198b542-1cb9-59e7-95c8-57bc7fd17185,항암 화학요법,,후보,권장,,tb:katzung9
 49e1ef42-8438-5ea4-990f-501b19f06bca,ca0672ab-e713-570d-bd59-f9b3e10932c4,행렬,구성원,02f2332b-696a-5e32-8870-57f367e7fdb4,컴퓨터공학,,확정,권장,,
 38127514-ca47-5535-a931-bfae63f7b2fd,1f02f444-2690-5ba2-9995-0d103cf150e3,튜링 기계,구성원,eb917a14-1742-510e-8337-53994d345e92,수학,,확정,권장,,
 f9b249d3-9537-5a1c-be63-8d68d472730e,f5052c77-3787-52c1-b1eb-8b938f800166,기호논리학,구성원,eb917a14-1742-510e-8337-53994d345e92,수학,,확정,권장,,

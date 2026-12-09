@@ -24,6 +24,18 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .logo{border:0;background:none;padding:0;cursor:pointer;font:800 clamp(17px,2.2vw,20px)/1 "Figtree","Noto Sans KR",sans-serif;letter-spacing:-.01em;display:flex;align-items:center;white-space:nowrap}
 .topmenu{display:flex;align-items:center;gap:clamp(4px,1.2vw,14px);font-size:clamp(13px,1.6vw,15px);color:var(--sub)}
 .topmenu button,.topmenu a{border:0;background:none;padding:6px 4px;cursor:pointer;color:var(--ink);text-decoration:none;transition:color .15s}.topmenu button:hover,.topmenu a:hover{color:var(--link)}.topmenu span{color:var(--line)}
+.tmenu{position:relative}.tpop{position:absolute;right:-8px;top:calc(100% + 6px);z-index:30;min-width:150px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(16,24,40,.12);padding:6px;display:flex;flex-direction:column}
+.tpop[hidden]{display:none}.tpop button{text-align:left;padding:9px 12px!important;border-radius:8px;font-size:14px;white-space:nowrap}.tpop button:hover{background:var(--panel)}
+dialog.wide{max-width:min(680px,94vw)}dialog h4{margin:18px 0 6px;font-size:15px}
+.dtabs{display:flex;gap:4px;margin:-4px 0 14px;border-bottom:1px solid var(--line)}.dtabs button{border:0;background:none;padding:8px 12px;font:700 15px "Noto Sans KR",sans-serif;color:var(--sub);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}.dtabs button[aria-selected="true"]{color:var(--ink);border-color:var(--ink)}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.ppl div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}.ppl span{font-size:12px;color:var(--sub)}.ppl b{font-size:17px}.ppl em{font-style:normal;font-size:13px;color:var(--sub)}
+.ppl.small{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.ppl.small div{padding:9px 12px}.ppl.small b{font-size:15px}
+#plugList{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.pcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s}
+.pcard:hover{border-color:var(--link)}.pcard .pt{flex:1;display:flex;flex-direction:column;gap:2px}.pcard .pt b{font-size:15px}.pcard .pt span{font-size:13px;color:var(--sub);line-height:1.5}
+.pcard .sw{flex:none;width:40px;height:24px;border-radius:12px;background:#d0d5dd;position:relative;transition:background .15s}.pcard .sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.pcard[aria-checked="true"] .sw{background:var(--link)}.pcard[aria-checked="true"] .sw i{left:19px}
+.pcard.off{cursor:default;opacity:.7}.pcard.off:hover{border-color:var(--line)}.pcard .soon{flex:none;font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
 h1{font:800 20px/1 "Figtree","Noto Sans KR",sans-serif;margin:0 8px 0 0;letter-spacing:-.01em}
 h1 i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-right:8px;font-style:normal}
 .search{position:relative;flex:1 1 260px;max-width:420px}
@@ -299,7 +311,7 @@ dialog ol{padding-left:20px;font-size:14px}dialog li{margin:6px 0}
 <body>
 <header>
   <button class="logo" id="goHome" aria-label="처음 화면으로"><svg class="logomark" viewBox="0 0 1024 896" aria-hidden="true"><path fill-rule="evenodd" d="M236.9,895.6C236.7,895.4 232.0,894.7 226.5,894.1C221.0,893.6 215.4,892.8 214.0,892.6C212.6,892.3 209.0,891.5 206.0,890.9C165.7,882.9 128.2,865.5 96.4,840.1C84.8,830.8 66.7,812.9 57.5,801.5C30.9,768.7 13.3,731.2 5.1,690.0C4.5,687.0 3.7,683.4 3.5,682.0C3.2,680.6 2.7,677.2 2.4,674.5C2.1,671.8 1.5,668.4 1.2,667.0C0.7,664.6 -0.3,-0.0 0.2,0.0C0.4,0.1 108.3,29.0 240.0,64.3L479.5,128.5L479.8,512.3L480.0,896.0L358.7,896.0C291.9,896.0 237.1,895.8 236.9,895.6ZM523.0,869.5C522.6,731.8 523.2,140.4 523.7,139.9C524.2,139.4 526.5,138.0 529.0,136.7C531.5,135.4 536.9,132.5 541.0,130.3C545.1,128.1 551.9,124.4 556.0,122.3C560.1,120.1 566.0,116.9 569.0,115.3C572.0,113.6 578.0,110.4 582.2,108.2C586.5,105.9 593.5,102.1 597.8,99.8C602.0,97.6 607.8,94.5 610.5,93.0C613.2,91.5 619.0,88.4 623.2,86.2C642.6,75.8 646.9,73.5 652.5,70.5C655.8,68.7 661.9,65.4 666.0,63.3C670.1,61.1 676.0,57.9 679.0,56.3C686.7,52.1 698.1,46.0 707.5,41.0C711.9,38.6 717.5,35.6 720.0,34.3C737.6,24.7 755.9,15.6 763.6,12.6C773.4,8.9 794.0,3.4 801.8,2.5C804.4,2.1 808.9,1.5 811.9,0.9C819.0,-0.3 845.0,-0.3 852.1,0.9C855.1,1.5 859.6,2.1 862.2,2.5C864.8,2.8 872.4,4.4 879.1,6.1C945.8,22.9 998.5,74.5 1016.9,141.0C1018.5,146.8 1020.3,154.2 1020.9,157.5C1021.5,160.8 1022.3,165.3 1022.7,167.5C1023.1,169.7 1023.5,298.5 1023.7,453.7C1024.0,722.3 1023.9,735.9 1022.3,736.4C1019.3,737.3 523.9,870.0 523.4,870.0C523.2,870.0 523.0,869.8 523.0,869.5ZM785.5,414.6C791.8,413.3 802.7,409.7 808.6,407.0C833.4,395.8 855.0,369.6 861.1,343.4C863.2,334.2 863.5,331.5 863.5,320.0C863.5,308.5 863.2,305.8 861.1,296.6C855.0,270.4 833.4,244.2 808.6,233.0C794.5,226.6 784.5,224.5 768.0,224.5C751.5,224.5 741.5,226.6 727.4,233.0C702.6,244.2 681.0,270.4 674.9,296.6C672.8,305.8 672.5,308.5 672.5,320.0C672.5,331.5 672.8,334.2 674.9,343.4C681.0,369.6 702.6,395.8 727.4,407.0C735.1,410.5 745.6,413.8 751.8,414.6C754.4,414.9 756.7,415.4 757.0,415.7C757.6,416.3 781.6,415.4 785.5,414.6Z"/></svg>학문탐색 지도</button>
-  <nav class="topmenu" aria-label="메뉴"><a id="openGuide" href="https://www.notion.so/42614d3925bd8166ab98ffc454ecf925" target="_blank" rel="noopener">소개</a><span>|</span><button id="openPlug">플러그인</button><span>|</span><button id="openDb">데이터베이스</button></nav>
+  <nav class="topmenu" aria-label="메뉴"><div class="tmenu" id="aboutMenu"><button id="openGuide" aria-haspopup="true" aria-expanded="false">소개</button><div class="tpop" id="aboutPop" hidden><button data-about="intro">프로젝트 소개</button><button data-about="people">만든 사람들</button></div></div><span>|</span><button id="openPlug">플러그인</button><span>|</span><button id="openDb">데이터베이스</button></nav>
 </header>
 <nav class="bar" id="bar"><button class="backbtn" id="navBack" aria-label="뒤로" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>뒤로</button><div class="crumbs" id="crumbs" aria-label="현재 위치"></div><div class="tabs" id="tabs" role="group" aria-label="관점"></div><div class="barx" id="barx"></div>
   <details class="menu" id="fmenu" hidden><summary class="btn">필터</summary><div class="menu-pop wide" id="controls"></div></details></nav>
@@ -316,7 +328,7 @@ dialog ol{padding-left:20px;font-size:14px}dialog li{margin:6px 0}
   <p class="muted" id="cMsg"></p>
   <div class="acts"><button class="btn" id="cSample">예시 데이터로 보기</button><button class="btn" id="cClose">닫기</button><button class="btn" id="cSave">연결하고 불러오기</button></div>
 </dialog>
-<dialog id="guide"><h3>소개</h3><div id="guideBody"></div><div class="acts"><button class="btn" data-close="guide">닫기</button></div></dialog>
+<dialog id="guide" class="wide"><div class="dtabs" role="tablist"><button role="tab" data-gtab="intro">프로젝트 소개</button><button role="tab" data-gtab="people">만든 사람들</button></div><div id="guideBody"></div><div class="acts"><button class="btn" data-close="guide">닫기</button></div></dialog>
 <dialog id="cindex"><h3>개념 색인</h3><input id="ciQ" type="search" placeholder="이름, 동의어, 교재 절로 찾기" aria-label="색인 검색"><p class="muted" id="ciCount"></p><div id="ciTable" style="max-height:60vh;overflow:auto"></div><div class="acts"><button class="btn" data-close="cindex">닫기</button></div></dialog>
 <dialog id="syn"><h3>동의어</h3><p class="muted">한 개념을 부르는 여러 이름입니다. 어느 이름으로 검색해도 같은 개념이 나옵니다. 교재·학문마다 따로 있던 같은 개념은 하나로 합쳤고, 어느 교재에서 이어진 간선인지는 맥락으로 남깁니다.</p><input id="synQ" type="search" placeholder="이름이나 동의어로 찾기" aria-label="동의어 검색"><p class="muted" id="synCount"></p><div id="synTable" style="max-height:60vh;overflow:auto"></div><div class="acts"><button class="btn" data-close="syn">닫기</button></div></dialog>
 <dialog id="plug"><h3>플러그인</h3><p class="muted">기본 지도는 학부 전공자 수준까지입니다. 그 너머나 곁가지는 플러그인으로 켜고 끕니다.</p><div id="plugList"></div><div class="acts"><button class="btn" data-close="plug">닫기</button></div></dialog>
@@ -338,9 +350,9 @@ const SUPABASE_ANON_KEY = '';
 const SAMPLE = /*__SAMPLE_DATA__*/null;
 const LAND = /*__LAND__*/null;
 
-const TABS = [['tree','구조'],['order','배우는 순서'],['time','시간 흐름'],['people','인물'],['map','장소'],['frame','관계 틀']];
+const TABS = [['order','배우는 순서'],['tree','구조'],['time','학문사'],['people','인물'],['map','장소'],['frame','관점']];
 const SURVEY = new Set(TABS.map(t => t[0]).concat(['network']));
-const VIEW_HELP = {major:'학년·학기별 교과목입니다. 과목을 두 번 누르면 그 과목에서 배우는 개념 지도가 열립니다.', tree:'큰 갈래부터 한 단계씩 펼쳐서 전체 구조와 지금 위치를 봅니다.', order:'왼쪽이 먼저 배울 것, 오른쪽이 나중에 배울 것입니다.', time:'개념이 나온 연도 순서로 놓습니다.', people:'비슷한 분야의 인물끼리 모아 보여 줍니다. 인물을 누르면 그 인물의 분야와 개념이 펼쳐집니다.', map:'인물이 활동한 장소를 지도 위에 놓습니다.', network:'모든 연결을 한 화면에 모아 봅니다.', frame:'문제–해결, 원인–결과처럼 한 가지 읽는 틀로 이어진 관계만 왼쪽에서 오른쪽으로 읽습니다.', curriculum:'고른 개념을 알기 위해 먼저 알아야 할 것을 순서대로 세웁니다.'};
+const VIEW_HELP = {major:'학년·학기별 교과목입니다. 과목을 두 번 누르면 그 과목에서 배우는 개념 지도가 열립니다.', tree:'큰 갈래부터 한 단계씩 펼쳐서 전체 구조와 지금 위치를 봅니다.', order:'왼쪽이 먼저 배울 것, 오른쪽이 나중에 배울 것입니다. 다른 학문에서 먼저 배워야 할 개념은 맨 위 줄에 옅게 보입니다.', time:'개념과 인물을 나온 연도 순서로 놓아 학문이 쌓여 온 역사를 봅니다.', people:'비슷한 분야의 인물끼리 모아 보여 줍니다. 인물을 누르면 그 인물의 분야와 개념이 펼쳐집니다.', map:'인물이 활동한 장소를 지도 위에 놓습니다.', network:'모든 연결을 한 화면에 모아 봅니다.', frame:'문제와 해결, 원인과 결과, 주장과 반론처럼 개념 사이 관계를 한 가지 관점으로 골라 봅니다. 노드 아래 글자가 그 개념이 맡은 역할입니다.', curriculum:'고른 개념을 알기 위해 먼저 알아야 할 것을 순서대로 세웁니다.'};
 const INNER = {'선후관계':'order','시간순':'time','인물':'people','상하위':'tree','상·하위':'tree','네트워크':'network','지도':'map'};
 const YAXES = [['subfield','하위 분야'],['discipline','학문'],['place','지리적 위치'],['person','인물'],['kind','노드 종류'],['none','나누지 않음']];
 // 간선 색: 계층·동의는 가족별, 연관은 묶음별, 인물·장소 같은 보조 연결은 옅은 점선 (edgemodel.py의 가족·묶음)
@@ -494,6 +506,8 @@ function availableTypes(){
   // 종류는 모든 학문에 공통이다. 학문마다 다른 읽는 방식은 역할 틀(discipline_frames)이 맡는다
   return DB.edge_types.filter(t => usedTypes.has(t.name));
 }
+let GHOST = new Set();
+const GHOST_ROW = '다른 학문에서 먼저 배울 것';
 function visible(){
   let base;
   if (S.path){ const p = pathList.find(p => p.id === S.path); base = new Set(p ? p.ids : []); }
@@ -505,7 +519,16 @@ function visible(){
     if (n.tier && !S.tiers.has(n.tier)) base.delete(id); else if (n.level === '연구' && !S.research) base.delete(id); }
   lastBase = new Set(base);
   // 모든 보기에서 한 단계씩: 처음엔 학문과 바로 아래만, 누른 노드만 펼친다
-  if (['network', 'tree', 'order', 'time'].includes(S.view) && !S.path && !S.q) base = reveal(base);
+  // 학문 하나의 배우는 순서는 접지 않고 그 학문의 개념을 모두 펼쳐 단계별로 놓습니다. 하위 분야는 행 머리로만 남깁니다
+  const fullOrder = S.view === 'order' && S.discs.size === 1 && !S.root && !S.path && !S.q;
+  if (fullOrder) base = new Set([...base].filter(id => { const n = byId.get(id); return id === S.sel || isConcept(n) || n.kind === '하위분야'; }));
+  else if (['network', 'tree', 'order', 'time'].includes(S.view) && !S.path && !S.q) base = reveal(base);
+  // 학문별 보기는 전체 지도에 건 필터입니다. 배우는 순서에서는 다른 학문에서 먼저 배울 개념을 옅게 함께 보여 줍니다
+  GHOST = new Set();
+  if (fullOrder){ const mem = members.get([...S.discs][0]);
+    for (const id of [...base]) for (const e of outE.get(id) || []){ if (GHOST.size >= 40) break; const t = e.target_id, tn = byId.get(t);
+      if (isPath(typeInfo.get(e.type)) && !mem.has(t) && tn && isConcept(tn) && !(tn.level === '연구' && !S.research)) GHOST.add(t); }
+    GHOST.forEach(id => base.add(id)); }
   const keep = id => id === S.root || id === S.sel;
   for (const id of [...base]){ const n = byId.get(id);
     if (S.tags.size && !keep(id) && !(n.hashtags || []).some(t => S.tags.has(t))) base.delete(id);
@@ -612,7 +635,7 @@ function modeSwitch(){ if (S.view === 'home') return ''; const cur = S.view === 
   return `<div class="mseg" role="group" aria-label="보기">${MODES.map(([k, t]) => `<button data-msw="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`; }
 function renderBar(){
   const rec = recView();
-  $('#tabs').innerHTML = TABS.filter(([k]) => k !== 'major' || S.major).map(([k, l]) => `<button data-view="${k}" aria-pressed="${S.view === k}" class="${k === rec ? 'rec' : ''}" title="${esc(VIEW_HELP[k])}${k === rec ? ' (이 학문에 추천하는 관점)' : ''}">${l}</button>`).join('');
+  $('#tabs').innerHTML = TABS.filter(([k]) => (k !== 'major' || S.major) && (k !== 'order' || S.discs.size === 1 || S.view === 'order')).map(([k, l]) => `<button data-view="${k}" aria-pressed="${S.view === k}" class="${k === rec ? 'rec' : ''}" title="${esc(VIEW_HELP[k])}${k === rec ? ' (이 학문에 추천하는 관점)' : ''}">${l}</button>`).join('');
   const root = S.root && byId.get(S.root), pth = S.path && pathList.find(p => p.id === S.path);
   $('#barx').innerHTML = ((S.view === 'order' || S.view === 'time') && !S.path ? `<label for="axY">세로로 나누기</label><select id="axY">${YAXES.map(([k,l]) => `<option value="${k}" ${S.axisY===k?'selected':''}>${l}</option>`).join('')}</select>` : '')
     + (root ? `<span class="rootchip"><span>${esc(root.name)} 안만 보는 중</span><button data-act="clearRoot" aria-label="범위 해제">×</button></span>` : '')
@@ -650,10 +673,10 @@ function ro(w){ const c = (w || '').charCodeAt(w.length - 1) - 0xAC00; if (c < 0
 function frameCounts(ids){ const c = new Map(); for (const e of DB.edges) if ((e.frames || []).length && (!ids || ids.has(e.source_id) || ids.has(e.target_id))) for (const [f] of e.frames) c.set(f, (c.get(f) || 0) + 1); return c; }
 function frameSelect(){
   if (S.view === 'frame'){ const all = S.frameScope === 'all' || !S.discs.size, c = frameCounts(all ? null : lastFrameScope); if (!c.size) return '';
-    return `<label for="frSel">읽는 틀</label><select id="frSel">${[...frameInfo.keys()].filter(f => c.has(f)).map(f => `<option value="${esc(f)}" ${S.frame === f ? 'selected' : ''}>${esc(f)} · ${c.get(f)}</option>`).join('')}</select>`
+    return `<label for="frSel">관점</label><select id="frSel">${[...frameInfo.keys()].filter(f => c.has(f)).map(f => `<option value="${esc(f)}" ${S.frame === f ? 'selected' : ''}>${esc(f)} · ${c.get(f)}</option>`).join('')}</select>`
       + (S.discs.size ? `<select id="frScope" aria-label="범위"><option value="disc" ${all ? '' : 'selected'}>이 학문</option><option value="all" ${all ? 'selected' : ''}>모든 학문</option></select>` : ''); }
   if (S.view === 'near' && S.near && byId.has(S.near)){ const c = frameCounts(frameReach(S.near, 2)); if (!c.size && !S.nearFrame) return '';
-    return `<label for="frSel">읽는 틀</label><select id="frSel"><option value="">모든 관계</option>${[...frameInfo.keys()].filter(f => c.has(f) || f === S.nearFrame).map(f => `<option value="${esc(f)}" ${S.nearFrame === f ? 'selected' : ''}>${esc(f)} · ${c.get(f) || 0}</option>`).join('')}</select>`; }
+    return `<label for="frSel">관점</label><select id="frSel"><option value="">모든 관계</option>${[...frameInfo.keys()].filter(f => c.has(f) || f === S.nearFrame).map(f => `<option value="${esc(f)}" ${S.nearFrame === f ? 'selected' : ''}>${esc(f)} · ${c.get(f) || 0}</option>`).join('')}</select>`; }
   return ''; }
 function goPath(id){ S.path = id; S.root = null; S.view = 'order'; const p = pathList.find(p => p.id === id); if (p) p.ids.forEach(x => (nodeDiscs.get(x) || []).forEach(d => S.discs.add(d))); }
 
@@ -663,7 +686,7 @@ function renderCrumbs(){
   if (S.view === 'curriculum'){ parts.push(['mode:curriculum', '학습 경로']); if (S.target && byId.has(S.target)){ const op = S.curFor === S.target && S.curOpen && S.curOpen.length ? S.curOpen[S.curOpen.length - 1] : null, opName = op ? (byId.has(op) ? byId.get(op).name : (metroData().segs.find(x => x.key === op) || {}).name) : null; parts.push([op ? 'cur:0' : '', byId.get(S.target).name + ' 경로']); if (opName) parts.push(['', opName]); } }
   else if (S.view === 'near'){ parts.push(['mode:near', '지식 반경']); if (S.near && byId.has(S.near)) parts.push(['', byId.get(S.near).name]); }
   else if (S.view === 'pick'){ parts.push(['mode:pick', '전공 지형도']); if (S.college && byId.has(S.college)) parts.push(['', byId.get(S.college).name]); }
-  else if (S.view === 'frame' && (S.frameScope === 'all' || !S.discs.size)){ parts.push(['', '관계 틀']); if (S.frame) parts.push(['', S.frame]); }
+  else if (S.view === 'frame' && (S.frameScope === 'all' || !S.discs.size)){ parts.push(['', '관점']); if (S.frame) parts.push(['', S.frame]); }
   else if (S.view !== 'home'){ parts.push(['mode:pick', '전공 지형도']);
     const focus = S.sel || S.root;
     const ownAll = S.major && [...S.discs].every(d => majorDiscs(S.major).includes(d));
@@ -684,10 +707,10 @@ $('#crumbs').addEventListener('click', ev => { const b = ev.target.closest('butt
 function enter(id){
   const n = byId.get(id); S.q = null;
   if (n.kind === '단과대학'){ S.view = 'pick'; S.college = id; S.sel = null; S.root = null; return; }
-  if (n.kind === '전공'){ S.college = parentOf(id); S.open = new Set(); S.major = id; S.sel = null; S.root = null; S.path = null; const ds = majorDiscs(id); if (ds.length){ S.discs = new Set(ds); ds.forEach(d => S.open.add(d)); } S.view = 'tree'; return; }
+  if (n.kind === '전공'){ S.college = parentOf(id); S.open = new Set(); S.major = id; S.sel = null; S.root = null; S.path = null; const ds = majorDiscs(id); if (ds.length){ S.discs = new Set(ds); ds.forEach(d => S.open.add(d)); } S.view = ds.length === 1 ? 'order' : 'tree'; return; }
   if (n.kind === '강의'){ S.major = majorOf(id); S.root = id; S.sel = id; S.path = null; S.open = new Set([id]); S.view = 'tree'; const ds = majorDiscs(S.major); if (ds.length) S.discs = new Set(ds); return; }
   S.sel = id; S.open = new Set([id]);
-  if (n.kind === '학문'){ S.discs = new Set([id]); S.root = null; S.path = null; S.sel = null; } else S.root = id;
+  if (n.kind === '학문'){ S.discs = new Set([id]); S.root = null; S.path = null; S.sel = null; S.view = 'order'; return; } else S.root = id;
   if (S.view === 'home') S.view = 'tree';
 }
 
@@ -1133,7 +1156,7 @@ function guideHTML(){
   const sec = (id, h, a, b, flip) => `<section class="gsec rv ${flip ? 'flip' : ''}">${KW(h, a, b)}<div class="demo" id="${id}"><div class="dv"></div><div class="gcur" aria-hidden="true"></div></div></section>`;
   return `<div class="gwrap">`
     + sec('gShapes', '노드 모양', '모양과 색으로 종류와 학문을 구분합니다.', '크기와 점선으로 연결 수와 후보를 표시합니다.')
-    + sec('gViews', '관점 전환', '구조, 순서, 시간, 인물, 장소, 관계 틀로 봅니다.', '같은 학문도 관점마다 다르게 보입니다.', true)
+    + sec('gViews', '관점 전환', '배우는 순서, 구조, 학문사, 인물, 장소, 관점으로 봅니다.', '같은 학문도 관점마다 다르게 보입니다.', true)
     + sec('gOverlay', '학문 겹쳐 보기', '여러 학과를 한 지도에 함께 놓습니다.', '같은 시대를 학문별로 나란히 비교하세요.')
     + sec('gRoute', '학습 경로', '목표 개념까지 필요한 개념을 모읍니다.', '먼저 알아야 할 것부터 차례로 배우세요.', true)
     + sec('gNear', '지식 반경', '관심 개념을 가운데에 놓고 시작합니다.', '가까운 개념부터 넓혀 가며 살펴보세요.') + `</div>`;
@@ -1153,7 +1176,7 @@ function footHTML(){
     <path d="M1110 30c-10 0-17 7.5-17 16.5 0 12.5 17 28.5 17 28.5s17-16 17-28.5C1127 37.5 1120 30 1110 30z" fill="#e5484d"/><circle cx="1110" cy="46" r="6" fill="#fff"/></svg></div>
     <footer class="gfoot"><div class="gbrand">${LOGO_SVG}<b>Academic Exploration Map</b><span>학문탐색 지도</span></div>
       <div class="gcol"><h4>기능</h4>${MODES.map(([k, t]) => `<button data-go-mode="${k}">${t}</button>`).join('')}</div>
-      <div class="gcol"><h4>자료</h4><a href="${NOTION_URL}" target="_blank" rel="noopener">소개</a><button data-gopen="openPlug">플러그인</button><button data-gopen="openDb">데이터베이스</button></div>
+      <div class="gcol"><h4>자료</h4><button data-about="intro">소개</button><button data-about="people">만든 사람들</button><button data-gopen="openPlug">플러그인</button><button data-gopen="openDb">데이터베이스</button></div>
       <div class="gcol"><h4>만든 곳</h4><span>서울대학교 LnL 학생자율세미나</span><span>「학문탐색 지도 만들기」</span><span>2026년 2학기</span></div>
       <div class="gcopy">© 2026 학문탐색 지도</div></footer>`;
 }
@@ -1161,7 +1184,7 @@ function bindGuide(){
   $('#home').querySelector('.seg')?.addEventListener('click', ev => { const b = ev.target.closest('[data-show]'); if (!b || b.dataset.show === (G.mode || 'pick')) return;
     G.mode = b.dataset.show; $('#home').querySelectorAll('[data-show]').forEach(x => x.setAttribute('aria-selected', x === b)); const cur = $('#gShow .gcur'); cur && cur.classList.remove('show'); SCENES.gShow.reset(); });
   $('#home').querySelector('[data-start]')?.addEventListener('click', ev => { ev.preventDefault(); $('#start').scrollIntoView({behavior: 'smooth', block: 'start'}); });
-  $('#home').querySelector('.gfoot')?.addEventListener('click', ev => { const b = ev.target.closest('[data-gopen]'); if (b) $('#' + b.dataset.gopen).click(); });
+  $('#home').querySelector('.gfoot')?.addEventListener('click', ev => { const a = ev.target.closest('[data-about]'); if (a){ openAbout(a.dataset.about); return; } const b = ev.target.closest('[data-gopen]'); if (b) $('#' + b.dataset.gopen).click(); });
 }
 // 여러 학문을 한 지도에: 학문 id 목록으로 들어갑니다
 function overlayEnter(ids, view){
@@ -1305,7 +1328,7 @@ function stage(n){ const k = kindInfo.get(n.kind); return k && k.depth ? `${k.de
 function kicker(n){   if (n.kind === '강의') return [n.requirement, n.course_code || '번호 미확인'].filter(Boolean).join(' · ');
   if (n.kind === '그룹') { const k = hierKids(n.id).length; return k ? `묶음 · ${k}개` : '묶음'; }
   if (n.kind === '하위분야' || n.kind === '학문' || n.kind === '단원') return n.kdc ? `KDC ${n.kdc}` : '';
-  const x = (srcOf.get(n.id) || []).find(x => x.section); if (x){ const b = x.source_id === 'm:analysis2011' ? '해석' : x.source_id === 'm:friedberg' ? '선형' : ''; return `${b} ${x.section.replace(/^A:/, '')}`.trim(); }
+  const x = (srcOf.get(n.id) || []).find(x => x.section); if (x){ const so = srcById.get(x.source_id); if (so?.short) return `${so.short.split(' ')[0]} ${x.section}장`; const b = x.source_id === 'm:analysis2011' ? '해석' : x.source_id === 'm:friedberg' ? '선형' : ''; return `${b} ${x.section.replace(/^A:/, '')}`.trim(); }
   return n.kind; }
 // 세미나원 학습 지도의 설명·교재 범위·관련 절·두 교재의 연결 (원문 그대로)
 function mNotes(n){
@@ -1330,7 +1353,7 @@ function metaLine(n, isC){
 }
 // 출처: 교재는 「교재 – 절」, 나머지는 자료 이름만
 const BOOK_SHORT = {'m:friedberg': '프리드버그 선형대수학 (5판)', 'm:analysis2011': '해석개론 (제2개정판)'};
-function secLabel(sid, sec){ const t = ((DB.sec_titles || {})[sid] || {})[sec]; return sec.replace(/^A:/, '') + (t ? ' ' + t : sid === 'm:friedberg' ? '절' : ''); }
+function secLabel(sid, sec){ const t = ((DB.sec_titles || {})[sid] || {})[sec]; if (srcById.get(sid)?.short) return `${sec}장${t ? ' ' + t : ''}`; return sec.replace(/^A:/, '') + (t ? ' ' + t : sid === 'm:friedberg' ? '절' : ''); }
 function srcList(n){
   const by = new Map();
   for (const x of [...(srcOf.get(n.id) || []), ...(n.rel_secs || []).map(([source_id, section]) => ({source_id, section}))]){
@@ -1339,7 +1362,7 @@ function srcList(n){
     if (x.section && !by.get(x.source_id).includes(x.section)) by.get(x.source_id).push(x.section);
   }
   if ((srcOf.get(n.id) || []).some(x => x.source_id === 'seminar:math')) by.set('seminar:math', []);
-  const rows = [...by].map(([sid, secs]) => { const so = srcById.get(sid); if (!so) return null; const book = BOOK_SHORT[sid] || (so.kind === '교재' ? so.title : null);
+  const rows = [...by].map(([sid, secs]) => { const so = srcById.get(sid); if (!so) return null; const book = BOOK_SHORT[sid] || so.short || (so.kind === '교재' ? so.title : null);
     const t0 = so.title.replace(/\s*[(（][^)）]*[)）]?\s*$/, '');
     const name = book || (sid === 'seminar:math' ? '세미나원 「선형대수·해석학·집합론 학습 지도」' : t0.length > 90 ? t0.slice(0, 90) + '…' : t0);
     const sec = book ? secs.sort(secCmp).map(x => secLabel(sid, x)).join(' · ') : '';
@@ -1390,14 +1413,14 @@ function drawCards(L){
   const ids = Object.keys(pos);
   const ng = root.append('g').selectAll('g').data(ids.map(id => byId.get(id)), n => n.id).join('g')
     .attr('transform', n => `translate(${pos[n.id].x},${pos[n.id].y})`).style('cursor', 'pointer')
-    .attr('opacity', n => L.tree ? ((S.q && !qHit(n, S.q)) || (nb && isConcept(n) && !nb.has(n.id)) ? .38 : n.id !== S.sel && deepInGroup(n.id) ? .45 : 1) : nb && !nb.has(n.id) ? .22 : L.rest && L.rest.has(n.id) ? .6 : 1)
+    .attr('opacity', n => GHOST.has(n.id) && n.id !== S.sel ? .5 : L.tree ? ((S.q && !qHit(n, S.q)) || (nb && isConcept(n) && !nb.has(n.id)) ? .38 : n.id !== S.sel && deepInGroup(n.id) ? .45 : 1) : nb && !nb.has(n.id) ? .22 : L.rest && L.rest.has(n.id) ? .6 : 1)
     .on('click', (ev, n) => { ev.stopPropagation(); const k = L.kids ? L.kids(n.id) : 0; if (k) toggleOpen(n.id); S.sel = n.id; if (L.tree) update(false, !!k); else update(!!k); })
     .on('dblclick', (ev, n) => { ev.stopPropagation(); if (S.view === 'curriculum'){ if (L.drill && L.drill(n.id)){ S.curPath = [...(S.curPath || []), n.id]; S.sel = null; } else { S.target = n.id; S.sel = n.id; } } else enter(n.id); update(true); });
   ng.each(function(n){ const g = d3.select(this), sel = n.id === S.sel || (S.view === 'curriculum' && n.id === S.target), col = cardColor(n), struct = STRUCT.has(n.kind);
     g.append('rect').attr('width', CW).attr('height', CH).attr('rx', struct ? 16 : 12).style('fill', sel ? 'var(--cardsel)' : struct ? 'var(--card2)' : 'var(--card)')
       .style('stroke', sel ? 'var(--csel)' : L.goal && L.goal(n.id) ? '#e5484d' : n.tier === '선택' ? '#bc8a43' : n.tier === '확장' ? '#5f9d8d' : 'var(--cstroke)').attr('stroke-width', sel || (L.goal && L.goal(n.id)) ? 2.6 : 1.4).attr('stroke-dasharray', n.tier === '선택' && !L.goal ? '6 4' : n.kind === '강의' && n.status !== '확정' ? '4 3' : null);
     g.append('rect').attr('x', 0).attr('y', 14).attr('width', n.requirement === '전공필수' ? 7 : 4).attr('height', CH - 28).attr('rx', 2).attr('fill', col);
-    g.append('text').attr('class', 'card-k').attr('x', 14).attr('y', 19).style('fill', `color-mix(in srgb, ${col} 72%, var(--ink))`).text((L.num && L.num.get(n.id) ? L.num.get(n.id) + ' · ' : '') + kicker(n));
+    g.append('text').attr('class', 'card-k').attr('x', 14).attr('y', 19).style('fill', `color-mix(in srgb, ${col} 72%, var(--ink))`).text((L.num && L.num.get(n.id) ? L.num.get(n.id) + ' · ' : '') + (GHOST.has(n.id) ? ((nodeDiscs.get(n.id) || []).map(d => byId.get(d).name)[0] || '다른 학문') : kicker(n)));
     wrapText(n.name).forEach((ln, j) => g.append('text').attr('class', 'card-t').attr('x', 14).attr('y', 42 + j * 19).text(ln));
     const k = L.kids ? L.kids(n.id) : 0;
     const bd = !k && L.badge ? L.badge(n.id) : 0;
@@ -1420,6 +1443,7 @@ function fit(pos, ids, card){
 // 가로(메인)는 시간순 또는 선후관계, 세로(보조)는 행으로 압축해서 나눈다
 function rowValue(id, Y){
   const n = byId.get(id), first = (t, from = id) => { const e = outE.get(from).find(e => e.type === t); return e ? byId.get(e.target_id) : null; };
+  if (GHOST.has(id)) return GHOST_ROW;
   if (Y === 'none') return '전체';
   if (Y === 'kind') return n.kind;
   if (Y === 'discipline'){ const d = (nodeDiscs.get(id) || [])[0]; return d ? byId.get(d).name : '학문 없음'; }
@@ -1476,7 +1500,7 @@ function axis(set, X){
   const rows = d3.group(placed, id => rowValue(id, Y));
   const isNone = r => /없음$/.test(r);
   const rowDisc = r => { const d = (nodeDiscs.get(rows.get(r)[0]) || [])[0]; return d ? byId.get(d).name : '힣'; };
-  const order = [...rows.keys()].sort((a, b) => isNone(a) - isNone(b) || (S.discs.size > 1 ? rowDisc(a).localeCompare(rowDisc(b)) : 0) || rows.get(b).length - rows.get(a).length || a.localeCompare(b));
+  const order = [...rows.keys()].sort((a, b) => (b === GHOST_ROW) - (a === GHOST_ROW) || isNone(a) - isNone(b) || (S.discs.size > 1 ? rowDisc(a).localeCompare(rowDisc(b)) : 0) || rows.get(b).length - rows.get(a).length || a.localeCompare(b));
   if (Y === 'place'){ const lng = r => { const p = DB.nodes.find(n => n.kind === '공간' && n.name === r); return p && p.lng != null ? p.lng : 999; }; order.sort((a, b) => lng(a) - lng(b)); }
   if (Y === 'person'){ const yr = r => { const p = DB.nodes.find(n => n.kind === '인물' && n.name === r); return p ? (p.year ?? 9999) : 99999; }; order.sort((a, b) => yr(a) - yr(b)); }
   const pos = {}, bands = []; let y = 0;
@@ -1505,7 +1529,7 @@ function axis(set, X){
   };
   const yName = YAXES.find(a => a[0] === Y)[1];
   if (CARD) return {card: true, pos, pairs: links.map(e => cardPair(e)).filter(Boolean), bands: bands.map(([r, by], i) => ({label: r, y: by, h: (bands[i + 1] ? bands[i + 1][1] : y) - by - 30})), width, rest: new Set(rest), kids: id => hierKids(id).length,
-    note: `가로는 배울 순서(왼쪽이 먼저), 세로는 ${YAXES.find(a => a[0] === Y)[1]}. 카드를 누르면 한 단계씩 펼쳐집니다.`};
+    note: `가로는 배울 순서(왼쪽이 먼저), 세로는 ${YAXES.find(a => a[0] === Y)[1]}입니다. ${GHOST.size ? '맨 위 옅은 카드는 다른 학문에서 먼저 배울 개념입니다.' : '카드를 누르면 한 단계씩 펼쳐집니다.'}`};
   if (spans.size){ const xe = d3.max([...spans.values()], ([, e]) => xAt(col['y' + e])); pos.__spanR = {x: xe + 20, y: 0}; }
   if (eras.length) pos.__eraTop = {x: 0, y: -66 - 26 * Math.min(4, eras.filter(x => x.ds.length).length) - 10};
   return {pos, links, under, faded: new Set(rest), kids: id => hierKids(id).length,
@@ -1850,7 +1874,7 @@ const layouts = {
   },
   near(){
     if (S.nearFrame){ const F = frameGraph(S.nearFrame, null, S.near, 2);
-      if (!F.n) return {pos:{[S.near]: {x: 0, y: 0}}, links:[], always: () => true, note:`이 개념에는 아직 「${S.nearFrame}」 관계가 없습니다. 읽는 틀을 「모든 관계」로 돌려 보세요.`};
+      if (!F.n) return {pos:{[S.near]: {x: 0, y: 0}}, links:[], always: () => true, note:`이 개념에는 아직 「${S.nearFrame}」 관계가 없습니다. 관점을 「모든 관계」로 돌려 보세요.`};
       return {...F, note: `가운데 개념에서 「${S.nearFrame}」 관계로 두 다리까지 이은 사슬입니다. ` + F.note}; }
     const c = S.near, pos = {}, isC = id => { const n = byId.get(id); return n && !META_KINDS.has(n.kind) && !ACAD.has(n.kind) && !STRUCT.has(n.kind) && (S.research || n.level !== '연구'); };
     const nbrs = id => { const m = new Map(); for (const e of [...(outE.get(id) || []), ...(inE.get(id) || [])]){ if (e.type === '구성원' || e.type === '다룬다') continue; const o = e.source_id === id ? e.target_id : e.source_id; if (o !== id && isC(o)) m.set(o, e); } return m; };
@@ -2022,13 +2046,29 @@ $('#cSample').onclick = () => { store.set('amap.supabase', null); start(SAMPLE, 
 $('#cSave').onclick = async () => { const url = $('#cUrl').value.trim(), key = $('#cKey').value.trim(); $('#cMsg').textContent = '불러오는 중';
   try { const d = await fromSupabase(url, key); store.set('amap.supabase', {url, key}); start(d, 'Supabase'); $('#conn').close(); }
   catch (e){ $('#cMsg').textContent = '연결하지 못했다: ' + e.message; } };
-function renderGuide(){
+const GITHUB_URL = 'https://github.com/skadmstjr/Academic-Exploration-Mapping_Prototype';
+const PEOPLE = [['구재윤'], ['김수현'], ['김시윤'], ['김진서'], ['박시현'], ['박재영'], ['성민찬'], ['옥유준'], ['이은우'], ['정진서']];
+function openAbout(tab){ $('#aboutPop').hidden = true; $('#openGuide').setAttribute('aria-expanded', 'false'); renderGuide(tab); if (!$('#guide').open) $('#guide').showModal(); }
+function renderGuide(tab = 'intro'){
+  document.querySelectorAll('#guide [data-gtab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.gtab === tab)));
+  if (tab === 'people'){
+    $('#guideBody').innerHTML = `<p class="muted">2026-2 LnL 학생자율세미나 「학문탐색 지도 만들기」 · 거주와 배움 (014)</p>
+      <div class="ppl"><div><span>지도교수</span><b>이현웅</b><em>서울대학교 교육학과</em></div><div><span>개설책임 · 기획과 개발</span><b>남은석</b><em>조경·지역시스템공학부</em></div></div>
+      <h4>세미나원</h4><div class="ppl small">${PEOPLE.map(([n]) => `<div><b>${esc(n)}</b></div>`).join('')}</div>
+      <p class="muted" style="margin-top:14px">세미나원의 학문 해독 보고서와 「선형대수·해석학·집합론 학습 지도」가 이 지도의 뼈대가 되었습니다.</p>`;
+    return; }
   const fam = t => (FAMILY[famKey(t)] || ['#888'])[0];
-  $('#guideBody').innerHTML = `<p><b>학문탐색 지도</b>는 낯선 학문을 지도처럼 탐색하게 돕습니다. 범위는 학부 전공 수준까지입니다.</p>
-    <ul>${MODES.map(([, t, d]) => `<li><b>${t}</b>: ${d}</li>`).join('')}</ul>
-    <p style="margin-top:16px"><b>이 지도가 주장하는 것과 주장하지 않는 것</b></p>
-    <p>화살표는 <b>제안된 학습 순서</b>다. 모든 화살표가 논리적으로 꼭 필요한 선행 조건은 아닙니다. 선후관계·커리큘럼 보기에서 가로는 배울 순서이고, 세로 위치는 경로나 분야를 나눌 뿐 추상성이나 우열을 뜻하지 않습니다. 간격은 학습 시간이 아닙니다.</p>
-    <p><b>범위</b>: 핵심은 입문 경로에 필요한 것, 확장은 다른 분과로 넓히는 것, 선택은 건너뛰어도 핵심 경로가 끊기지 않는 것입니다. 연구 수준(대학원 연구·논문)은 플러그인 층이라 기본 화면에서 숨깁니다.</p>
+  const cs = DB.nodes.filter(n => isConcept(n)).length, ds = DB.nodes.filter(n => n.kind === '학문').length;
+  $('#guideBody').innerHTML = `<p><b>학문탐색 지도</b>는 학문 분야를 처음 접하는 대학생이 그 학문의 구조를 한눈에 파악하도록 돕는 웹 지도입니다. 범위는 학부 전공 수준까지입니다.</p>
+    <h4>할 수 있는 것</h4><ul>${MODES.map(([, t, d]) => `<li><b>${t}</b>: ${d}</li>`).join('')}</ul>
+    <h4>지도를 읽는 법</h4>
+    <p>화살표는 <b>제안된 학습 순서</b>입니다. 모든 화살표가 논리적으로 꼭 필요한 선행 조건은 아닙니다. 배우는 순서 보기에서 가로는 배울 순서이고, 세로 위치는 분야를 나눌 뿐 우열을 뜻하지 않습니다.</p>
+    <p>모든 개념과 관계는 하나의 지도로 이어져 있고, 학문별 보기는 그중 한 학문만 골라 보는 필터입니다. 다른 학문과 이어진 관계는 옅게 함께 보입니다.</p>
+    <p>핵심은 입문 경로에 필요한 것, 확장은 다른 분야로 넓히는 것, 선택은 건너뛰어도 핵심 경로가 끊기지 않는 것입니다. 점선으로 표시된 것은 아직 사람이 확인하지 않은 후보입니다.</p>
+    <h4>데이터</h4>
+    <p>학문 ${ds}개, 개념 ${cs.toLocaleString()}개, 관계 ${DB.edges.length.toLocaleString()}개를 담고 있습니다. 서울대학교 교과과정, 분야별 표준 교재의 목차, 세미나원의 학문 해독을 바탕으로 만들었고, 개념마다 근거가 된 교재와 단원을 출처로 남깁니다.</p>
+    <p><a href="${NOTION_URL}" target="_blank" rel="noopener">연구·설계 기록 (노션) ↗</a> · <a href="${GITHUB_URL}" target="_blank" rel="noopener">소스와 데이터 (깃허브) ↗</a></p>
+    <details class="adv"><summary>표기법 자세히 보기</summary>
     <p><b>단계</b>: ${[...kindInfo.values()].filter(k => k.depth).sort((a, b) => a.depth - b.depth).reduce((m, k) => (m.set(k.depth, [...(m.get(k.depth) || []), k]), m), new Map()).size ? [...[...kindInfo.values()].filter(k => k.depth).reduce((m, k) => (m.set(k.depth, m.get(k.depth) || k.depth_name), m), new Map())].sort((a, b) => a[0] - b[0]).map(([d, nm]) => `${d}단계 ${nm}`).join(' → ') : ''}. 상위 링크는 위 단계로만 걸리고, 단계를 건너뛸 수는 있습니다.</p>
     <p><b>노드 모양</b>: 사각형 학문·하위분야, 원 개념, 겹원 묶음, 마름모 방법, 둥근 사각형 문제, 검은 점 인물, 삼각형 공간, 책 저작. 크기는 연결 수, 색은 소속 학문. 점선 테두리는 선택, 얇은 테두리는 확장입니다. 노드 위 +숫자는 접혀 있는 하위 개수입니다.</p>
     <p><b>간선 등급</b>: 실선은 권장, 점선은 확장, 갈색은 교재·분과를 넘는 연결입니다. 회색 점선은 접힌 묶음 안쪽의 연결을 모은 것입니다.</p>
@@ -2036,7 +2076,7 @@ function renderGuide(){
     <table><thead><tr><th>간선 종류</th><th>가족</th><th>뜻</th></tr></thead><tbody>${DB.edge_types.map(t => `<tr><td><span style="color:${fam(t)};font-weight:700">${esc(t.name)}</span></td><td>${esc(t.family + (t.grp ? ' · ' + t.grp : ''))}</td><td>${esc(t.description || '')}</td></tr>`).join('')}</tbody></table>
     ${(DB.frames || []).length ? `<p style="margin-top:14px"><b>역할 틀</b>: 간선을 어떤 장면으로 읽을지 정합니다. 간선 하나에 여러 틀이 붙을 수 있고, 상세 목록에 상대 노드의 역할로 보입니다.</p>
     <table><thead><tr><th>틀</th><th>어울리는 종류</th><th>근거</th></tr></thead><tbody>${DB.frames.map(f => `<tr><td><b>${esc(f.name)}</b></td><td>${esc((f.fit_types || []).join(', '))}</td><td>${esc(f.basis || '')}</td></tr>`).join('')}</tbody></table>` : ''}
-    <p style="margin-top:14px"><b>출처</b></p><ul>${DB.sources.map(x => `<li>${esc(x.title)}${x.detail ? `<br><span class="muted">${esc(x.detail)}</span>` : ''}</li>`).join('') || '<li class="muted">등록된 출처 없음</li>'}</ul>`;
+    <p style="margin-top:14px"><b>출처</b></p><ul>${DB.sources.map(x => `<li>${esc(x.title)}${x.detail ? `<br><span class="muted">${esc(x.detail)}</span>` : ''}</li>`).join('') || '<li class="muted">등록된 출처 없음</li>'}</ul></details>`;
 }
 function renderIndex(){
   const v = $('#ciQ').value.trim().toLowerCase();
@@ -2048,10 +2088,16 @@ $('#navBack').onclick = goBack;
 document.addEventListener('keydown', ev => { if (ev.target.closest('input,textarea,select,[contenteditable]') || document.querySelector('dialog[open]')) return;
   if (ev.key === 'Backspace' || (ev.altKey && ev.key === 'ArrowLeft')){ if (NAV.length && S.view !== 'home'){ ev.preventDefault(); goBack(); } } });
 $('#goHome').onclick = () => { S = {...S, view: 'home', root: null, sel: null}; update(true); };
-const PLUGINS = [['research', '연구 수준', '대학원·연구 단계 개념을 지도에 더합니다.'], ['eras', '시대사조 띠', '시간 흐름 보기 위에 시대와 사조를 띠로 깝니다.'], ['showMeta', '인물·장소·저작 노드', '전공 지형도에 인물·장소·저작도 노드로 섞습니다.'],
+$('#openGuide').onclick = ev => { ev.stopPropagation(); const p = $('#aboutPop'); p.hidden = !p.hidden; $('#openGuide').setAttribute('aria-expanded', String(!p.hidden)); };
+$('#aboutPop').addEventListener('click', ev => { const b = ev.target.closest('[data-about]'); if (b) openAbout(b.dataset.about); });
+document.addEventListener('click', ev => { if (!ev.target.closest('#aboutMenu')){ $('#aboutPop').hidden = true; $('#openGuide').setAttribute('aria-expanded', 'false'); } });
+$('#guide').addEventListener('click', ev => { const b = ev.target.closest('[data-gtab]'); if (b) renderGuide(b.dataset.gtab); });
+const PLUGINS = [['research', '연구 수준', '대학원·연구 단계 개념을 지도에 더합니다.'], ['eras', '시대사조 띠', '학문사 보기 위에 시대와 사조를 띠로 깝니다.'], ['showMeta', '인물·장소·저작 노드', '전공 지형도에 인물·장소·저작도 노드로 섞습니다.'],
   [null, '산업 연결', '이 개념이 어디에 쓰이는지 보여 줍니다. 준비 중입니다.'], [null, '미해결 문제', '실용화를 막는 병목과 그 병목에 걸린 개념을 보여 줍니다. 준비 중입니다.']];
-const renderPlug = () => { $('#plugList').innerHTML = PLUGINS.map(([k, t, d]) => `<label class="row plug"><input type="checkbox" ${k ? `data-plug="${k}" ${S[k] ? 'checked' : ''}` : 'disabled'}><span><b>${esc(t)}</b><br><span class="muted">${esc(d)}</span></span></label>`).join(''); };
-$('#plugList').addEventListener('change', ev => { const k = ev.target.dataset.plug; if (k){ S[k] = ev.target.checked; update(true); } });
+const renderPlug = () => { $('#plugList').innerHTML = PLUGINS.map(([k, t, d]) => k
+    ? `<button class="pcard" data-plug="${k}" role="switch" aria-checked="${!!S[k]}"><span class="pt"><b>${esc(t)}</b><span>${esc(d)}</span></span><span class="sw" aria-hidden="true"><i></i></span></button>`
+    : `<div class="pcard off"><span class="pt"><b>${esc(t)}</b><span>${esc(d.replace(/ 준비 중입니다\.$/, ''))}</span></span><span class="soon">준비 중</span></div>`).join(''); };
+$('#plugList').addEventListener('click', ev => { const b = ev.target.closest('[data-plug]'); if (!b) return; const k = b.dataset.plug; S[k] = !S[k]; b.setAttribute('aria-checked', String(S[k])); update(true); });
 $('#openPlug').onclick = () => { renderPlug(); $('#plug').showModal(); };
 $('#openDb').onclick = () => { const majors = DB.nodes.filter(n => n.kind === '전공'), concepts = DB.nodes.filter(n => !STRUCT.has(n.kind) && !META_KINDS.has(n.kind) && !ACAD.has(n.kind) && n.kind !== '시대');
   $('#dbStats').innerHTML = `<p class="muted">데이터가 있는 학과 ${majors.filter(m => majorDisc(m.id)).length}/${majors.length} · 개념 ${concepts.length}개 · 간선 ${DB.edges.length}개 · 출처 ${DB.sources.length}개</p>`; $('#db').showModal(); };
