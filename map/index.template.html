@@ -634,12 +634,17 @@ function overlayControl(){
 const curConcept = () => { const c = S.view === 'curriculum' ? S.target : S.view === 'near' ? S.near : S.sel; return c && isConcept(byId.get(c)) ? c : null; };
 function modeSwitch(){ if (S.view === 'home') return ''; const cur = S.view === 'curriculum' ? 'curriculum' : S.view === 'near' ? 'near' : 'pick';
   return `<div class="mseg" role="group" aria-label="보기">${MODES.map(([k, t]) => `<button data-msw="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`; }
+// 검색한 분야·단원·묶음을 어떻게 볼지: 그 안만 보기, 또는 학문 전체 안에서 어디에 있는지 보기
+const SCOPE_KINDS = new Set(['하위분야', '단원', '그룹']);
+function scopeCtl(){ const sc = S.scope && byId.get(S.scope); if (!sc || !SCOPE_KINDS.has(sc.kind) || !['tree', 'network', 'order', 'time'].includes(S.view) || S.path) return '';
+  const d = (nodeDiscs.get(sc.id) || [])[0], dn = (d && byId.get(d)?.name) || '전체', inside = S.root === sc.id;
+  return `<div class="mseg" role="group" aria-label="보는 범위"><button data-scope="in" aria-pressed="${inside}">${esc(sc.name)} 안만 보기</button><button data-scope="where" aria-pressed="${!inside}">${esc(dn)} 안에서 위치 보기</button></div>`; }
 function renderBar(){
   const rec = recView();
   $('#tabs').innerHTML = TABS.filter(([k]) => (k !== 'major' || S.major) && (k !== 'order' || S.discs.size === 1 || S.view === 'order')).map(([k, l]) => `<button data-view="${k}" aria-pressed="${S.view === k}" class="${k === rec ? 'rec' : ''}" title="${esc(VIEW_HELP[k])}${k === rec ? ' (이 학문에 추천하는 관점)' : ''}">${l}</button>`).join('');
   const root = S.root && byId.get(S.root), pth = S.path && pathList.find(p => p.id === S.path);
   $('#barx').innerHTML = ((S.view === 'order' || S.view === 'time') && !S.path ? `<label for="axY">세로로 나누기</label><select id="axY">${YAXES.map(([k,l]) => `<option value="${k}" ${S.axisY===k?'selected':''}>${l}</option>`).join('')}</select>` : '')
-    + (root ? `<span class="rootchip"><span>${esc(root.name)} 안만 보는 중</span><button data-act="clearRoot" aria-label="범위 해제">×</button></span>` : '')
+    + (scopeCtl() || (root ? `<span class="rootchip"><span>${esc(root.name)} 안만 보는 중</span><button data-act="clearRoot" aria-label="범위 해제">×</button></span>` : ''))
     + (pth ? `<span class="rootchip"><span>경로: ${esc(pth.name)}</span><button data-act="clearPath" aria-label="경로 해제">×</button></span>` : '')
     + (SURVEY.has(S.view) && S.discs.size && !S.root && !S.path ? overlayControl() : '')
     + (S.q && !S.root && !S.path ? `<span class="rootchip"><span>「${esc(S.q)}」 들어간 것만 보는 중</span><button data-act="clearQ" aria-label="검색 해제">×</button></span>` : '')
@@ -656,12 +661,16 @@ $('#tabs').addEventListener('click', ev => { const b = ev.target.closest('[data-
 $('#barx').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return;
   if (b.dataset.addd){ S.discs.add(b.dataset.addd); S.open.add(b.dataset.addd); S.sel = null; update(true); return; }
   if (b.dataset.rmd){ S.discs.delete(b.dataset.rmd); S.open.delete(b.dataset.rmd); S.sel = null; if (S.discs.size === 1){ const d = [...S.discs][0], m = discMajor(d) && byId.get(discMajor(d)); if (m){ S.major = m.id; S.college = parentOf(m.id); } } update(true); return; }
+  if (b.dataset.scope){ const id = S.scope, d = (nodeDiscs.get(id) || [])[0]; S.sel = id;
+    if (b.dataset.scope === 'in'){ S.root = id; S.open.add(id); }
+    else { S.root = null; if (d){ S.discs = new Set([d]); S.open.add(d); } openPath(id); S.open.add(id); if (S.view === 'order') S.view = 'tree'; }
+    update(true); return; }
   if (b.dataset.msw){ const k = b.dataset.msw, c = curConcept();
     if (k === 'pick'){ if (c) focusConcept(c); else if (S.discs.size && S.view !== 'curriculum' && S.view !== 'near'){ S.view = 'tree'; } else { S.view = 'pick'; S.college = null; } }
     else if (k === 'curriculum'){ S.view = 'curriculum'; S.target = c; S.sel = c; }
     else { S.view = 'near'; S.near = c; S.sel = c; }
     update(true); return; }
-  const a = b.dataset.act; if (a === 'clearRoot') S.root = null; if (a === 'clearPath') S.path = null; if (a === 'clearQ'){ S.q = null; S.open = new Set(S.discs); }
+  const a = b.dataset.act; if (a === 'clearRoot'){ S.root = null; S.scope = null; } if (a === 'clearPath') S.path = null; if (a === 'clearQ'){ S.q = null; S.open = new Set(S.discs); }
   if (a === 'newRoute'){ S.target = null; S.sel = null; } if (a === 'newNear'){ S.near = null; S.sel = null; }
   if (a === 'nearHere'){ S.near = S.target; S.sel = S.target; S.view = 'near'; } if (a === 'routeHere'){ S.target = S.near; S.sel = S.near; S.view = 'curriculum'; }
   update(true); });
@@ -2017,6 +2026,7 @@ function searchFilter(q){ const hit = DB.nodes.filter(n => !ACAD.has(n.kind) && 
   S.q = q; S.view = 'tree'; S.root = null; S.path = null; S.sel = null; S.major = null; S.college = null; S.discs = ds.size ? ds : new Set(discs.map(d => d.id)); S.open = new Set(S.discs);
   if (S.discs.size === 1) setMajorFor([...S.discs][0]); }
 function pick(n){
+  S.scope = SCOPE_KINDS.has(n.kind) ? n.id : null;
   if (S.view === 'curriculum'){ S.target = n.id; S.sel = n.id; update(true); return; }
   if (S.view === 'near'){ S.near = n.id; S.sel = n.id; update(true); return; }
   S.q = null;
@@ -2082,6 +2092,7 @@ function renderGuide(tab = 'intro'){
     <h4>지도를 읽는 법</h4>
     <p>화살표는 <b>제안된 학습 순서</b>입니다. 모든 화살표가 논리적으로 꼭 필요한 선행 조건은 아닙니다. 배우는 순서 보기에서 가로는 배울 순서이고, 세로 위치는 분야를 나눌 뿐 우열을 뜻하지 않습니다.</p>
     <p>모든 개념과 관계는 하나의 지도로 이어져 있고, 학문별 보기는 그중 한 학문만 골라 보는 필터입니다. 다른 학문과 이어진 관계는 옅게 함께 보입니다.</p>
+    <p>학문이나 분야를 검색하면 그 안을 보여 주고, 개념을 검색하면 학문 전체 안에서 그 개념이 어디에 있는지 보여 줍니다. 분야를 검색했을 때는 위쪽 단추로 두 보기를 바꿀 수 있습니다.</p>
     <p>핵심은 입문 경로에 필요한 것, 확장은 다른 분야로 넓히는 것, 선택은 건너뛰어도 핵심 경로가 끊기지 않는 것입니다. 점선으로 표시된 것은 아직 사람이 확인하지 않은 후보입니다.</p>
     <h4>데이터</h4>
     <p>학문 ${ds}개, 개념 ${cs.toLocaleString()}개, 관계 ${DB.edges.length.toLocaleString()}개를 담고 있습니다. 서울대학교 교과과정, 분야별 표준 교재의 목차, 세미나원의 학문 해독을 바탕으로 만들었고, 개념마다 근거가 된 교재와 단원을 출처로 남깁니다.</p>

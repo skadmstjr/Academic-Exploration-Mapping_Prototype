@@ -328,11 +328,13 @@ language sql stable as $$
 $$;
 -- 11. 번들 주고받기: 사이트는 export_bundle() 하나로 DB 전체를 읽고, 파일에서 만든 데이터는 load_bundle()로 DB에 넣는다
 --   파일(majors, tocs)에서 빌드한 bundle.json을 넣을 때: select load_bundle(content::jsonb) from http_get('<bundle.json 주소>');
---   load_bundle은 같은 id면 고치고 없으면 더한다(지우지는 않는다). n8n이나 세미나원이 DB에 직접 넣은 행은 그대로 남는다
+--   load_bundle은 같은 id면 고치고 없으면 더하며, 예전에 파일에서 넣었다가 파일에서 빠진 노드·간선은 지운다. n8n이나 세미나원이 DB에 직접 넣은 행은 그대로 남는다
 alter table nodes add column if not exists extra jsonb;      -- 표에 칸이 없는 값(세미나원 설명, 관련 절, 핵심어 등)
 alter table edges add column if not exists extra jsonb;
 alter table frames add column if not exists extra jsonb;
 alter table sources add column if not exists short text;     -- 교재 약칭 (예: 캘리스터 재료과학과 공학 (10판))
+alter table nodes add column if not exists from_file boolean not null default false;   -- 파일(majors, tocs)에서 넣은 행. 파일에서 사라지면 load_bundle이 지운다
+alter table edges add column if not exists from_file boolean not null default false;
 create table if not exists sec_titles (                      -- 교재 장·절 제목
   source_id text not null references sources(id) on update cascade on delete cascade,
   sec text not null,
@@ -374,11 +376,11 @@ begin
   select jsonb_agg(jsonb_build_object('source_id', s.key, 'sec', t.key, 'title', t.value)) into st
     from jsonb_each(coalesce(b->'sec_titles', '{}')) s, jsonb_each_text(s.value) t;
   out := out || jsonb_build_object('node_kinds', _upsert('node_kinds', '{name}', b->'node_kinds'));
-  out := out || jsonb_build_object('nodes', _upsert('nodes', '{id}', b->'nodes'));
+  out := out || jsonb_build_object('nodes', _upsert('nodes', '{id}', (select jsonb_agg(r || '{"from_file": true}') from jsonb_array_elements(b->'nodes') r)));
   out := out || jsonb_build_object('edge_types', _upsert('edge_types', '{name}', et));
   out := out || jsonb_build_object('sources', _upsert('sources', '{id}', b->'sources'));
   out := out || jsonb_build_object('sec_titles', _upsert('sec_titles', '{source_id,sec}', st));
-  out := out || jsonb_build_object('edges', _upsert('edges', '{id}', b->'edges'));
+  out := out || jsonb_build_object('edges', _upsert('edges', '{id}', (select jsonb_agg(r || '{"from_file": true}') from jsonb_array_elements(b->'edges') r)));
   out := out || jsonb_build_object('frames', _upsert('frames', '{name}', b->'frames'));
   out := out || jsonb_build_object('edge_frames', _upsert('edge_frames', '{edge_id,frame}', b->'edge_frames'));
   out := out || jsonb_build_object('discipline_frames', _upsert('discipline_frames', '{discipline_id,frame}', b->'discipline_frames'));
@@ -388,6 +390,11 @@ begin
   out := out || jsonb_build_object('node_sources', _upsert('node_sources', '{node_id,source_id,section}', (select jsonb_agg(r || jsonb_build_object('section', coalesce(r->>'section', ''))) from jsonb_array_elements(b->'node_sources') r)));
   out := out || jsonb_build_object('paths', _upsert('paths', '{id}', b->'paths'));
   out := out || jsonb_build_object('path_nodes', _upsert('path_nodes', '{path_id,ord}', b->'path_nodes'));
+  -- 파일에서 왔다가 파일에서 빠진 행은 지운다. DB에 직접 넣은 행(from_file = false)은 건드리지 않는다
+  with gone as (delete from edges where from_file and id not in (select (r->>'id')::uuid from jsonb_array_elements(b->'edges') r) returning 1)
+    select out || jsonb_build_object('edges_removed', count(*)) into out from gone;
+  with gone as (delete from nodes where from_file and id not in (select (r->>'id')::uuid from jsonb_array_elements(b->'nodes') r) returning 1)
+    select out || jsonb_build_object('nodes_removed', count(*)) into out from gone;
   alter table edges enable trigger edges_check;
   alter table edge_frames enable trigger edge_frames_check;
   return out;
@@ -398,8 +405,8 @@ revoke execute on function load_bundle(jsonb) from public, anon, authenticated;
 create or replace function export_bundle() returns jsonb language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
     'node_kinds', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from node_kinds x),
-    'nodes', (select coalesce(jsonb_agg((to_jsonb(x) - 'extra' - 'created_at') || coalesce(x.extra, '{}')), '[]') from nodes x),
-    'edges', (select coalesce(jsonb_agg((to_jsonb(x) - 'extra' - 'created_at') || coalesce(x.extra, '{}')), '[]') from edges x),
+    'nodes', (select coalesce(jsonb_agg((to_jsonb(x) - 'extra' - 'created_at' - 'from_file') || coalesce(x.extra, '{}')), '[]') from nodes x),
+    'edges', (select coalesce(jsonb_agg((to_jsonb(x) - 'extra' - 'created_at' - 'from_file') || coalesce(x.extra, '{}')), '[]') from edges x),
     'edge_types', (select coalesce(jsonb_agg(to_jsonb(x) order by x.ord), '[]') from edge_types x),
     'frames', (select coalesce(jsonb_agg((to_jsonb(x) - 'extra') || coalesce(x.extra, '{}') order by x.ord), '[]') from frames x),
     'edge_frames', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from edge_frames x),

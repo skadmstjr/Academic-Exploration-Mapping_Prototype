@@ -415,6 +415,13 @@ for _tf in sorted(_glob.glob("tocs/*.py")):
     loc, fcache = {}, {}
     def _field(name):
         if name in fcache: return fcache[name]
+        if "/" in name:   # "분야/단원": 분야 아래 단원을 둔다
+            base, unit = name.split("/", 1); f0 = _field(base)
+            u_ = by_key.get((unit, "단원"))
+            if not u_:
+                u_ = add(unit, "단원", level="학부", status="검토", division_basis=f"{so.get('short') or so['title']} 목차")
+                link_ids(u_["id"], "상위", f0["id"], status="검토", evidence=so["id"], author="자동 생성")
+            u_["_field"] = f0["id"]; fcache[name] = u_; return u_
         fcache[name] = _field0(name); return fcache[name]
     def _field0(name):
         for nm_ in (name, f"{name} ({dname_})"):
@@ -446,6 +453,9 @@ for _tf in sorted(_glob.glob("tocs/*.py")):
                 link_ids(n_["id"], "상위", f_["id"], status="검토", evidence=so["id"], author="자동 생성")
             elif not same:
                 link_ids(n_["id"], "상위", f_["id"], status="후보", evidence=so["id"], author="자동 생성")
+            elif f_.get("_field"):   # 분야에 바로 붙어 있던 개념은 새 단원 아래로 옮긴다
+                for e_ in edges:
+                    if e_["source_id"] == n_["id"] and e_["type"] in ("상위", "구성원") and e_["target_id"] == f_["_field"]: e_["target_id"] = f_["id"]
             for a in als:
                 if a != n_["name"] and a not in n_["aliases"]: n_["aliases"].append(a)
             node_sources.append(dict(node_id=n_["id"], source_id=so["id"], section=str(sec), origin=title))
