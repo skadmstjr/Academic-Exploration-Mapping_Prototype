@@ -405,6 +405,7 @@ let allIds = new Set(), kindInfo = new Map(), lastBase = new Set(), floorOf = ne
 let S = {depth:1, rigor:false, full:new Set(), view:'home', near:null, eras:true, major:null, discs:new Set(), root:null, sel:null, tags:new Set(), confirmed:false, minDeg:0, onlyNb:false, edgeOn:{}, open:new Set(), showMeta:false, axisY:'subfield', adv:new Set(), more:new Set(), tiers:new Set(['핵심','확장','선택']), research:false, route:'direct', path:null, target:null, coreOnly:true};
 
 function index(data){
+  KUP.clear();
   DB = data;
   byId = new Map(data.nodes.map(n => [n.id, n]));
   data.edges = data.edges.filter(e => byId.has(e.source_id) && byId.has(e.target_id));
@@ -509,12 +510,18 @@ function availableTypes(){
 }
 let GHOST = new Set();
 const GHOST_ROW = '다른 학문에서 먼저 배울 것';
+let QIN = new Set(), QBASE = new Set();   // 검색 보기에서 안을 펼쳐 볼 수 있는 노드
 function visible(){
   let base;
   if (S.path){ const p = pathList.find(p => p.id === S.path); base = new Set(p ? p.ids : []); }
   else if (S.root) base = withMeta(desc(S.root));
   else { base = new Set(); for (const d of S.discs) for (const id of members.get(d)) base.add(id); }
-  if (S.q && !S.path && !S.root){ const keep = new Set(); for (const id of base) if (qHit(byId.get(id), S.q)) upChain(id).forEach(x => { if (base.has(x)) keep.add(x); }); base = keep; }
+  QIN = new Set(); QBASE = base;
+  if (S.q && !S.path && !S.root){ const keep = new Set(); for (const id of base) if (qHit(byId.get(id), S.q)) upChain(id).forEach(x => { if (base.has(x)) keep.add(x); });
+    // 검색어가 이름에 든 분야·단원·묶음은 빈 상자로 두지 않고 그 안도 보여 줍니다. 펼친 만큼 더 들어갑니다
+    const st = [...keep].filter(id => STRUCT.has(byId.get(id).kind) && byId.get(id).kind !== '학문' && qHit(byId.get(id), S.q));
+    while (st.length){ const x = st.pop(); QIN.add(x); if (!S.open.has(x)) continue; for (const k of foldKids(x, base).shown) if (!keep.has(k)){ keep.add(k); QIN.add(k); st.push(k); } }
+    base = keep; }
   if (!S.showMeta && S.view !== 'people' && S.view !== 'map') for (const id of [...base]) if (META_KINDS.has(byId.get(id).kind) && id !== S.root) base.delete(id);
   for (const id of [...base]){ const n = byId.get(id); if (id === S.root || id === S.sel) continue;
     if (n.tier && !S.tiers.has(n.tier)) base.delete(id); else if (n.level === '연구' && !S.research) base.delete(id); }
@@ -562,13 +569,19 @@ function foldKids(id, base = lastBase){
   const shown = ks.filter(k => top.has(k) || k === S.sel || S.open.has(k) || (S.q && qHit(byId.get(k), S.q)));
   return {shown, hidden: ks.length - shown.length}; }
 // 보조 소속(다른 학문에서 건너온 개념)은 첫 화면에 끼지 않게 주 소속만 바로 아래로 친다. 강의 아래는 그 강의가 다루는 것이다
-function hierKids(id, base = lastBase){ const kids = inE.get(id).filter(e => e.type === '구성원' && !e.secondary).map(e => e.source_id);
-  if (byId.get(id)?.kind === '강의') for (const e of outE.get(id)) if (coverOf(e)) kids.push(e.target_id);
+// 종류 관계: 같은 분야 안에서 「지도 학습은 기계학습의 한 종류」처럼 이어진 개념은 넓은 개념 아래에 놓습니다
+const KUP = new Map();
+function kindUp(id){ if (KUP.has(id)) return KUP.get(id); const p = parentOf(id);
+  const e = p && (outE.get(id) || []).find(e => e.type === '종류' && e.target_id !== id && parentOf(e.target_id) === p); KUP.set(id, e ? e.target_id : null); return KUP.get(id); }
+function hierKids(id, base = lastBase){ const n = byId.get(id); let kids = inE.get(id).filter(e => e.type === '구성원' && !e.secondary).map(e => e.source_id);
+  if (n?.kind === '강의') for (const e of outE.get(id)) if (coverOf(e)) kids.push(e.target_id);
+  kids = kids.filter(k => !(kindUp(k) && base.has(kindUp(k))));
+  if (n && isConcept(n)) for (const e of inE.get(id) || []) if (e.type === '종류' && kindUp(e.source_id) === id) kids.push(e.source_id);
   return [...new Set(kids.filter(k => base.has(k)))]; }
 // 위로 올라가는 경로: 주 소속 → 그 내용을 다루는 강의 → 보조 소속 순으로 첫 번째를 따라갑니다
 function upChain(id){ const out = []; let p = id, g = 0; while (p && g++ < 30){ out.push(p); const o = outE.get(p) || [];
-  const e = o.find(e => e.type === '구성원' && !e.secondary), c = !e && (inE.get(p) || []).find(coverOf), s2 = !e && !c && o.find(e => e.type === '구성원');
-  p = e ? e.target_id : c ? c.source_id : s2 ? s2.target_id : null; } return out; }
+  const ku = kindUp(p), e = !ku && o.find(e => e.type === '구성원' && !e.secondary), c = !ku && !e && (inE.get(p) || []).find(coverOf), s2 = !ku && !e && !c && o.find(e => e.type === '구성원');
+  p = ku || (e ? e.target_id : c ? c.source_id : s2 ? s2.target_id : null); } return out; }
 // 노드가 보이도록 위쪽 경로만 엽니다. 다른 갈래는 모두 접는다
 function openPath(id){ S.open = new Set(upChain(id).slice(1)); (nodeDiscs.get(id) || []).forEach(d => S.open.add(d)); if (S.root) S.open.add(S.root); }
 // 한 번에 한 갈래만: 펼치면 그 노드와 위쪽 경로만 열어 두고, 접으면 그 아래 열린 것까지 접는다
@@ -1434,7 +1447,7 @@ function drawCards(L){
   const ids = Object.keys(pos);
   const ng = root.append('g').selectAll('g').data(ids.map(id => byId.get(id)), n => n.id).join('g')
     .attr('transform', n => `translate(${pos[n.id].x},${pos[n.id].y})`).style('cursor', 'pointer')
-    .attr('opacity', n => GHOST.has(n.id) && n.id !== S.sel ? .5 : L.tree ? ((S.q && !qHit(n, S.q)) || (nb && isConcept(n) && !nb.has(n.id)) ? .38 : n.id !== S.sel && deepInGroup(n.id) ? .45 : 1) : nb && !nb.has(n.id) ? .22 : L.rest && L.rest.has(n.id) ? .6 : 1)
+    .attr('opacity', n => GHOST.has(n.id) && n.id !== S.sel ? .5 : L.tree ? ((S.q && !qHit(n, S.q) && !QIN.has(n.id)) || (nb && isConcept(n) && !nb.has(n.id)) ? .38 : n.id !== S.sel && deepInGroup(n.id) ? .45 : 1) : nb && !nb.has(n.id) ? .22 : L.rest && L.rest.has(n.id) ? .6 : 1)
     .on('click', (ev, n) => { ev.stopPropagation(); const k = L.kids ? L.kids(n.id) : 0; if (k) toggleOpen(n.id); S.sel = n.id; if (L.tree) update(false, !!k); else update(!!k); })
     .on('dblclick', (ev, n) => { ev.stopPropagation(); if (S.view === 'curriculum'){ if (L.drill && L.drill(n.id)){ S.curPath = [...(S.curPath || []), n.id]; S.sel = null; } else { S.target = n.id; S.sel = n.id; } } else enter(n.id); update(true); });
   ng.each(function(n){ const g = d3.select(this), sel = n.id === S.sel || (S.view === 'curriculum' && n.id === S.target), col = cardColor(n), struct = STRUCT.has(n.kind);
@@ -1447,7 +1460,7 @@ function drawCards(L){
     const bd = !k && L.badge ? L.badge(n.id) : 0;
     if (bd) g.append('text').attr('class', 'card-n').attr('x', CW - 12).attr('y', CH - 9).attr('text-anchor', 'end').text(L.badgeLabel ? L.badgeLabel(bd) : `개념 묶음 ${bd}개`);
     const hid = k && S.open.has(n.id) && L.tree ? foldKids(n.id).hidden : 0;
-    if (k && !S.q) g.append('text').attr('class', 'card-n').attr('x', CW - 12).attr('y', CH - 9).attr('text-anchor', 'end').text(!S.open.has(n.id) ? `${k}개 펼치기 ›` : hid ? `${hid}개 더 보기 ›` : '접기');
+    if (k && (!S.q || QIN.has(n.id))) g.append('text').attr('class', 'card-n').attr('x', CW - 12).attr('y', CH - 9).attr('text-anchor', 'end').text(!S.open.has(n.id) ? `${k}개 펼치기 ›` : hid ? `${hid}개 더 보기 ›` : '접기');
     g.append('title').text(n.name); });
 }
 function fit(pos, ids, card){
@@ -1841,7 +1854,7 @@ const layouts = {
     h.each(d => { if (d.id === '__root') return; pos[d.id] = {x: d.y - (CW + 90), y: d.x}; if (d.parent && d.parent.id !== '__root') pairs.push({a: d.parent.id, b: d.id, e: {grade: '권장', label: ''}}); });
     const colX = d3.group(Object.keys(pos), id => pos[id].x);
     const cols = [...colX].map(([x, list]) => { const ds = d3.rollups(list, v => v.length, id => stage(byId.get(id)) || byId.get(id).kind).sort((a, b) => b[1] - a[1]); return {label: ds[0][0], x: +x, y: d3.min(list, id => pos[id].y)}; });
-    return {card: true, tree: true, pos, pairs, cols, kids: id => hierKids(id).length, note: `카드를 누르면 오른쪽으로 한 단계 펼쳐집니다. 개념이 많은 묶음은 중요한 개념 ${FOLD}개만 먼저 보이고, 한 번 더 누르면 모두 보입니다.`};
+    return {card: true, tree: true, pos, pairs, cols, kids: id => hierKids(id, QIN.has(id) ? QBASE : lastBase).length, note: `카드를 누르면 오른쪽으로 한 단계 펼쳐집니다. 개념이 많은 묶음은 중요한 개념 ${FOLD}개만 먼저 보이고, 한 번 더 누르면 모두 보입니다.`};
   },
   major(){
     const m = S.major; if (!m) return {pos: {}, pairs: [], card: true, note: ''};
@@ -2024,6 +2037,7 @@ function focusConcept(id){ S.q = null; S.view = 'tree'; S.root = null; S.path = 
 function searchFilter(q){ const hit = DB.nodes.filter(n => !ACAD.has(n.kind) && n.kind !== '시대' && n.kind !== '강의' && qHit(n, q)).map(n => n.id);
   const ds = new Set(hit.flatMap(id => byId.get(id).kind === '학문' ? [id] : (nodeDiscs.get(id) || [])));
   S.q = q; S.view = 'tree'; S.root = null; S.path = null; S.sel = null; S.major = null; S.college = null; S.discs = ds.size ? ds : new Set(discs.map(d => d.id)); S.open = new Set(S.discs);
+  hit.forEach(id => { const k = byId.get(id).kind; if (STRUCT.has(k) && k !== '학문') S.open.add(id); });
   if (S.discs.size === 1) setMajorFor([...S.discs][0]); }
 function pick(n){
   S.scope = SCOPE_KINDS.has(n.kind) ? n.id : null;

@@ -472,17 +472,25 @@ for _tf in sorted(_glob.glob("tocs/*.py")):
     _inv = set()
     for line in T.get("PRE", []) + T.get("SEQ", []):
         for x in line.split(">"): _inv.add(_find(x.strip())["id"])
-    _first = []
+    # 앞 장과 같은 분야일 때만 잇는다. 분야가 바뀌면 순서를 알 수 없으므로 나란히 둔다
+    _prev = None
+    _linked = {frozenset((e["source_id"], e["target_id"])) for e in edges}
+    def _seq(x, y):   # 이미 어떤 관계로든 이어진 쌍은 건너뛴다
+        if frozenset((x, y)) in _linked: return
+        _linked.add(frozenset((x, y))); link_ids(x, "교재 순서", y, None, status="후보", grade="권장", evidence=so["id"], author="자동 생성")
     for sec, title, fname, items in T["CH"]:
         ids_ = [loc[(r.split("|")[0])]["id"] for r in items]
-        if _first:
+        if _prev and _prev[0] == fname:
             for i_ in ids_:
-                if i_ not in _inv and i_ != _first[-1]: link_ids(i_, "교재 순서", _first[-1], None, status="후보", grade="권장", evidence=so["id"], author="자동 생성")
-        if ids_: _first.append(ids_[0])
-    if len(_first) > 1:
-        for r in T["CH"][0][3]:
-            i_ = loc[r.split("|")[0]]["id"]
-            if i_ not in _inv and i_ != _first[1]: link_ids(_first[1], "교재 순서", i_, None, status="후보", grade="권장", evidence=so["id"], author="자동 생성")
+                if i_ not in _inv and i_ != _prev[1]: _seq(i_, _prev[1])
+        elif _prev is None or _prev[0] != fname:
+            # 분야의 첫 장: 다음 장(같은 분야)의 첫 개념이 이 장 개념들 뒤에 오게 한다
+            nxt = next((c for c in T["CH"] if c[0] != sec and c[2] == fname and T["CH"].index(c) > T["CH"].index((sec, title, fname, items))), None)
+            if nxt:
+                a_ = loc[nxt[3][0].split("|")[0]]["id"]
+                for i_ in ids_:
+                    if i_ not in _inv and i_ != a_: _seq(a_, i_)
+        if ids_: _prev = (fname, ids_[0])
     for line in T.get("E", []):
         a, t, b, *r = line.split("|")
         if not EM.known(t): raise SystemExit(f"{_tf}: 없는 간선 종류 {t}")
@@ -679,6 +687,20 @@ for e in edges:
         _drop.add(e["id"]); continue
     _seen[k_] = e; _new.append(e)
 edges = _new
+# 합친 뒤 A가 B보다 먼저이면서 B가 A보다 먼저인 쌍이 생기면 순서를 알 수 없는 것이므로 두 간선을 모두 빼고 나란히 둔다
+_ORD = ("선행", "교재 순서")
+_pairs = {}
+for e in edges:
+    if e["type"] in _ORD: _pairs.setdefault((e["source_id"], e["target_id"]), []).append(e)
+_par = []
+for (a_, b_), es in _pairs.items():
+    if a_ < b_ and (b_, a_) in _pairs:
+        for e in es + _pairs[(b_, a_)]: _drop.add(e["id"])
+        _par.append(f"{_byid[a_]['name']} ↔ {_byid[b_]['name']}")
+edges = [e for e in edges if e["id"] not in _drop]
+if _par:
+    print("순서가 엇갈려 나란히 둔 쌍:", "; ".join(_par))
+    with open("checks.txt", "a", encoding="utf-8") as f: f.write(f"\n[순서 엇갈림 → 나란히 둠] {len(_par)}곳\n" + "".join(f"- {x}\n" for x in _par))
 edge_frames = [x for x in edge_frames if x["edge_id"] not in _drop]
 nodes = [n for n in nodes if n["id"] not in _to]
 for x in node_sources: x["node_id"] = _to.get(x["node_id"], x["node_id"])
