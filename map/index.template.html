@@ -344,9 +344,9 @@ dialog ol{padding-left:20px;font-size:14px}dialog li{margin:6px 0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
 {
-// 배포할 때 여기에 넣으면 연결 창 없이 바로 Supabase를 읽습니다. 비워 두면 연결 창에 넣은 값이나 예시 데이터를 씁니다.
-const SUPABASE_URL = '';
-const SUPABASE_ANON_KEY = '';
+// 사이트는 이 Supabase DB를 읽습니다. 연결이 안 되면(claude.ai 아티팩트처럼 외부 요청이 막힌 곳 등) 사이트에 들어 있는 사본을 씁니다.
+const SUPABASE_URL = 'https://yzgkzdabflxwcoolcuog.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6Z2t6ZGFiZmx4d2Nvb2xjdW9nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3OTMxMzcsImV4cCI6MjExMjM2OTEzN30.dPbQi2Koh2OzQu3jQeoDz7K0LtbJuTa1NfTtsCVynsQ';   // 공개용 anon 키. 읽기만 된다 (쓰기는 로그인한 세미나원만)
 const SAMPLE = /*__SAMPLE_DATA__*/null;
 const LAND = /*__LAND__*/null;
 
@@ -2022,11 +2022,17 @@ document.addEventListener('click', ev => { if (!ev.target.closest('.search')) do
 // ---------- 데이터 불러오기 ----------
 function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('라이브러리를 불러오지 못했습니다')); document.head.appendChild(s); }); }
 async function fromSupabase(url, key){
-  if (!window.supabase) await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js');
-  const c = window.supabase.createClient(url, key), out = {};
+  url = url.replace(/\/+$/, ''); const h = {apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json'};
+  // DB 전체를 한 번에 받는다 (export_bundle). 함수가 없는 옛 DB면 표를 1000행씩 나눠 읽는다
+  const r = await fetch(url + '/rest/v1/rpc/export_bundle', {method: 'POST', headers: h, body: '{}'});
+  if (r.ok) return await r.json();
+  if (r.status !== 404) throw new Error('export_bundle ' + r.status);
+  const out = {};
   for (const t of ['node_kinds', 'nodes', 'edges', 'edge_types', 'frames', 'edge_frames', 'discipline_frames', 'groups', 'discipline_groups', 'discipline_axes', 'sources', 'node_sources', 'paths', 'path_nodes']){
-    const {data, error} = await c.from(t).select('*').range(0, 9999);
-    if (error) throw new Error(t + ': ' + error.message); out[t] = data; }
+    out[t] = [];
+    for (let a = 0; ; a += 1000){
+      const q = await fetch(`${url}/rest/v1/${t}?select=*`, {headers: {...h, Range: `${a}-${a + 999}`}});
+      if (!q.ok) throw new Error(t + ' ' + q.status); const rows = await q.json(); out[t].push(...rows.map(x => x.extra ? {...x, ...x.extra} : x)); if (rows.length < 1000) break; } }
   return out;
 }
 function start(data, label){
@@ -2037,12 +2043,12 @@ function start(data, label){
 async function boot(){
   const saved = store.get('amap.supabase') || {};
   const url = SUPABASE_URL || saved.url, key = SUPABASE_ANON_KEY || saved.key;
-  if (url && key){ try { start(await fromSupabase(url, key), 'Supabase'); return; } catch (e){ $('#cMsg').textContent = '연결 실패, 예시 데이터를 보여준다: ' + e.message; } }
-  start(SAMPLE, '예시');
+  if (url && key){ try { start(await fromSupabase(url, key), 'Supabase'); return; } catch (e){ $('#cMsg').textContent = 'DB에 연결하지 못해 사이트에 들어 있는 사본을 보여 줍니다 (' + e.message + ')'; } }
+  start(SAMPLE, '사이트 내장 사본');
 }
 $('#openConn').onclick = () => { $('#db').close(); const s = store.get('amap.supabase') || {}; $('#cUrl').value = s.url || ''; $('#cKey').value = s.key || ''; $('#conn').showModal(); };
 $('#cClose').onclick = () => $('#conn').close();
-$('#cSample').onclick = () => { store.set('amap.supabase', null); start(SAMPLE, '예시'); $('#conn').close(); };
+$('#cSample').onclick = () => { store.set('amap.supabase', null); start(SAMPLE, '사이트 내장 사본'); $('#conn').close(); };
 $('#cSave').onclick = async () => { const url = $('#cUrl').value.trim(), key = $('#cKey').value.trim(); $('#cMsg').textContent = '불러오는 중';
   try { const d = await fromSupabase(url, key); store.set('amap.supabase', {url, key}); start(d, 'Supabase'); $('#conn').close(); }
   catch (e){ $('#cMsg').textContent = '연결하지 못했다: ' + e.message; } };

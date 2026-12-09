@@ -1,8 +1,8 @@
 -- 학문탐색 지도 DB 구조
--- Supabase SQL Editor에 통째로 붙여 넣고 Run 한다. 그다음 seed.sql을 Run 하면 예시 데이터가 들어간다.
+-- Supabase SQL Editor에 통째로 붙여 넣고 Run 한다. 데이터는 load_bundle()로 넣는다 (11절).
 -- 주의: 첫 줄이 기존 표를 지운다. 이미 넣은 데이터가 있으면 함께 사라진다.
 
-drop table if exists path_nodes, paths, node_sources, discipline_groups, groups, discipline_frames, edge_frames, frames, discipline_edge_types, discipline_axes, edges, sources, edge_types,
+drop table if exists sec_titles, path_nodes, paths, node_sources, discipline_groups, groups, discipline_frames, edge_frames, frames, discipline_edge_types, discipline_axes, edges, sources, edge_types,
   node_disciplines, disciplines, nodes, node_kinds, places, people, relations, entities cascade;
 
 -- 1. 노드 종류와 단계
@@ -160,9 +160,9 @@ create table discipline_axes (
 create table node_sources (
   node_id uuid not null references nodes(id) on delete cascade,
   source_id text not null references sources(id) on update cascade on delete cascade,
-  section text,                    -- 교재 절 (예: 1.2, A:3.1). 선후관계 보기와 커리큘럼의 기본 순서가 된다
+  section text not null default '', -- 교재 절 (예: 1.2, A:3.1). 선후관계 보기와 커리큘럼의 기본 순서가 된다. 한 개념이 여러 절에 나오면 행도 여럿
   origin text,                     -- 목차에서 추출, 추가 키워드, 대화에서 보충 등
-  primary key (node_id, source_id)
+  primary key (node_id, source_id, section)
 );
 
 -- 8. 탐색 경로: 이름 붙은 노드 순서 (예: 기저에서 푸리에 해석으로)
@@ -171,7 +171,7 @@ create table path_nodes (
   path_id text not null references paths(id) on update cascade on delete cascade,
   node_id uuid not null references nodes(id) on delete cascade,
   ord int not null,
-  primary key (path_id, node_id)
+  primary key (path_id, ord)
 );
 
 -- 9. 권한: 누구나 읽기, 로그인한 세미나원만 쓰기
@@ -326,3 +326,91 @@ language sql stable as $$
   from edge_frames ef join edges e on e.id = ef.edge_id join frames f on f.name = ef.frame
   where ef.frame = frame_name;
 $$;
+-- 11. 번들 주고받기: 사이트는 export_bundle() 하나로 DB 전체를 읽고, 파일에서 만든 데이터는 load_bundle()로 DB에 넣는다
+--   파일(majors, tocs)에서 빌드한 bundle.json을 넣을 때: select load_bundle(content::jsonb) from http_get('<bundle.json 주소>');
+--   load_bundle은 같은 id면 고치고 없으면 더한다(지우지는 않는다). n8n이나 세미나원이 DB에 직접 넣은 행은 그대로 남는다
+alter table nodes add column if not exists extra jsonb;      -- 표에 칸이 없는 값(세미나원 설명, 관련 절, 핵심어 등)
+alter table edges add column if not exists extra jsonb;
+alter table frames add column if not exists extra jsonb;
+alter table sources add column if not exists short text;     -- 교재 약칭 (예: 캘리스터 재료과학과 공학 (10판))
+create table if not exists sec_titles (                      -- 교재 장·절 제목
+  source_id text not null references sources(id) on update cascade on delete cascade,
+  sec text not null,
+  title text not null,
+  primary key (source_id, sec)
+);
+alter table sec_titles enable row level security;
+drop policy if exists "읽기" on sec_titles; create policy "읽기" on sec_titles for select using (true);
+drop policy if exists "쓰기" on sec_titles; create policy "쓰기" on sec_titles for all to authenticated using (true) with check (true);
+
+create or replace function _cols(tbl text) returns text[] language sql stable as $$
+  select array_agg(column_name::text) from information_schema.columns where table_schema = 'public' and table_name = tbl $$;
+
+-- 번들의 한 표를 넣는다. 표에 있는 칸은 칸으로, 없는 칸은 extra로 간다
+create or replace function _upsert(tbl text, pk text[], rows jsonb) returns int language plpgsql as $$
+declare cols text[] := _cols(tbl); sets text; n int; has_extra boolean;
+begin
+  if rows is null or jsonb_array_length(rows) = 0 then return 0; end if;
+  has_extra := 'extra' = any (cols);
+  if has_extra then
+    select jsonb_agg(r || jsonb_build_object('extra', nullif(r - cols, '{}'::jsonb))) into rows from jsonb_array_elements(rows) r;
+  end if;
+  -- 같은 기본키가 두 번 오면 마지막 것만 남긴다
+  execute format('select jsonb_agg(r) from (select distinct on (%s) r from jsonb_array_elements($1) with ordinality as t(r, i) order by %s, i desc) x',
+    (select string_agg(format('r->>%L', k), ', ') from unnest(pk) k), (select string_agg(format('r->>%L', k), ', ') from unnest(pk) k)) into rows using rows;
+  select string_agg(format('%I = excluded.%I', c, c), ', ') into sets from unnest(cols) c where c <> all (pk) and c <> 'created_at';
+  execute format('insert into %I select * from jsonb_populate_recordset(null::%I, $1) on conflict (%s) do %s',
+    tbl, tbl, (select string_agg(format('%I', k), ', ') from unnest(pk) k), coalesce('update set ' || sets, 'nothing')) using rows;
+  get diagnostics n = row_count; return n;
+end $$;
+
+create or replace function load_bundle(b jsonb) returns jsonb language plpgsql security definer set search_path = public as $$
+declare out jsonb := '{}'; et jsonb; st jsonb;
+begin
+  -- build.py가 이미 규칙 검사를 마친 데이터라 한꺼번에 넣는 동안은 간선 검사 트리거를 끈다
+  alter table edges disable trigger edges_check;
+  alter table edge_frames disable trigger edge_frames_check;
+  select jsonb_agg((r - 'symmetric') || jsonb_build_object('is_symmetric', coalesce(r->'is_symmetric', r->'symmetric', 'false'))) into et from jsonb_array_elements(b->'edge_types') r;
+  select jsonb_agg(jsonb_build_object('source_id', s.key, 'sec', t.key, 'title', t.value)) into st
+    from jsonb_each(coalesce(b->'sec_titles', '{}')) s, jsonb_each_text(s.value) t;
+  out := out || jsonb_build_object('node_kinds', _upsert('node_kinds', '{name}', b->'node_kinds'));
+  out := out || jsonb_build_object('nodes', _upsert('nodes', '{id}', b->'nodes'));
+  out := out || jsonb_build_object('edge_types', _upsert('edge_types', '{name}', et));
+  out := out || jsonb_build_object('sources', _upsert('sources', '{id}', b->'sources'));
+  out := out || jsonb_build_object('sec_titles', _upsert('sec_titles', '{source_id,sec}', st));
+  out := out || jsonb_build_object('edges', _upsert('edges', '{id}', b->'edges'));
+  out := out || jsonb_build_object('frames', _upsert('frames', '{name}', b->'frames'));
+  out := out || jsonb_build_object('edge_frames', _upsert('edge_frames', '{edge_id,frame}', b->'edge_frames'));
+  out := out || jsonb_build_object('discipline_frames', _upsert('discipline_frames', '{discipline_id,frame}', b->'discipline_frames'));
+  out := out || jsonb_build_object('groups', _upsert('groups', '{key}', b->'groups'));
+  out := out || jsonb_build_object('discipline_groups', _upsert('discipline_groups', '{discipline_id}', b->'discipline_groups'));
+  out := out || jsonb_build_object('discipline_axes', _upsert('discipline_axes', '{discipline_id,epistemic,purpose}', b->'discipline_axes'));
+  out := out || jsonb_build_object('node_sources', _upsert('node_sources', '{node_id,source_id,section}', (select jsonb_agg(r || jsonb_build_object('section', coalesce(r->>'section', ''))) from jsonb_array_elements(b->'node_sources') r)));
+  out := out || jsonb_build_object('paths', _upsert('paths', '{id}', b->'paths'));
+  out := out || jsonb_build_object('path_nodes', _upsert('path_nodes', '{path_id,ord}', b->'path_nodes'));
+  alter table edges enable trigger edges_check;
+  alter table edge_frames enable trigger edge_frames_check;
+  return out;
+end $$;
+revoke execute on function load_bundle(jsonb) from public, anon, authenticated;
+
+-- 사이트가 읽는 한 덩어리. extra는 풀어서 원래 칸처럼 돌려준다
+create or replace function export_bundle() returns jsonb language sql stable security definer set search_path = public as $$
+  select jsonb_build_object(
+    'node_kinds', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from node_kinds x),
+    'nodes', (select coalesce(jsonb_agg((to_jsonb(x) - 'extra' - 'created_at') || coalesce(x.extra, '{}')), '[]') from nodes x),
+    'edges', (select coalesce(jsonb_agg((to_jsonb(x) - 'extra' - 'created_at') || coalesce(x.extra, '{}')), '[]') from edges x),
+    'edge_types', (select coalesce(jsonb_agg(to_jsonb(x) order by x.ord), '[]') from edge_types x),
+    'frames', (select coalesce(jsonb_agg((to_jsonb(x) - 'extra') || coalesce(x.extra, '{}') order by x.ord), '[]') from frames x),
+    'edge_frames', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from edge_frames x),
+    'discipline_frames', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from discipline_frames x),
+    'groups', (select coalesce(jsonb_agg(to_jsonb(x) order by x.ord), '[]') from groups x),
+    'discipline_groups', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from discipline_groups x),
+    'discipline_axes', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from discipline_axes x),
+    'sources', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from sources x),
+    'node_sources', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from node_sources x),
+    'paths', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from paths x),
+    'path_nodes', (select coalesce(jsonb_agg(to_jsonb(x) order by x.path_id, x.ord), '[]') from path_nodes x),
+    'sec_titles', (select coalesce(jsonb_object_agg(source_id, t), '{}') from (select source_id, jsonb_object_agg(sec, title) t from sec_titles group by source_id) y)
+  ) $$;
+grant execute on function export_bundle() to anon, authenticated;
